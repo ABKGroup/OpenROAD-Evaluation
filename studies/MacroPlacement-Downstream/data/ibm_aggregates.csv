@@ -1,0 +1,6 @@
+track,observation,cases,mean_proxy,above_0_95,relative_to_B_pct,mean_s,max_s,evidence
+A,portfolio,17,0.942083095803,-0.00791690419706,-4.29758438608,,,17 published rows
+B,accepted,17,0.984388000825,0.0343880008249,0,2784.17566842,3228.25702024,"14 direct, one inferred, two known jointly"
+B,supplement,17,0.980924006771,0.030924006771,-0.351893161128,,,historical aggregate
+C,assisted,17,0.987239206538,0.0372392065385,0.289642469354,,,historical aggregate with 17 model calls
+B,repeat,17,0.996230311253,0.0462303112535,1.20301247259,2785.19495907,3167.02297878,"17 independently rescored, separate run"

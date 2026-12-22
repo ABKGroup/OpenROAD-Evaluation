@@ -1,0 +1,10 @@
+run,wire_from_def_um,drt_um,difference_um,layers_matching_at_integer_um,total_matches_at_integer_um,def_vias,drt_vias,vias_match,same_openroad,sta_and_power_within_tolerance,sta_and_power_checked
+ariane133-archive,5950307.17,5950307,0.17,10,True,1066346,1066346,True,True,6,6
+ariane133-fit,5728439.655,5728439,0.655,10,True,1062958,1062958,True,True,6,6
+ariane136-archive,5564151.565,5564151,0.565,10,True,1099840,1099840,True,True,6,6
+ariane136-hier-gap16,6469983.31,6469983,0.31,10,True,1196289,1196289,True,True,6,6
+ariane136-smoke-finish,5921558.31,5921558,0.31,10,True,1135032,1135032,True,True,6,6
+ariane136-stock,7562826.17,7562826,0.17,10,True,1415784,1415784,True,True,6,6
+mempool_tile-default-finish,5041390.545,5041390,0.545,10,True,1077525,1077525,True,True,6,6
+mempool_tile-hier-finish,4713721.795,4713721,0.795,10,True,1067553,1067553,True,True,6,6
+mempool_tile-single-continued,4962058.33,4962058,0.33,10,True,1083634,1083634,True,True,6,6

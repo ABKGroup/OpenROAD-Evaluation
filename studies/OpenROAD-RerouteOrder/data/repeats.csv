@@ -1,0 +1,4 @@
+series,id,design,threads,n_A,n_B,A_s,B_s,saved_pct,range_floor_pct,output_hashes_match,formal,lec
+O-ORK-asap7-jpeg12,O-ORK,asap7/jpeg,12,2,2,562.5511618,558.8043743,0.6660349642,0.6269967553,0,,
+O-ORK-gcd,O-ORK,nangate45/gcd,3,1,1,61.15478641,60.33391931,1.342277763,1.342277763,0,,
+O-ORK-nangate45-aes12,O-ORK,nangate45/aes,12,2,2,101.8737277,102.8089718,-0.9180425251,-1.233633546,0,,

@@ -1,0 +1,39 @@
+diff --git a/src/dpl/src/optimization/detailed_random.cxx b/src/dpl/src/optimization/detailed_random.cxx
+index 8c2de4fb53..982d4f608e 100644
+--- a/src/dpl/src/optimization/detailed_random.cxx
++++ b/src/dpl/src/optimization/detailed_random.cxx
+@@ -576,6 +576,16 @@ bool RandomGenerator::generate(DetailedMgr* mgr, std::vector<Node*>& candidates)
+     int rj = (int) ((yj - arch_->getMinY().v) / mgr_->getSingleRowHeight().v);
+     rj = std::min(mgr_->getNumSingleHeightRows() - 1, std::max(0, rj));
+     yj = arch_->getRow(rj)->getBottom().v;
++    const DbuY target_y{(int) std::round(yj)};
++    static const bool fast_displacement_prefilter_enabled = []() {
++      const char* value = std::getenv("DPL_FAST_DISPLACEMENT_PREFILTER");
++      return value != nullptr && value[0] == '1' && value[1] == '\0';
++    }();
++    if (fast_displacement_prefilter_enabled
++        && abs(target_y - ndi->getOrigBottom()) > mgr_->getMaxDisplacementY()) {
++      continue;
++    }
++
+     int sj = -1;
+     for (int s = 0; s < mgr_->getNumSegsInRow(rj); s++) {
+       const DetailedSeg* segPtr = mgr_->getSegsInRow(rj)[s];
+@@ -596,7 +606,7 @@ bool RandomGenerator::generate(DetailedMgr* mgr, std::vector<Node*>& candidates)
+                       ndi->getBottom(),
+                       si,
+                       DbuX{(int) std::round(xj)},
+-                      DbuY{(int) std::round(yj)},
++                      target_y,
+                       sj)) {
+       ++moves_;
+       return true;
+@@ -606,7 +616,7 @@ bool RandomGenerator::generate(DetailedMgr* mgr, std::vector<Node*>& candidates)
+                       ndi->getBottom(),
+                       si,
+                       DbuX{(int) std::round(xj)},
+-                      DbuY{(int) std::round(yj)},
++                      target_y,
+                       sj)) {
+       ++swaps_;
+       return true;

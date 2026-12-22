@@ -1,0 +1,30 @@
+{
+  "blob": {
+    "compact": 2013762666,
+    "empty": 0,
+    "narrative": 912717640,
+    "render": 2229446238,
+    "rows": 5347862
+  },
+  "extra": {
+    "compact": 5770673,
+    "empty": 1758,
+    "narrative": 19774026,
+    "render": 22670784,
+    "rows": 43512
+  },
+  "port": {
+    "compact": 1203830127,
+    "empty": 0,
+    "narrative": 172442327,
+    "render": 1343686885,
+    "rows": 3200733
+  },
+  "smoke": {
+    "compact": 359261,
+    "empty": 0,
+    "narrative": 60681,
+    "render": 408410,
+    "rows": 1110
+  }
+}

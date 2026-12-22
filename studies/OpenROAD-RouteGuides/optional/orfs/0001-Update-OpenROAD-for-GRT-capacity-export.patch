@@ -1,0 +1,7 @@
+diff --git a/tools/OpenROAD b/tools/OpenROAD
+index 49bd051a1..ffd1fb8e3 160000
+--- a/tools/OpenROAD
++++ b/tools/OpenROAD
+@@ -1 +1 @@
+-Subproject commit 49bd051a10f0dd5bb89eba9acf668e8362b883d8
++Subproject commit ffd1fb8e3044d424c4287cc121adc3be70ba2520

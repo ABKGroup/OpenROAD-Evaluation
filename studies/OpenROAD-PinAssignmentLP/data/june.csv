@@ -1,0 +1,5 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+G-PPL,37,nangate45/gcd,,m5ppl_gcd_current_slots,,clean_speedup,1,6.896551724,29,27,pass,0.0
+G-PPL,38,nangate45/ibex,,m5ppl_ibex_current_slots,,clean_speedup,1,3.565640194,308.5,297.5,pass,0.0
+G-PPL,39,nangate45/swerv_wrapper,,m5ppl_swerv_nearest64_stockpenalty0p05,,clean_regression,0,-1.794638801,2201,2240.5,pass,0.0
+G-PPL,53,nangate45/swerv_wrapper,,m5ppl_swerv_nearest64,,diagnostic_rules_fail,0,-3.715450838,2207,2289,fail,0.0

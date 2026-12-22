@@ -1,0 +1,4 @@
+id,case,legal,backend,pins_changed,swaps,setup_tns_delta_ps,setup_wns_delta_ps,post_timing_pass,status,objective,registers,buffers
+G-GP,gcd45,,clarabel,,1,-0.5181965967,0,0,,,,
+G-GP,ibex45,,clarabel,,1,0,0,1,,,,
+G-GP,jpeg45,,clarabel,,1,0,-161.9185896,0,,,,

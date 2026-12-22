@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from typing import Any
+
+
+BRIDGE_DIR = Path(__file__).resolve().parents[1]
+if str(BRIDGE_DIR) not in sys.path:
+    sys.path.insert(0, str(BRIDGE_DIR))
+
+from orfs.common import openroad_shas
+
+
+APPLY_SCHEMA = "gpu-boyd.grt.apply.v0"
+HOOK_SCHEMA = "gpu-boyd.m2.grt.guide-apply-hook.v0"
+EMIT_SCHEMA = "gpu-boyd.m2.grt.guide-apply-hook.emit.v0"
+DEFAULT_REPORT_NAME = "gpu_boyd_m2grt_guide_apply_hook.rpt"
+
+
+def _load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _as_float(value: Any) -> float:
+    if value in (None, ""):
+        return 0.0
+    return float(value)
+
+
+def _as_int(value: Any) -> int:
+    if value in (None, ""):
+        return 0
+    return int(value)
+
+
+def _line_count(path: Path) -> int:
+    with path.open("r", encoding="utf-8") as fin:
+        return sum(1 for _ in fin)
+
+
+def _guide_net_count(path: Path) -> int:
+    count = 0
+    current_net: str | None = None
+    in_boxes = False
+    with path.open("r", encoding="utf-8") as fin:
+        for line_number, raw_line in enumerate(fin, start=1):
+            line = raw_line.strip()
+            if not line:
+                continue
+            if current_net is None:
+                if line in {"(", ")"}:
+                    raise ValueError(f"{path}:{line_number}: expected net name, got {line!r}")
+                current_net = line
+                count += 1
+                continue
+            if not in_boxes:
+                if line != "(":
+                    raise ValueError(f"{path}:{line_number}: expected '(' after net {current_net!r}")
+                in_boxes = True
+                continue
+            if line == ")":
+                current_net = None
+                in_boxes = False
+    if current_net is not None:
+        raise ValueError(f"{path}: unterminated guide block for net {current_net!r}")
+    return count
+
+
+def _tcl_escape_brace(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("}", "\\}")
+
+
+def _tcl_word(value: str | Path) -> str:
+    return "{" + _tcl_escape_brace(str(value)) + "}"
+
+
+def _tcl_puts_line(handle: str, key: str, value: Any) -> str:
+    text = f"{key}\t{'' if value is None else value}"
+    return f"puts ${handle} " + _tcl_word(text)
+
+
+def load_validated_apply_report(
+    report_path: Path,
+    *,
+    allow_overflow: bool = False,
+) -> dict[str, Any]:
+    payload = _load_json(report_path)
+    if payload.get("schema") != APPLY_SCHEMA:
+        raise ValueError(f"Unsupported GRT apply schema {payload.get('schema')!r}")
+
+    guide = payload.get("guide")
+    if not isinstance(guide, dict):
+        raise ValueError("GRT apply report is missing guide section")
+    guide_file_value = guide.get("guide_file")
+    if not guide_file_value:
+        raise ValueError("GRT apply report is missing guide.guide_file")
+    guide_file = Path(str(guide_file_value))
+    if not guide_file.is_file():
+        raise ValueError(f"GRT guide file does not exist: {guide_file}")
+
+    usage = payload.get("usage")
+    if not isinstance(usage, dict):
+        raise ValueError("GRT apply report is missing usage section")
+    overflow_row_count = _as_int(usage.get("overflow_row_count"))
+    total_overflow = _as_float(usage.get("total_overflow"))
+    max_overflow = _as_float(usage.get("max_overflow"))
+    if not allow_overflow and (overflow_row_count > 0 or total_overflow > 0.0 or max_overflow > 0.0):
+        raise ValueError(
+            "Refusing to emit guide hook for rounded guides with capacity overflow: "
+            f"rows={overflow_row_count}, total={total_overflow}, max={max_overflow}"
+        )
+    return payload
+
+
+def write_grt_guide_hook_tcl(
+    *,
+    apply_report_path: Path,
+    apply_report: dict[str, Any],
+    out_path: Path,
+    label: str,
+    report_name: str = DEFAULT_REPORT_NAME,
+    route_guide_name: str = "route.guide",
+) -> dict[str, Any]:
+    if apply_report.get("schema") != APPLY_SCHEMA:
+        raise ValueError(f"expected {APPLY_SCHEMA}, got {apply_report.get('schema')!r}")
+
+    guide = apply_report.get("guide") or {}
+    usage = apply_report.get("usage") or {}
+    rounding = apply_report.get("rounding") or {}
+    top_benefit = apply_report.get("top_benefit_overlay") or {}
+    candidate_filter = apply_report.get("candidate_name_filter") or {}
+    overflow_repair = apply_report.get("overflow_repair") or {}
+
+    guide_file = Path(str(guide.get("guide_file"))).resolve()
+    if not guide_file.is_file():
+        raise ValueError(f"GRT guide file does not exist: {guide_file}")
+    guide_line_count = _line_count(guide_file)
+    guide_net_count = _guide_net_count(guide_file)
+    guide_bytes = guide_file.stat().st_size
+    resolved_report = apply_report_path.resolve()
+
+    lines = [
+        "# Generated by gpu-boyd bridge/orfs/emit_grt_guide_hook.py.",
+        "# Source as POST_GLOBAL_ROUTE_TCL after global routing.",
+        f"# Source apply report: {resolved_report}",
+        f"# Guide file: {guide_file}",
+        f"# Schema: {HOOK_SCHEMA}",
+        f"puts \"gpu-boyd m2grt-guide: loading audited GRT guides ({label})\"",
+        "",
+        "proc gpu_boyd_m2grt_line_count {path} {",
+        "  set count 0",
+        "  if { [file exists $path] } {",
+        "    set fh [open $path r]",
+        "    while { [gets $fh line] >= 0 } { incr count }",
+        "    close $fh",
+        "  }",
+        "  return $count",
+        "}",
+        "",
+        "proc gpu_boyd_m2grt_check_guide_nets {path sample_limit} {",
+        "  set block [ord::get_db_block]",
+        "  set fh [open $path r]",
+        "  set state net",
+        "  set current_net {}",
+        "  set guide_net_count 0",
+        "  set missing_net_count 0",
+        "  set missing_net_sample {}",
+        "  set line_number 0",
+        "  while { [gets $fh raw_line] >= 0 } {",
+        "    incr line_number",
+        "    set line [string trim $raw_line]",
+        "    if { $line eq \"\" } {",
+        "      continue",
+        "    }",
+        "    if { $state eq \"net\" } {",
+        "      if { $line eq \"(\" || $line eq \")\" } {",
+        "        close $fh",
+        "        error \"malformed guide $path:$line_number: expected net name\"",
+        "      }",
+        "      set current_net $line",
+        "      incr guide_net_count",
+        "      set net_obj [$block findNet $current_net]",
+        "      if { $net_obj == \"NULL\" } {",
+        "        incr missing_net_count",
+        "        if { [llength $missing_net_sample] < $sample_limit } {",
+        "          lappend missing_net_sample $current_net",
+        "        }",
+        "      }",
+        "      set state open",
+        "      continue",
+        "    }",
+        "    if { $state eq \"open\" } {",
+        "      if { $line ne \"(\" } {",
+        "        close $fh",
+        "        error \"malformed guide $path:$line_number: expected '(' after net $current_net\"",
+        "      }",
+        "      set state boxes",
+        "      continue",
+        "    }",
+        "    if { $line eq \")\" } {",
+        "      set state net",
+        "      set current_net {}",
+        "    }",
+        "  }",
+        "  close $fh",
+        "  if { $state ne \"net\" } {",
+        "    error \"malformed guide $path: unterminated guide block for net $current_net\"",
+        "  }",
+        "  return [list $guide_net_count $missing_net_count $missing_net_sample]",
+        "}",
+        "",
+        f"set gpu_boyd_m2grt_guide_report_path {_tcl_word(report_name)}",
+        'if { [info exists ::env(REPORTS_DIR)] && $::env(REPORTS_DIR) ne "" } {',
+        f"  set gpu_boyd_m2grt_guide_report_path \"$::env(REPORTS_DIR)/{report_name}\"",
+        "}",
+        'if { [info exists ::env(GPU_BOYD_M2GRT_GUIDE_REPORT)] && $::env(GPU_BOYD_M2GRT_GUIDE_REPORT) ne "" } {',
+        "  set gpu_boyd_m2grt_guide_report_path $::env(GPU_BOYD_M2GRT_GUIDE_REPORT)",
+        "}",
+        "set gpu_boyd_m2grt_guide_report_dir [file dirname $gpu_boyd_m2grt_guide_report_path]",
+        "file mkdir $gpu_boyd_m2grt_guide_report_dir",
+        "",
+        f"set gpu_boyd_m2grt_route_guide_path {_tcl_word(route_guide_name)}",
+        'if { [info exists ::env(RESULTS_DIR)] && $::env(RESULTS_DIR) ne "" } {',
+        f"  set gpu_boyd_m2grt_route_guide_path \"$::env(RESULTS_DIR)/{route_guide_name}\"",
+        "}",
+        "file mkdir [file dirname $gpu_boyd_m2grt_route_guide_path]",
+        "",
+        f"set gpu_boyd_m2grt_source_guide {_tcl_word(guide_file)}",
+        "set gpu_boyd_m2grt_source_guide_lines [gpu_boyd_m2grt_line_count $gpu_boyd_m2grt_source_guide]",
+        "set gpu_boyd_m2grt_staleness_status [catch {gpu_boyd_m2grt_check_guide_nets $gpu_boyd_m2grt_source_guide 10} gpu_boyd_m2grt_staleness_result]",
+        "set gpu_boyd_m2grt_staleness_msg {}",
+        "set gpu_boyd_m2grt_guide_net_count 0",
+        "set gpu_boyd_m2grt_missing_net_count unknown",
+        "set gpu_boyd_m2grt_missing_net_sample {}",
+        "if { $gpu_boyd_m2grt_staleness_status == 0 } {",
+        "  set gpu_boyd_m2grt_guide_net_count [lindex $gpu_boyd_m2grt_staleness_result 0]",
+        "  set gpu_boyd_m2grt_missing_net_count [lindex $gpu_boyd_m2grt_staleness_result 1]",
+        "  set gpu_boyd_m2grt_missing_net_sample [join [lindex $gpu_boyd_m2grt_staleness_result 2] ,]",
+        "  if { $gpu_boyd_m2grt_missing_net_count > 0 } {",
+        "    set gpu_boyd_m2grt_staleness_status 1",
+        "    set gpu_boyd_m2grt_staleness_msg \"gpu-boyd m2grt staleness: source guide references $gpu_boyd_m2grt_missing_net_count net(s) absent from current ODB; first_missing=$gpu_boyd_m2grt_missing_net_sample\"",
+        "  } else {",
+        "    set gpu_boyd_m2grt_staleness_msg ok",
+        "  }",
+        "} else {",
+        "  set gpu_boyd_m2grt_staleness_msg $gpu_boyd_m2grt_staleness_result",
+        "}",
+        "set gpu_boyd_m2grt_read_status skipped",
+        "set gpu_boyd_m2grt_read_msg {}",
+        "set gpu_boyd_m2grt_write_status skipped",
+        "set gpu_boyd_m2grt_write_msg {}",
+        "if { $gpu_boyd_m2grt_staleness_status == 0 } {",
+        "  set gpu_boyd_m2grt_read_status [catch {read_guides $gpu_boyd_m2grt_source_guide} gpu_boyd_m2grt_read_msg]",
+        "}",
+        "if { $gpu_boyd_m2grt_read_status == 0 } {",
+        "  set gpu_boyd_m2grt_write_status [catch {write_guides $gpu_boyd_m2grt_route_guide_path} gpu_boyd_m2grt_write_msg]",
+        "}",
+        "set gpu_boyd_m2grt_route_guide_lines [gpu_boyd_m2grt_line_count $gpu_boyd_m2grt_route_guide_path]",
+        "",
+        "set gpu_boyd_m2grt_guide_report [open $gpu_boyd_m2grt_guide_report_path w]",
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "schema", HOOK_SCHEMA),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "source_apply_report", resolved_report),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "source_apply_schema", APPLY_SCHEMA),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "label", label),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "source_guide", guide_file),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "expected_source_guide_lines", guide_line_count),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "expected_source_guide_bytes", guide_bytes),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "expected_guide_net_count", guide_net_count),
+        "puts $gpu_boyd_m2grt_guide_report \"source_guide_lines\\t$gpu_boyd_m2grt_source_guide_lines\"",
+        "puts $gpu_boyd_m2grt_guide_report \"staleness_check_status\\t$gpu_boyd_m2grt_staleness_status\"",
+        "puts $gpu_boyd_m2grt_guide_report \"staleness_check_message\\t$gpu_boyd_m2grt_staleness_msg\"",
+        "puts $gpu_boyd_m2grt_guide_report \"guide_net_count\\t$gpu_boyd_m2grt_guide_net_count\"",
+        "puts $gpu_boyd_m2grt_guide_report \"guide_missing_net_count\\t$gpu_boyd_m2grt_missing_net_count\"",
+        "puts $gpu_boyd_m2grt_guide_report \"guide_missing_net_sample\\t$gpu_boyd_m2grt_missing_net_sample\"",
+        "puts $gpu_boyd_m2grt_guide_report \"route_guide\\t$gpu_boyd_m2grt_route_guide_path\"",
+        "puts $gpu_boyd_m2grt_guide_report \"route_guide_lines\\t$gpu_boyd_m2grt_route_guide_lines\"",
+        "puts $gpu_boyd_m2grt_guide_report \"read_guides_status\\t$gpu_boyd_m2grt_read_status\"",
+        "puts $gpu_boyd_m2grt_guide_report \"read_guides_message\\t$gpu_boyd_m2grt_read_msg\"",
+        "puts $gpu_boyd_m2grt_guide_report \"write_guides_status\\t$gpu_boyd_m2grt_write_status\"",
+        "puts $gpu_boyd_m2grt_guide_report \"write_guides_message\\t$gpu_boyd_m2grt_write_msg\"",
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "rounded_total_overflow", usage.get("total_overflow")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "rounded_max_overflow", usage.get("max_overflow")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "rounded_overflow_rows", usage.get("overflow_row_count")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "rounded_max_utilization", usage.get("max_utilization")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "nets_emitted", rounding.get("nets_emitted")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "nets_skipped", rounding.get("nets_skipped")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "guide_boxes", guide.get("guide_boxes")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "raw_guide_boxes", guide.get("raw_guide_boxes")),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "fallback_nets_emitted", guide.get("fallback_nets_emitted")),
+        _tcl_puts_line(
+            "gpu_boyd_m2grt_guide_report",
+            "fallback_extra_nets_emitted",
+            guide.get("fallback_extra_nets_emitted"),
+        ),
+        _tcl_puts_line(
+            "gpu_boyd_m2grt_guide_report",
+            "top_benefit_emitted_overlay_nets",
+            top_benefit.get("emitted_overlay_nets"),
+        ),
+        _tcl_puts_line(
+            "gpu_boyd_m2grt_guide_report",
+            "candidate_filter_nets_after",
+            candidate_filter.get("nets_after_filter"),
+        ),
+        _tcl_puts_line("gpu_boyd_m2grt_guide_report", "overflow_repair_status", overflow_repair.get("status")),
+        "close $gpu_boyd_m2grt_guide_report",
+        "",
+        "if { $gpu_boyd_m2grt_staleness_status != 0 } {",
+        "  error $gpu_boyd_m2grt_staleness_msg",
+        "}",
+        "if { $gpu_boyd_m2grt_read_status != 0 } {",
+        "  error $gpu_boyd_m2grt_read_msg",
+        "}",
+        "if { $gpu_boyd_m2grt_write_status != 0 } {",
+        "  error $gpu_boyd_m2grt_write_msg",
+        "}",
+        'puts "gpu-boyd m2grt-guide: report $gpu_boyd_m2grt_guide_report_path"',
+        "",
+    ]
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+
+    return {
+        "schema": EMIT_SCHEMA,
+        "hook_schema": HOOK_SCHEMA,
+        "out": str(out_path),
+        "source_apply_report": str(resolved_report),
+        "source_apply_schema": APPLY_SCHEMA,
+        "label": label,
+        "report_name": report_name,
+        "route_guide_name": route_guide_name,
+        "guide_file": str(guide_file),
+        "guide_line_count": guide_line_count,
+        "guide_net_count": guide_net_count,
+        "guide_bytes": guide_bytes,
+        "rounded_total_overflow": _as_float(usage.get("total_overflow")),
+        "rounded_max_overflow": _as_float(usage.get("max_overflow")),
+        "rounded_overflow_rows": _as_int(usage.get("overflow_row_count")),
+        "rounded_max_utilization": _as_float(usage.get("max_utilization")),
+        "nets_emitted": _as_int(rounding.get("nets_emitted")),
+        "nets_skipped": _as_int(rounding.get("nets_skipped")),
+        "guide_boxes": _as_int(guide.get("guide_boxes")),
+        "raw_guide_boxes": _as_int(guide.get("raw_guide_boxes")),
+        "fallback_nets_emitted": _as_int(guide.get("fallback_nets_emitted")),
+        "fallback_extra_nets_emitted": _as_int(guide.get("fallback_extra_nets_emitted")),
+        "top_benefit_emitted_overlay_nets": _as_int(top_benefit.get("emitted_overlay_nets")),
+        "candidate_filter_nets_after": _as_int(candidate_filter.get("nets_after_filter")),
+        "overflow_repair_status": overflow_repair.get("status"),
+        "shas": openroad_shas(),
+    }
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Emit an audited opt-in POST_GLOBAL_ROUTE_TCL hook from an M2 GRT guide-apply report."
+    )
+    parser.add_argument("--apply-report", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--label", default="")
+    parser.add_argument("--report-name", default=DEFAULT_REPORT_NAME)
+    parser.add_argument("--route-guide-name", default="route.guide")
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--allow-overflow", action="store_true")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_arg_parser().parse_args(argv)
+    apply_report = load_validated_apply_report(args.apply_report, allow_overflow=args.allow_overflow)
+    label = args.label or args.apply_report.stem
+    manifest = write_grt_guide_hook_tcl(
+        apply_report_path=args.apply_report,
+        apply_report=apply_report,
+        out_path=args.out,
+        label=label,
+        report_name=args.report_name,
+        route_guide_name=args.route_guide_name,
+    )
+    if args.manifest:
+        args.manifest.parent.mkdir(parents=True, exist_ok=True)
+        args.manifest.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    else:
+        print(json.dumps(manifest, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

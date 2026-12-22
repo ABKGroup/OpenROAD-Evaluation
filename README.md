@@ -1,15 +1,13 @@
 # OpenROAD evaluation: module timings, composition and evidence
 
-When an OpenROAD program change saves time in placement, the designer wants to know whether routed chips can be produced sooner under the same constraints. We investigated how to answer that question for changes developed with the aid of large language models. One intervention rejected impossible moves before evaluating them, preserving detailed placement. A second study changed cell locations and sizes in Ibex and found much of the time saving in detailed routing.
-
-This repository links the 16 studies and supplies a common analysis of module and flow timings.
+This repository reports a UC San Diego study of whether LLM-assisted improvements to individual OpenROAD modules combine into a faster routed implementation that meets its design constraints. It contains sixteen study directories and one shared analysis program, organized around seven research questions. Four source patches, two choices of settings, and five external solver methods had positive initial results on selected inputs.
 
 ## Offline reproduction
 
-Python 3.10+ (standard library).
+Python 3.11, Git and a POSIX shell. Standard library only for these checks.
 
 ```sh
-python3 -B -m unittest -v
+python3 -B check_studies.py
 python3 -B evaluate.py
 python3 -B evaluate.py --details
 python3 -B evaluate.py --allow-pct 0.5
@@ -26,38 +24,75 @@ python3 -B evaluate.py --allow-pct 0.5
 | Joint gains allowing 0.5% each on area and power | 11 comparisons, still only Ibex |
 | Joint gains also requiring hold slack not to decrease | 0: hold slack fell but remained nonnegative in all 9 |
 
-## Linked software and studies
+## Research questions and study directories
 
-### OpenROAD and flow scripts
+### 1. Placement and repair
 
-| Study | Repository at tested revision |
+Which placement searches and repairs can be skipped?
+
+| Study | Source and verification |
 |:--|:--|
-| An early displacement test for detailed placement | [OpenROAD-DisplacementFilter](https://github.com/ABKGroup/OpenROAD-DisplacementFilter/tree/61e950377fe224be4dd8a9a7abf02b2f874cf887) |
-| Bounding setup repair during floorplanning | [ORFS-FloorplanRepairCap](https://github.com/ABKGroup/ORFS-FloorplanRepairCap/tree/e10774b011b4151c43cb13504fb85d90aedd9531) |
-| When can design repair be skipped? | [ORFS-RepairMargins](https://github.com/ABKGroup/ORFS-RepairMargins/tree/853ea4cfd6786e0ccb7135e97d7aefe7014a5ef0) |
-| Overlapping equivalence checking with physical implementation | [ORFS-EquivalenceOverlap](https://github.com/ABKGroup/ORFS-EquivalenceOverlap/tree/87f8b303a40efff5ec2ca084d42420fe30e5f1ec) |
-| Timing metrics before the global routing database is closed | [ORFS-RouteMetrics](https://github.com/ABKGroup/ORFS-RouteMetrics/tree/a078a3d17730ea5c09fd7f6fd8a9489b393b51e9) |
-| Parallel final reports under a fixed CPU allocation | [ORFS-ParallelReports](https://github.com/ABKGroup/ORFS-ParallelReports/tree/0578b39184f667c8a7f2bf92b85fefef1ee20019) |
-| Seeded reroute ordering in detailed routing | [OpenROAD-RerouteOrder](https://github.com/ABKGroup/OpenROAD-RerouteOrder/tree/f0e2c9a91688d724b74d4f5d10fe218b632b3e21) |
+| An early displacement test for detailed placement | [OpenROAD-DisplacementFilter](studies/OpenROAD-DisplacementFilter/README.md) |
+| When can design repair be skipped? | [ORFS-RepairMargins](studies/ORFS-RepairMargins/README.md) |
+| Bounding setup repair during floorplanning | [ORFS-FloorplanRepairCap](studies/ORFS-FloorplanRepairCap/README.md) |
 
-### Optimization and composition
+### 2. Concurrent verification and reporting
 
-| Study | Repository at tested revision |
+When does overlapping checks or avoiding a reload save time?
+
+| Study | Source and verification |
 |:--|:--|
-| Linear programming for local standard-cell placement | [OpenROAD-LPPlacement](https://github.com/ABKGroup/OpenROAD-LPPlacement/tree/bf5c9576548248df0fdb754110ef4b6fa450c55a) |
-| From a multicommodity flow solution to routing guides | [OpenROAD-RouteGuides](https://github.com/ABKGroup/OpenROAD-RouteGuides/tree/1bcd5dfc2ddf4a57cea1fd83597b38c1fb69c6cf) |
-| From geometric programming to two discrete gate swaps | [OpenROAD-GateSizingGP](https://github.com/ABKGroup/OpenROAD-GateSizingGP/tree/79aed0fb92b2b91e958f68e99aaf7de2c128a147) |
-| Realizing useful clock skew with legal buffers | [OpenROAD-UsefulSkew](https://github.com/ABKGroup/OpenROAD-UsefulSkew/tree/6955b78d1a416f698aa62ccdc19ad571998dc6ad) |
-| Pin assignment by linear programming | [OpenROAD-PinAssignmentLP](https://github.com/ABKGroup/OpenROAD-PinAssignmentLP/tree/0cf527901b78fa89d04124c0924387bc8b456dc3) |
-| Do improvements to OpenROAD compose? | [ORFS-Composition](https://github.com/ABKGroup/ORFS-Composition/tree/201a95d37639920d36c1d9a46d26fbfa275c8181) |
+| Overlapping equivalence checking with physical implementation | [ORFS-EquivalenceOverlap](studies/ORFS-EquivalenceOverlap/README.md) |
+| Timing metrics before the global routing database is closed | [ORFS-RouteMetrics](studies/ORFS-RouteMetrics/README.md) |
+| Parallel final reports under a fixed CPU allocation | [ORFS-ParallelReports](studies/ORFS-ParallelReports/README.md) |
 
-### Macro placement, training data and program repair
+### 3. Placement and routing
 
-| Study | Repository at tested revision |
+How do discrete cell, pin and routing choices affect the result of optimization?
+
+| Study | Source and verification |
 |:--|:--|
-| Macro placement from proxy scores to routed results | [MacroPlacement-Downstream](https://github.com/ABKGroup/MacroPlacement-Downstream/tree/aeaed5131bcec96ffe82221d0d7a7853a01e4d7b) |
-| An audit of EDA pretraining and supervised data | [EDA-CorpusAudit](https://github.com/ABKGroup/EDA-CorpusAudit/tree/8f7804df737a8bcbb2f1c42d3ceb4d40f1c68016) |
-| When does counterexample feedback improve RTL repair? | [RTL-RepairFeedback](https://github.com/ABKGroup/RTL-RepairFeedback/tree/49e3b28609d47a22ef1960172e7c6406c7283353) |
+| Linear programming for local standard-cell placement | [OpenROAD-LPPlacement](studies/OpenROAD-LPPlacement/README.md) |
+| Pin assignment by linear programming | [OpenROAD-PinAssignmentLP](studies/OpenROAD-PinAssignmentLP/README.md) |
+| From a multicommodity flow solution to routing guides | [OpenROAD-RouteGuides](studies/OpenROAD-RouteGuides/README.md) |
+| Seeded reroute ordering in detailed routing | [OpenROAD-RerouteOrder](studies/OpenROAD-RerouteOrder/README.md) |
+
+### 4. Sizing and clock skew
+
+Which numerical solutions can be implemented with real library cells?
+
+| Study | Source and verification |
+|:--|:--|
+| From geometric programming to two discrete gate swaps | [OpenROAD-GateSizingGP](studies/OpenROAD-GateSizingGP/README.md) |
+| Realizing useful clock skew with legal buffers | [OpenROAD-UsefulSkew](studies/OpenROAD-UsefulSkew/README.md) |
+
+### 5. Composition and evaluation
+
+Does adding an intervention improve the completed design flow?
+
+| Study | Source and verification |
+|:--|:--|
+| Do improvements to OpenROAD compose? | [ORFS-Composition](studies/ORFS-Composition/README.md) |
+| Module and flow comparison | [evaluate.py](evaluate.py) / [tests](test_evaluation.py) |
+
+### 6. Macro placement
+
+Do better search scores or model choices lead to better routed layouts?
+
+| Study | Source and verification |
+|:--|:--|
+| Macro placement from proxy scores to routed results | [MacroPlacement-Downstream](studies/MacroPlacement-Downstream/README.md) |
+
+### 7. Learning from design records
+
+Do examples preserve enough evidence to select or repair an action?
+
+| Study | Source and verification |
+|:--|:--|
+| An audit of EDA pretraining and supervised data | [EDA-CorpusAudit](studies/EDA-CorpusAudit/README.md) |
+| When does counterexample feedback improve RTL repair? | [RTL-RepairFeedback](studies/RTL-RepairFeedback/README.md) |
+
+Each study in this release has a README that states the approach, the finding, the limitations, the verification steps, and the license notices that apply to that study. The standard checks read the included measurements and need no network access, EDA installation, model inference, or design runs. Physical design runs require compatible designs, technology libraries, and tool builds. The corpus study distributes analyses, aggregates, and synthetic examples rather than the original conversations or CI records.
 
 ## Module comparisons
 
@@ -115,14 +150,14 @@ Because the evidence is the text we located, we restrict our conclusions to it. 
 
 [Annotations](data/papers.csv): one row per title match; DOI, disposition, table locators and full-text fingerprint where scored. Search: whole-word placement, placer, floorplan, floorplanning, detailed/global routing or router, gate sizing, clock tree (spaces or hyphens). Experimental physical implementation methods only. 2023 and 2025: sensitivity samples. `stage`: local clock. `flow`: implementation clock. `secondary`: no primary comparative time. `route`: final routing evidence. `repeat` and `spread`: repeat protocol and dispersion on fixed inputs found in the principal comparison. `prep`: preparation discussed. `link`: code link found. `abstract=number`: numerical speed claim. `alternate_2024`: alternate text or version. A zero records evidence not found under these definitions, not a failed test.
 
-## Optional upstream reconstruction
+## Rebuilding the analysis tables
 
 ```sh
-python3 -B project.py --clone study-sources rebuilt
+python3 -B project.py rebuilt
 ```
 
-Git and network required for `--clone` (12 pinned component repositories). For local source trees, omit `--clone`. Byte checks cover the software projections in [data](data), including [source digests](data/inputs.csv). Literature coding is independent of the software tables.
+[Study directory, original revision and Git tree](studies.json) | [Input checksums](data/inputs.csv)
 
 ## Attribution
 
-UC San Diego, *Trustworthy and Secure Cloud-Native Agentic OpenROAD*. NSF NAIRR Pilot Deep Discovery, Microsoft Azure. [License](LICENSE) and [notices](NOTICE).
+UC San Diego, *Trustworthy and Secure Cloud-Native Agentic OpenROAD*. NSF NAIRR Pilot Deep Discovery, Microsoft Azure. [License](LICENSE) and [notices](NOTICE). Each study directory includes its own LICENSE and NOTICE.

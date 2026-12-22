@@ -1,0 +1,3 @@
+id,case,model,variables,tolerance,warmups,repeats,gpu,gpu_ok,gpu_solve_seconds,gpu_total_seconds,gpu_objective,cpu,cpu_ok,cpu_solve_seconds,cpu_total_seconds,cpu_objective,solver_x,solver_s_saved,relative_objective_gap
+G-GP,gcd45,gpu-gp-gcd45,306,0.0001,1,5,,,,,,clarabel,5,0.02592073381,0.02771142311,5353.716064,,,
+G-GP,ibex45,gpu-gp-ibex45,292,0.0001,1,5,,,,,,clarabel,5,0.02457818296,0.03056672961,2224.263956,,,

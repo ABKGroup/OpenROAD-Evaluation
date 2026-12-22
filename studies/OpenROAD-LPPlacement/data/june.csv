@@ -1,0 +1,5 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+G-DPL,2,nangate45/gcd,,m1dpl,,clean_speedup,1,16.43580181,18.77,15.685,pass,0.0
+G-DPL,3,nangate45/ibex,,m1dpl,,clean_speedup,1,4.920655399,193.775,184.24,pass,0.0
+G-DPL,4,nangate45/jpeg,,m1dpl,,diagnostic_rules_fail,0,18.24227667,657.1,537.23,fail,0.0
+G-DPL,5,sky130hd/ibex,,m1dpl,,clean_speedup,1,3.845934053,262.485,252.39,pass,0.0

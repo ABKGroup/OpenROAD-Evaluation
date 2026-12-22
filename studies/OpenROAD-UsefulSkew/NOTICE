@@ -1,0 +1,12 @@
+OpenROAD-UsefulSkew
+Realizing useful clock skew with legal buffers
+
+Trustworthy and Secure Cloud-Native Agentic OpenROAD
+UC San Diego | NAIRR Pilot Deep Discovery | Microsoft Azure
+June 2026 research and subsequent evaluation; distribution prepared December 2026.
+The project license covers original contributions only.
+Third-party code retains its terms. See provenance.csv for transformations and source hashes.
+No sponsorship endorsement or upstream acceptance is implied.
+ORFS: The-OpenROAD-Project/OpenROAD-flow-scripts; licenses/ORFS.txt.
+OpenROAD: The-OpenROAD-Project/OpenROAD; licenses/OpenROAD.txt.
+Python bridge and selected hooks: adapted import and machine paths.

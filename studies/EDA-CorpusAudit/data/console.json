@@ -1,0 +1,322 @@
+{
+  "june": {
+    "code/build/all_recovered": 0,
+    "code/build/distinct": 151,
+    "code/build/hits": 151,
+    "code/build/off_log": 0,
+    "code/combined/all_recovered": 1,
+    "code/combined/distinct": 8276,
+    "code/combined/hits": 8276,
+    "code/combined/off_log": 0,
+    "code/eligible": 8279,
+    "code/matched_input/all_recovered": 1,
+    "code/matched_input/distinct": 8283,
+    "code/matched_input/hits": 8279,
+    "code/matched_input/off_log": 4,
+    "code/output/all_recovered": 1,
+    "code/output/distinct": 8255,
+    "code/output/from_selection": 8253,
+    "code/output/hits": 8255,
+    "code/output/off_log": 0,
+    "code/populated_logs": 74,
+    "code/raw": 21205,
+    "error_code/build/all_recovered": 0,
+    "error_code/build/distinct": 0,
+    "error_code/build/hits": 0,
+    "error_code/build/off_log": 0,
+    "error_code/combined/all_recovered": 6,
+    "error_code/combined/distinct": 7,
+    "error_code/combined/hits": 7,
+    "error_code/combined/off_log": 0,
+    "error_code/eligible": 7,
+    "error_code/matched_input/all_recovered": 6,
+    "error_code/matched_input/distinct": 7,
+    "error_code/matched_input/hits": 7,
+    "error_code/matched_input/off_log": 0,
+    "error_code/output/all_recovered": 6,
+    "error_code/output/distinct": 7,
+    "error_code/output/from_selection": 7,
+    "error_code/output/hits": 7,
+    "error_code/output/off_log": 0,
+    "error_code/populated_logs": 7,
+    "error_code/raw": 8,
+    "logs": 74,
+    "metric_literals/build/all_recovered": 0,
+    "metric_literals/build/distinct": 0,
+    "metric_literals/build/hits": 0,
+    "metric_literals/build/off_log": 0,
+    "metric_literals/combined/all_recovered": 0,
+    "metric_literals/combined/distinct": 983,
+    "metric_literals/combined/hits": 875,
+    "metric_literals/combined/off_log": 108,
+    "metric_literals/eligible": 875,
+    "metric_literals/matched_input/all_recovered": 0,
+    "metric_literals/matched_input/distinct": 875,
+    "metric_literals/matched_input/hits": 875,
+    "metric_literals/matched_input/off_log": 0,
+    "metric_literals/output/all_recovered": 0,
+    "metric_literals/output/distinct": 983,
+    "metric_literals/output/from_selection": 875,
+    "metric_literals/output/hits": 875,
+    "metric_literals/output/off_log": 108,
+    "metric_literals/populated_logs": 73,
+    "metric_literals/raw": 39003,
+    "metric_pairs/emitted": 1230,
+    "metric_pairs/hit": 1122,
+    "metric_pairs/input": 1122,
+    "pairs/emitted": 15224,
+    "pairs/hit": 15221,
+    "pairs/input": 15277,
+    "produced_chunks": 1654,
+    "produced_tokens": 1862542,
+    "raw_chars": 1810051188,
+    "raw_chunks": 75452,
+    "raw_tokens": 777407454,
+    "selected_slices": 1558,
+    "selected_tokens": 17038618,
+    "warning_code/build/all_recovered": 0,
+    "warning_code/build/distinct": 8,
+    "warning_code/build/hits": 8,
+    "warning_code/build/off_log": 0,
+    "warning_code/combined/all_recovered": 2,
+    "warning_code/combined/distinct": 423,
+    "warning_code/combined/hits": 423,
+    "warning_code/combined/off_log": 0,
+    "warning_code/eligible": 437,
+    "warning_code/matched_input/all_recovered": 2,
+    "warning_code/matched_input/distinct": 440,
+    "warning_code/matched_input/hits": 437,
+    "warning_code/matched_input/off_log": 3,
+    "warning_code/output/all_recovered": 2,
+    "warning_code/output/distinct": 422,
+    "warning_code/output/from_selection": 422,
+    "warning_code/output/hits": 422,
+    "warning_code/output/off_log": 0,
+    "warning_code/populated_logs": 74,
+    "warning_code/raw": 2000
+  },
+  "v1": {
+    "code/build/all_recovered": 0,
+    "code/build/distinct": 96,
+    "code/build/hits": 96,
+    "code/build/off_log": 0,
+    "code/combined/all_recovered": 1,
+    "code/combined/distinct": 8223,
+    "code/combined/hits": 8223,
+    "code/combined/off_log": 0,
+    "code/eligible": 8226,
+    "code/matched_input/all_recovered": 1,
+    "code/matched_input/distinct": 8230,
+    "code/matched_input/hits": 8226,
+    "code/matched_input/off_log": 4,
+    "code/output/all_recovered": 1,
+    "code/output/distinct": 8202,
+    "code/output/from_selection": 8200,
+    "code/output/hits": 8202,
+    "code/output/off_log": 0,
+    "code/populated_logs": 74,
+    "code/raw": 21205,
+    "error_code/build/all_recovered": 0,
+    "error_code/build/distinct": 0,
+    "error_code/build/hits": 0,
+    "error_code/build/off_log": 0,
+    "error_code/combined/all_recovered": 6,
+    "error_code/combined/distinct": 7,
+    "error_code/combined/hits": 7,
+    "error_code/combined/off_log": 0,
+    "error_code/eligible": 7,
+    "error_code/matched_input/all_recovered": 6,
+    "error_code/matched_input/distinct": 7,
+    "error_code/matched_input/hits": 7,
+    "error_code/matched_input/off_log": 0,
+    "error_code/output/all_recovered": 6,
+    "error_code/output/distinct": 7,
+    "error_code/output/from_selection": 7,
+    "error_code/output/hits": 7,
+    "error_code/output/off_log": 0,
+    "error_code/populated_logs": 7,
+    "error_code/raw": 8,
+    "logs": 74,
+    "metric_literals/build/all_recovered": 0,
+    "metric_literals/build/distinct": 0,
+    "metric_literals/build/hits": 0,
+    "metric_literals/build/off_log": 0,
+    "metric_literals/combined/all_recovered": 0,
+    "metric_literals/combined/distinct": 982,
+    "metric_literals/combined/hits": 874,
+    "metric_literals/combined/off_log": 108,
+    "metric_literals/eligible": 874,
+    "metric_literals/matched_input/all_recovered": 0,
+    "metric_literals/matched_input/distinct": 874,
+    "metric_literals/matched_input/hits": 874,
+    "metric_literals/matched_input/off_log": 0,
+    "metric_literals/output/all_recovered": 0,
+    "metric_literals/output/distinct": 982,
+    "metric_literals/output/from_selection": 874,
+    "metric_literals/output/hits": 874,
+    "metric_literals/output/off_log": 108,
+    "metric_literals/populated_logs": 73,
+    "metric_literals/raw": 39003,
+    "metric_pairs/emitted": 1186,
+    "metric_pairs/hit": 1078,
+    "metric_pairs/input": 1078,
+    "pairs/emitted": 14494,
+    "pairs/hit": 14491,
+    "pairs/input": 14547,
+    "produced_chunks": 1584,
+    "produced_tokens": 1794278,
+    "raw_chars": 1810051188,
+    "raw_chunks": 75452,
+    "raw_tokens": 777407454,
+    "selected_slices": 1541,
+    "selected_tokens": 16889184,
+    "warning_code/build/all_recovered": 0,
+    "warning_code/build/distinct": 8,
+    "warning_code/build/hits": 8,
+    "warning_code/build/off_log": 0,
+    "warning_code/combined/all_recovered": 2,
+    "warning_code/combined/distinct": 419,
+    "warning_code/combined/hits": 419,
+    "warning_code/combined/off_log": 0,
+    "warning_code/eligible": 433,
+    "warning_code/matched_input/all_recovered": 2,
+    "warning_code/matched_input/distinct": 436,
+    "warning_code/matched_input/hits": 433,
+    "warning_code/matched_input/off_log": 3,
+    "warning_code/output/all_recovered": 2,
+    "warning_code/output/distinct": 418,
+    "warning_code/output/from_selection": 418,
+    "warning_code/output/hits": 418,
+    "warning_code/output/off_log": 0,
+    "warning_code/populated_logs": 74,
+    "warning_code/raw": 2000
+  },
+  "vocabulary": {
+    "june/chunk_input": {
+      "code": {
+        "also_raw": 395,
+        "total": 398
+      },
+      "error_code": {
+        "also_raw": 2,
+        "total": 2
+      },
+      "metric_literals": {
+        "also_raw": 347,
+        "total": 347
+      },
+      "warning_code": {
+        "also_raw": 41,
+        "total": 43
+      }
+    },
+    "june/chunk_output": {
+      "code": {
+        "also_raw": 395,
+        "total": 395
+      },
+      "error_code": {
+        "also_raw": 2,
+        "total": 2
+      },
+      "metric_literals": {
+        "also_raw": 347,
+        "total": 445
+      },
+      "warning_code": {
+        "also_raw": 41,
+        "total": 41
+      }
+    },
+    "june/plus_build": {
+      "code": {
+        "also_raw": 395,
+        "total": 395
+      },
+      "error_code": {
+        "also_raw": 2,
+        "total": 2
+      },
+      "metric_literals": {
+        "also_raw": 347,
+        "total": 445
+      },
+      "warning_code": {
+        "also_raw": 41,
+        "total": 41
+      }
+    },
+    "raw": {
+      "code": {
+        "also_raw": 431,
+        "total": 431
+      },
+      "error_code": {
+        "also_raw": 2,
+        "total": 2
+      },
+      "metric_literals": {
+        "also_raw": 3073,
+        "total": 3073
+      },
+      "warning_code": {
+        "also_raw": 60,
+        "total": 60
+      }
+    },
+    "v1/chunk_input": {
+      "code": {
+        "also_raw": 395,
+        "total": 398
+      },
+      "error_code": {
+        "also_raw": 2,
+        "total": 2
+      },
+      "metric_literals": {
+        "also_raw": 347,
+        "total": 347
+      },
+      "warning_code": {
+        "also_raw": 41,
+        "total": 43
+      }
+    },
+    "v1/chunk_output": {
+      "code": {
+        "also_raw": 395,
+        "total": 395
+      },
+      "error_code": {
+        "also_raw": 2,
+        "total": 2
+      },
+      "metric_literals": {
+        "also_raw": 347,
+        "total": 445
+      },
+      "warning_code": {
+        "also_raw": 41,
+        "total": 41
+      }
+    },
+    "v1/plus_build": {
+      "code": {
+        "also_raw": 395,
+        "total": 395
+      },
+      "error_code": {
+        "also_raw": 2,
+        "total": 2
+      },
+      "metric_literals": {
+        "also_raw": 347,
+        "total": 445
+      },
+      "warning_code": {
+        "also_raw": 41,
+        "total": 41
+      }
+    }
+  }
+}

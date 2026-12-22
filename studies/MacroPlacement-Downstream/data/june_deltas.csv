@@ -1,0 +1,10 @@
+case,track,candidate,control,slack_pass,control_slack_pass,ecp_ns_pct,wire_pct,power_W_pct,core_area_um2_pct,occupied_um2_pct,cell_area_um2_pct,flow_s_pct,setup_wns_ns_delta,setup_tns_ns_delta,hold_wns_ns_delta,hold_tns_ns_delta,june_numeric_screen
+ariane136,D,seed19,dashboard,True,False,-36.9869318395,-26.4281367838,-1.79641086071,1.26828275387,,,,2.2117367,0,0.01566392,0.00868711,True
+ariane136,D,seed101,dashboard,False,False,-35.2020458528,-28.2098517142,-1.64174890755,1.26828275387,,,,2.1049267,0,-0.00109262,-0.01060819,True
+ariane133,D,seed43,ref-fit,False,False,-0.0657827415323,-9.66882503448,0.902259390566,0,,,,0.00371,-22.028,-0.01448579,-0.0398859,True
+ariane133,D,seed19 saved,ref-fit,False,False,-0.262034587104,-9.09210051028,0.888954182963,,,,,0.01432,1.648,-0.01495189,-0.0110615,True
+ariane133,D,seed7 density frontier,ref-fit,False,False,0.572309851331,-8.72512783401,0.94300658885,,,,,-0.03136,-3.042,-0.01507249,-0.0327177,False
+ariane133,D,seed37 row2,ref-fit,False,False,1.48815179733,-6.81698158654,0.902813774216,,,,,-0.08127,-4.673,-0.03801369,-0.0738177,False
+ariane133,D,seed37 row4,ref-fit,False,False,0.922237490315,-7.71311083983,0.867610412434,,,,,-0.05026,-2.35,0.00517941,0,False
+ariane133,D,seed37 channel relief,ref-fit,False,False,1.31401026211,-9.19773640471,0.864838494183,,,,,-0.07192,-5.612,-0.00630024,-0.00240985,False
+mempool_tile,D v0,early version,local Track C,False,False,-0.169157034113,-1.80232652424,-0.655740997369,,,,,-0.01984,4.8,-0.0196098,-2.75331,

@@ -1,0 +1,9 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+O-ORK,2,asap7/ethmac,192,ORK018_OR_SEED=17_OR_K=0.18,1.116279070x,scoped,1,10.41666669,,,,
+O-ORK,3,asap7/ethmac,24,ORK018_OR_SEED=17_OR_K=0.18,1.111111111x,scoped,1,9.999999991,,,,
+O-ORK,4,asap7/jpeg,192,ORK010_OR_SEED=17_OR_K=0.10,1.072815534x,scoped,1,6.787330318,,,,
+O-ORK,5,asap7/jpeg,24,ORK010_OR_SEED=17_OR_K=0.10,1.085106383x,scoped,1,7.843137257,,,,
+O-ORK,6,nangate45/swerv_wrapper,24,ORK005_OR_SEED=17_OR_K=0.05,1.119828x,scoped,1,10.70057187,,,,
+O-ORK,7,nangate45/swerv_wrapper,192,ORK005_OR_SEED=17_OR_K=0.05,1.293963255x,scoped,1,22.71805276,,,,
+O-ORK,8,nangate45/swerv_wrapper,NA,route-exact-cache-runtime-only-core-v7,reuse_walltime_only_clean_hit_23.53s,scoped,0,,,,,
+O-ORK,9,asap7/gcd,NA,route-exact-cache-runtime-only-core-v7,reuse_walltime_only_clean_hit_2.63s,scoped,0,,,,,

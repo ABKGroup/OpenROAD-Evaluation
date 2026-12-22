@@ -1,0 +1,4 @@
+id,case,variant,clock,role,n_A,n_B,A_s,B_s,speedup,saved_pct,floor_pct,min_A,max_A,min_B,max_B,same,tested,instances,extra_s,same_spef,tail_s,stop_s,reason,route_A_s,route_B_s
+G-PPL,gcd45,a-ppl,RTL to final report,prepared,2,2,39.4801657,44.78227132,0.8816025749,-13.42979575,-13.71394781,39.46265833,39.49767307,44.68999594,44.8745467,0,"final numeric QoR incl. wire, vias, DRC and timing",,,,,,,,
+G-PPL,ibex45,ppl-ppl,ppl to final report,prepared,2,2,317.4365525,316.1516635,1.004064154,0.4047703185,0.1871460154,317.2616192,317.6114858,315.6354504,316.6678767,0,"final numeric QoR incl. wire, vias, DRC and timing",,,,,,,,
+G-PPL,jpeg45,ppl-ppl,ppl to final report,prepared,2,2,882.7555033,889.7633859,0.9921238807,-0.793864504,-0.8913322639,881.9880785,883.5229281,889.6772489,889.8495228,0,"final numeric QoR incl. wire, vias, DRC and timing",,,,,,,,

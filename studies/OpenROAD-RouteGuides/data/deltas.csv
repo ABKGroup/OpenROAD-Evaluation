@@ -1,0 +1,2 @@
+id,case,branch,setup_ps,hold_ps,setup_tns_ps,hold_tns_ps,wire_um,vias,drc,dp_s,grt_s,drt_s,report_s,wall,wall_pct,power_mw_pct,area_um2_pct,wire_um_pct,vias_pct
+G-GRT,gcd45,b,-3.4604,-0.1858,-12.099,0,-84,108,0,0,0.16,-1.14,0,-0.8483519545,-2.155963884,0.348052467,0,-2.065404475,3.049124788

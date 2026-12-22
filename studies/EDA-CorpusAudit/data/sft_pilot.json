@@ -1,0 +1,798 @@
+{
+  "contrasts": [
+    {
+      "arm_a": "legacy_current_aligned",
+      "arm_b": "legacy_current_shuffled",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.12427272661074217,
+          "20260828": 0.12934543574507748
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 123,
+          "lower": 0.10663282287120567,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.1483552235828955
+        },
+        "point_estimate": 0.12680908117790982,
+        "prediction_tokens_across_seeds": 34332,
+        "records_across_seeds": 370
+      },
+      "evaluation_set": "current_validation_test",
+      "id": "C01-current-aligned-vs-shuffled",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.07291757689619015,
+          "20260828": -0.06694009961551906
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 123,
+          "lower": -0.08075546358900505,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.05965147704983718
+        },
+        "point_estimate": -0.0699288382558546,
+        "prediction_tokens_across_seeds": 34332,
+        "records_across_seeds": 370
+      },
+      "records": 185
+    },
+    {
+      "arm_a": "legacy_family_excluded_aligned",
+      "arm_b": "legacy_family_excluded_shuffled",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.10738250757310963,
+          "20260828": 0.113251667540487
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 123,
+          "lower": 0.09415819745106678,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.12624687819582803
+        },
+        "point_estimate": 0.11031708755679832,
+        "prediction_tokens_across_seeds": 34332,
+        "records_across_seeds": 370
+      },
+      "evaluation_set": "current_validation_test",
+      "id": "C02-current-family-excluded-aligned-vs-shuffled",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.05986943667715251,
+          "20260828": -0.06208766602586508
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 123,
+          "lower": -0.06908933674061744,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.05300824299383978
+        },
+        "point_estimate": -0.06097855135150879,
+        "prediction_tokens_across_seeds": 34332,
+        "records_across_seeds": 370
+      },
+      "records": 185
+    },
+    {
+      "arm_a": "family_script_mixed_family_balanced_aligned",
+      "arm_b": "family_script_mixed_family_balanced_shuffled",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.10845003634546363,
+          "20260828": 0.10997555199672891
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": 0.08889077865239231,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.1296366021344063
+        },
+        "point_estimate": 0.10921279417109626,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C03-family-script-aligned-vs-shuffled",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.04838028428967334,
+          "20260828": -0.0381034624733088
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": -0.052128376958185646,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.03445805809571944
+        },
+        "point_estimate": -0.043241873381491075,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "records": 194
+    },
+    {
+      "arm_a": "family_qa_augmented_aligned",
+      "arm_b": "family_qa_augmented_shuffled",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.2515389806937173,
+          "20260828": 0.25705579188481675
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 82,
+          "lower": 0.21672399360174416,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.2992111266093767
+        },
+        "point_estimate": 0.254297386289267,
+        "prediction_tokens_across_seeds": 12224,
+        "records_across_seeds": 238
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C04-family-qa-aligned-vs-shuffled",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.08486890543193717,
+          "20260828": -0.09939974640052356
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 82,
+          "lower": -0.11005136227500509,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.07637386321238156
+        },
+        "point_estimate": -0.09213432591623037,
+        "prediction_tokens_across_seeds": 12224,
+        "records_across_seeds": 238
+      },
+      "records": 119
+    },
+    {
+      "arm_a": "legacy_current_aligned",
+      "arm_b": "legacy_family_excluded_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.028341989186112693,
+          "20260828": 0.020845190665907797
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 21,
+          "lower": 0.004815984297581322,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.04512682903735335
+        },
+        "point_estimate": 0.024593589926010243,
+        "prediction_tokens_across_seeds": 7028,
+        "records_across_seeds": 68
+      },
+      "evaluation_set": "current_validation_test",
+      "id": "C05-leakage-family-present-vs-matched-excluded-contaminated-eval",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.06745340068298236,
+          "20260828": -0.07163311041548093
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 21,
+          "lower": -0.12868359985758449,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.008210687263755534
+        },
+        "point_estimate": -0.06954325554923164,
+        "prediction_tokens_across_seeds": 7028,
+        "records_across_seeds": 68
+      },
+      "records": 34
+    },
+    {
+      "arm_a": "legacy_current_aligned",
+      "arm_b": "legacy_family_excluded_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.004124853501318488,
+          "20260828": 0.005389549150307647
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 102,
+          "lower": 0.0008497675711082638,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.008433706785976474
+        },
+        "point_estimate": 0.0047572013258130675,
+        "prediction_tokens_across_seeds": 27304,
+        "records_across_seeds": 302
+      },
+      "evaluation_set": "current_validation_test",
+      "id": "C06-leakage-family-present-vs-matched-excluded-clean-eval",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.03214844894520949,
+          "20260828": 0.03345091378552593
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 102,
+          "lower": 0.023519268081969733,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.04219716288226608
+        },
+        "point_estimate": 0.03279968136536771,
+        "prediction_tokens_across_seeds": 27304,
+        "records_across_seeds": 302
+      },
+      "records": 151
+    },
+    {
+      "arm_a": "family_script_augmented_aligned",
+      "arm_b": "family_script_non_augmented_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.020501822952160284,
+          "20260828": 0.019070365385489074
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": 0.003961380010049211,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.03472054886216061
+        },
+        "point_estimate": 0.019786094168824677,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C07-augmented-vs-non-augmented-script-all",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.7737814331470628,
+          "20260828": -0.7735709559992731
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": -1.0064890627310215,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.5611589690303224
+        },
+        "point_estimate": -0.7736761945731679,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "records": 194
+    },
+    {
+      "arm_a": "family_script_augmented_aligned",
+      "arm_b": "family_script_non_augmented_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.022767193998811646,
+          "20260828": 0.023061961527035057
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": 0.0037046857439281076,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.04095439771647535
+        },
+        "point_estimate": 0.02291457776292335,
+        "prediction_tokens_across_seeds": 33660,
+        "records_across_seeds": 294
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C08-augmented-vs-non-augmented-script-on-augmented",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -1.0896938131313132,
+          "20260828": -1.093072730986334
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": -1.3252566365608196,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.8546714602751024
+        },
+        "point_estimate": -1.0913832720588235,
+        "prediction_tokens_across_seeds": 33660,
+        "records_across_seeds": 294
+      },
+      "records": 147
+    },
+    {
+      "arm_a": "family_script_augmented_aligned",
+      "arm_b": "family_script_non_augmented_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.013142974329280062,
+          "20260828": 0.006104033970276009
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 46,
+          "lower": -0.008595790293439133,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.029269547591762573
+        },
+        "point_estimate": 0.009623504149778035,
+        "prediction_tokens_across_seeds": 10362,
+        "records_across_seeds": 94
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C09-augmented-vs-non-augmented-script-on-non-augmented",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.2524307566106929,
+          "20260828": 0.26430105192047865
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 46,
+          "lower": 0.22408115852861193,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.29427236609806506
+        },
+        "point_estimate": 0.2583659042655858,
+        "prediction_tokens_across_seeds": 10362,
+        "records_across_seeds": 94
+      },
+      "records": 47
+    },
+    {
+      "arm_a": "family_script_mixed_family_balanced_aligned",
+      "arm_b": "family_script_mixed_record_weighted_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.02172386817954659,
+          "20260828": 0.025613613647721595
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": 0.01486026663786856,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.0336390536809
+        },
+        "point_estimate": 0.023668740913634093,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C10-family-balanced-vs-record-weighted-script",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.05233569294898006,
+          "20260828": -0.050201816705283724
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": -0.10012923903423725,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.005214026904908429
+        },
+        "point_estimate": -0.05126875482713189,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "records": 194
+    },
+    {
+      "arm_a": "family_script_mixed_family_balanced_aligned",
+      "arm_b": "family_script_augmented_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.007331561491981282,
+          "20260828": 0.015425880809595203
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": 0.0037062619353754765,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.01962403711688289
+        },
+        "point_estimate": 0.011378721150788243,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C11-mixed-balanced-vs-augmented-script",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.0033371098541638273,
+          "20260828": -0.0010946231429739676
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": -0.022167705594546727,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.024683943668305158
+        },
+        "point_estimate": 0.0011212433555949299,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "records": 194
+    },
+    {
+      "arm_a": "family_script_mixed_family_balanced_aligned",
+      "arm_b": "family_script_non_augmented_aligned",
+      "association_gap_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": 0.027833384444141566,
+          "20260828": 0.034496246195084276
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": 0.017153846779675675,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": 0.04526237194822099
+        },
+        "point_estimate": 0.03116481531961292,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "evaluation_set": "family_disjoint_holdout",
+      "id": "C12-mixed-balanced-vs-non-augmented-script",
+      "matched_nll_delta_a_minus_b": {
+        "by_seed": {
+          "20260826": -0.770444323292899,
+          "20260828": -0.7746655791422471
+        },
+        "family_cluster_bootstrap_95": {
+          "clusters": 118,
+          "lower": -1.02573445011928,
+          "samples": 5000,
+          "seed": 20260829,
+          "upper": -0.5447611518630489
+        },
+        "point_estimate": -0.772554951217573,
+        "prediction_tokens_across_seeds": 44022,
+        "records_across_seeds": 388
+      },
+      "records": 194
+    }
+  ],
+  "retention": [
+    {
+      "arm": "family_qa_augmented_aligned",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.004444166249374061,
+          "20260828": 0.006366692896487588
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.005405429572930825,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_qa_augmented_aligned",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.023391634050880628,
+          "20260828": 0.02696917808219178
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.025180406066536203,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_qa_augmented_shuffled",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.01902854281422133,
+          "20260828": 0.021487588525645612
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.020258065669933472,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_qa_augmented_shuffled",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.023911448140900196,
+          "20260828": 0.02320817025440313
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.023559809197651663,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_augmented_aligned",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.12863044566850276,
+          "20260828": 0.16194827956220045
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.1452893626153516,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_augmented_aligned",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.07439456947162426,
+          "20260828": 0.10059931506849315
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.0874969422700587,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_mixed_family_balanced_aligned",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.1507529150869161,
+          "20260828": 0.18624365119107233
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.1684982831389942,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_mixed_family_balanced_aligned",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.0759845890410959,
+          "20260828": 0.10772382583170255
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.09185420743639922,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_mixed_family_balanced_shuffled",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.14075577652192575,
+          "20260828": 0.17809750339795408
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.15942663995993991,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_mixed_family_balanced_shuffled",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.07084760273972603,
+          "20260828": 0.0976027397260274
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.0842251712328767,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_mixed_record_weighted_aligned",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.10373596108448387,
+          "20260828": 0.13311037985549753
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.1184231704699907,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_mixed_record_weighted_aligned",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.05873899217221135,
+          "20260828": 0.07723825831702544
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.06798862524461839,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_non_augmented_aligned",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.04540739680949996,
+          "20260828": 0.049323985978968456
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.04736569139423421,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "family_script_non_augmented_aligned",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.04589652641878669,
+          "20260828": 0.05519202544031311
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.0505442759295499,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_current_aligned",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.07445990414192717,
+          "20260828": 0.09777165748622935
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.08611578081407827,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_current_aligned",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.04397015655577299,
+          "20260828": 0.06503791585127201
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.0545040362035225,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_current_shuffled",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.07004256384576865,
+          "20260828": 0.09085056155662065
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.08044656270119464,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_current_shuffled",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.038741438356164386,
+          "20260828": 0.058677837573385516
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.048709637964774954,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_family_excluded_aligned",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.07063273481651049,
+          "20260828": 0.09600114457400387
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.08331693969525718,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_family_excluded_aligned",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.0432057240704501,
+          "20260828": 0.06534368884540118
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.054274706457925634,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_family_excluded_shuffled",
+      "evaluation_set": "prior_eda_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.07095464625509693,
+          "20260828": 0.09548250947850347
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.0832185778668002,
+        "prediction_tokens_across_seeds": 27958,
+        "records_across_seeds": 64
+      }
+    },
+    {
+      "arm": "legacy_family_excluded_shuffled",
+      "evaluation_set": "general_wikitext_heldout",
+      "nll_delta_arm_minus_base": {
+        "by_seed": {
+          "20260826": 0.04045376712328767,
+          "20260828": 0.05880014677103718
+        },
+        "family_cluster_bootstrap_95": null,
+        "point_estimate": 0.049626956947162425,
+        "prediction_tokens_across_seeds": 32704,
+        "records_across_seeds": 64
+      }
+    }
+  ],
+  "settings": {
+    "arms": 11,
+    "base_results": 1,
+    "current_eval_records": 185,
+    "family_disjoint_eval_records": 313,
+    "optimization_seeds": [
+      20260826,
+      20260828
+    ],
+    "payload_included": false,
+    "retention_records_per_set": 32,
+    "total_training_prediction_tokens": 720896,
+    "trained_results": 22,
+    "training_prediction_tokens_per_cell": 32768,
+    "weights_retained": false
+  }
+}

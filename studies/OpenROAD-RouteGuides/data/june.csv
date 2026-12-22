@@ -1,0 +1,5 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+G-GRT,6,nangate45/gcd,,m2grt_h3v4m,,clean_speedup,1,6.896551724,29,27,pass,0.0
+G-GRT,7,nangate45/ibex,,m2grt_guidefb_h3v4lm2,,clean_speedup,1,4.227642276,307.5,294.5,pass,0.0
+G-GRT,8,nangate45/jpeg,,m2grt_jpeg_top1_h3v4lm2,,clean_neutral,0,-0.1051524711,951,952,pass,0.0
+G-GRT,9,sky130hd/ibex,,m2grt_sky130ibex_top1_m3m4lm2,,clean_tiny_speedup,0,0.1232032854,1217.5,1216,pass,0.0

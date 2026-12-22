@@ -1,0 +1,7 @@
+id,case,policy,candidate_count,context_budgeted_count,context_ordered_count,context_selected_count,final_selected_count,initial_selected_count,pre_context_selected_count,sta_candidate_filter_kept_count,sta_candidate_filter_rejected_count,applied,action_digest,post_timing_pass,setup_delta_ps,setup_tns_delta_ps,hold_delta_ps,hold_tns_delta_ps,price_and_solve_s,apply_and_check_s
+G-GP,gcd45,sky,178,7,16,16,7,7,18,7,0,7,62bffad4e9061eb0ee8c820be98f6caa1771e90818556497e34c4633c6e6131a,1,0,0,-0.09198197759,0,3.342390236,17.92535934
+G-GP,gcd45,jpeg,178,7,17,17,7,7,19,7,0,7,62bffad4e9061eb0ee8c820be98f6caa1771e90818556497e34c4633c6e6131a,1,0,0,-0.09198197759,0,3.342390236,18.57680704
+G-GP,ibex45,sky,185,5,5,5,5,5,5,5,0,5,cd068ea3d27d79aba89e30ba0ba79af56f78fdff54f3dce057129cfb1247cea2,1,0,0,0,0,4.039851792,103.4352573
+G-GP,ibex45,jpeg,185,5,5,5,5,5,5,5,0,5,cd068ea3d27d79aba89e30ba0ba79af56f78fdff54f3dce057129cfb1247cea2,1,0,0,0,0,4.039851792,70.57158918
+G-GP,jpeg45,sky,183,0,0,0,0,0,0,0,0,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,1,0,0,0,0,3.23771736,42.8483396
+G-GP,jpeg45,jpeg,183,0,0,0,0,0,0,0,0,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,1,0,0,0,0,3.23771736,37.72871935

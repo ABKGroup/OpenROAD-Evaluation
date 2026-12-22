@@ -1,0 +1,9 @@
+group,rows,tokens,token_pct,from_view,subtract
+Formal stages (EQY),2968085,1145895500,35.24359,eqy_ship,
+Adjacent CI,2437370,1138276415,35.00925,ci_adjacent,
+Other stages,1198223,559154139,17.19755,nonformal_stage_ship,
+Repository files,57821,203324778,6.25353,source,
+EDA-labeled CI,329160,134691387,4.14262,ci_eda,
+Console chunks and build summaries,41134,49167576,1.51222,chunks_ship,
+Other top-level material,35540,20416010,0.62792,flow_ship,blob_ship
+Other direct runs and states,681,432931,0.01332,blob_ship,stage_ship chunks_ship

@@ -1,0 +1,6 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+O-DPL,2,jpeg,64,exact_cpu,38.300733%,scoped,1,38.300733,,,,
+O-DPL,3,dynamic_node,64,exact_cpu,32.760664%,scoped,1,32.760664,,,,
+O-DPL,4,black_parrot,64,exact_cpu,29.745385%,scoped,1,29.745385,,,,
+O-DPL,5,swerv_wrapper,64,exact_cpu,28.912876%,scoped,1,28.912876,,,,
+O-DPL,6,black_parrot_dpo2x1,64,approximate_cpu,31.037006%,scoped,0,31.037006,,,,

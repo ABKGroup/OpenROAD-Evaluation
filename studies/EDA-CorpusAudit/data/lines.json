@@ -1,0 +1,35 @@
+{
+  "bare": {
+    "bytes_across_logs": 3851,
+    "distinct_lines": 13270320,
+    "distinct_log_line_pairs": 13270340,
+    "line_types_across_logs": 20,
+    "lines": 15855642,
+    "normalized_bytes": 1796059886,
+    "occurrences_across_logs": 63,
+    "unique_bytes": 1548098162,
+    "within_log_unique_bytes": 1548099647
+  },
+  "number_mask": {
+    "bytes_across_logs": 1174339749,
+    "distinct_lines": 306507,
+    "distinct_log_line_pairs": 1604062,
+    "line_types_across_logs": 78644,
+    "lines": 15659488,
+    "normalized_bytes": 1256222022,
+    "occurrences_across_logs": 15270235,
+    "unique_bytes": 72856618,
+    "within_log_unique_bytes": 229872594
+  },
+  "timestamp": {
+    "bytes_across_logs": 943793708,
+    "distinct_lines": 2887331,
+    "distinct_log_line_pairs": 8171654,
+    "line_types_across_logs": 475030,
+    "lines": 15659488,
+    "normalized_bytes": 1341973883,
+    "occurrences_across_logs": 12049755,
+    "unique_bytes": 340138692,
+    "within_log_unique_bytes": 858940164
+  }
+}

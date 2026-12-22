@@ -1,0 +1,4 @@
+id,case,variant,clock,role,n_A,n_B,A_s,B_s,speedup,saved_pct,floor_pct,min_A,max_A,min_B,max_B,same,tested,instances,extra_s,same_spef,tail_s,stop_s,reason,route_A_s,route_B_s
+G-GP,gcd45,guard-gp,CTS with STA-filtered sizing to final report,prepared,2,2,28.37234223,33.08002195,0.857688132,-16.59249588,-17.48596886,28.19574474,28.54893973,33.03400001,33.12604388,0,"final numeric QoR incl. wire, vias, DRC and timing",,,,,,,,
+G-GP,ibex45,cts-gp,cts to final report,prepared,2,2,277.1820282,274.5088277,1.009738122,0.9644205767,0.7285953646,276.86826,277.4957964,274.1666447,274.8510107,0,"final numeric QoR incl. wire, vias, DRC and timing",,,,,,,,
+G-GP,ibex45,guard-gp,CTS with STA-filtered sizing to final report,prepared,2,2,276.4019644,283.4450129,0.9751519759,-2.548118109,-2.833856426,275.803566,277.0003627,283.2705827,283.6194431,0,"final numeric QoR incl. wire, vias, DRC and timing",,,,,,,,

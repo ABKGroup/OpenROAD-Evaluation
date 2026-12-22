@@ -1,0 +1,10 @@
+id,case,variant,clock,role,n_A,n_B,A_s,B_s,speedup,saved_pct,floor_pct,min_A,max_A,min_B,max_B,same,tested,instances,extra_s,same_spef,tail_s,stop_s,reason,route_A_s,route_B_s
+O-GRT,aes45,metrics only,reload vs in-memory cost,model,3,3,1.666302921,0.712424,2.338920251,57.24522889,57.1339667,1.66623535,1.666647449,0.71151,0.714249,1,four timing values,,,,,,,,
+O-GRT,ibex45,metrics only,reload vs in-memory cost,model,3,3,1.766355667,0.75292,2.346007102,57.37438309,56.02086476,1.716716338,1.766915457,0.751508,0.754997,1,four timing values,,,,,,,,
+O-GRT,ibexsky,metrics only,reload vs in-memory cost,model,3,3,1.916829111,0.739545,2.59190328,61.41831341,61.04660055,1.916767241,1.918479012,0.730357,0.746646,1,four timing values,,,,,,,,
+O-GRT,jpeg45,metrics only,reload vs in-memory cost,model,3,3,4.526964927,2.351827,1.924871569,48.04848198,47.95384322,4.520262677,4.578744847,2.343779,2.352623,1,four timing values,,,,,,,,
+O-GRT,rv32sky,metrics only,reload vs in-memory cost,model,3,3,0.9156998266,0.218578,4.189350376,76.1299507,75.66412127,0.9150481168,0.9157726765,0.216853,0.222685,1,four timing values,,,,,,,,
+O-GRT,sha45,metrics only,reload vs in-memory cost,model,3,3,1.366148612,0.55668,2.454100402,59.25187089,57.55356406,1.366084071,1.368100163,0.529553,0.579854,1,four timing values,,,,,,,,
+O-GRT,aes45,retain full report,report + incremental cost,model,3,3,4.820624029,5.533332737,0.8711972075,-14.78457361,-19.12266586,4.773085721,4.822027028,5.491996599,5.685826954,1,"guide, full report and JSON",,0.713626,,,,,,
+O-GRT,ibex45,retain full report,report + incremental cost,model,3,3,7.975015685,8.727604696,0.9137691225,-9.436834245,-10.14767518,7.925166465,8.030291652,8.722129105,8.729386616,1,"guide, full report and JSON",,0.748863,,,,,,
+O-GRT,sha45,retain full report,report + incremental cost,model,3,3,4.121930974,4.610186416,0.8940920392,-11.84530855,-16.73867841,4.072690384,4.124412913,4.604785433,4.754404931,1,"guide, full report and JSON",,0.532969,,,,,,

@@ -1,0 +1,22 @@
+{
+  "measures": {
+    "parent_count": 184,
+    "parent_docs": 184,
+    "parent_test": 2439,
+    "parent_tokens": 86656,
+    "rtl_answer": 0,
+    "rtl_documents": 630,
+    "rtl_test": 630,
+    "rtl_tokens": 313945,
+    "test_uris": 155,
+    "train_rtl_docs": 25816,
+    "train_uris": 152,
+    "uri_docs": 11230,
+    "uri_test": 2440,
+    "uri_tokens": 4569557
+  },
+  "training": {
+    "july_campaign": 859790,
+    "port_crawl": 1845258
+  }
+}

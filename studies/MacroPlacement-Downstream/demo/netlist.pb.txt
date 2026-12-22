@@ -1,0 +1,157 @@
+node {
+  name: "a"
+  attr {
+    key: "type"
+    value {
+      placeholder: "MACRO"
+    }
+  }
+  attr {
+    key: "width"
+    value {
+      f: 10
+    }
+  }
+  attr {
+    key: "height"
+    value {
+      f: 10
+    }
+  }
+  attr {
+    key: "x"
+    value {
+      f: 15
+    }
+  }
+  attr {
+    key: "y"
+    value {
+      f: 25
+    }
+  }
+  attr {
+    key: "orientation"
+    value {
+      placeholder: "N"
+    }
+  }
+}
+node {
+  name: "b"
+  attr {
+    key: "type"
+    value {
+      placeholder: "MACRO"
+    }
+  }
+  attr {
+    key: "width"
+    value {
+      f: 10
+    }
+  }
+  attr {
+    key: "height"
+    value {
+      f: 10
+    }
+  }
+  attr {
+    key: "x"
+    value {
+      f: 75
+    }
+  }
+  attr {
+    key: "y"
+    value {
+      f: 85
+    }
+  }
+  attr {
+    key: "orientation"
+    value {
+      placeholder: "N"
+    }
+  }
+}
+node {
+  name: "a/p"
+  input: "b/p"
+  attr {
+    key: "type"
+    value {
+      placeholder: "MACRO_PIN"
+    }
+  }
+  attr {
+    key: "macro_name"
+    value {
+      placeholder: "a"
+    }
+  }
+  attr {
+    key: "x_offset"
+    value {
+      f: 0
+    }
+  }
+  attr {
+    key: "y_offset"
+    value {
+      f: 0
+    }
+  }
+  attr {
+    key: "x"
+    value {
+      f: 15
+    }
+  }
+  attr {
+    key: "y"
+    value {
+      f: 25
+    }
+  }
+}
+node {
+  name: "b/p"
+  attr {
+    key: "type"
+    value {
+      placeholder: "MACRO_PIN"
+    }
+  }
+  attr {
+    key: "macro_name"
+    value {
+      placeholder: "b"
+    }
+  }
+  attr {
+    key: "x_offset"
+    value {
+      f: 0
+    }
+  }
+  attr {
+    key: "y_offset"
+    value {
+      f: 0
+    }
+  }
+  attr {
+    key: "x"
+    value {
+      f: 75
+    }
+  }
+  attr {
+    key: "y"
+    value {
+      f: 85
+    }
+  }
+}

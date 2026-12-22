@@ -1,0 +1,4 @@
+mapped,stock,scope,matched_placement_effect,mapped_threads,stock_threads,ecp_ns_pct,wire_pct,power_W_pct,core_area_um2_pct,occupied_um2_pct,cell_area_um2_pct,setup_wns_ns_delta,setup_tns_ns_delta,hold_wns_ns_delta,hold_tns_ns_delta
+ariane136-archive,ariane136-stock,different design inputs and flow settings,False,12,6,-36.9865439761,-26.4276211035,-1.7957971228,1.26828275387,71.4979040808,-24.1743820394,2.2117667,0,0.01566392,0.00868711
+ariane136-hier-gap16,ariane136-stock,different design inputs and flow settings,False,12,6,-30.5777884791,-14.4501936181,-0.851254480287,1.26828275387,71.817269519,-23.4242473597,1.8285267,0,-0.01216009,-0.17256189
+ariane136-smoke-finish,ariane136-stock,different design inputs and flow settings,False,12,6,-36.6444402349,-21.7017818472,-1.36740806206,1.26828275387,71.6315297872,-23.8621130307,2.1913067,0,-0.00112243,-0.05544929

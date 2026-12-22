@@ -1,0 +1,4504 @@
+{
+  "checks": [
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -3.333e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -3.139e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -3.055e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.98e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.957e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.939e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.899e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.883e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.855e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.812e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.805e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.757e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.748e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.732e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.729e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.71e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.651e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.624e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.578e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.575e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.569e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.54e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.533e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.52e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.469e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.463e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.455e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.45e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.416e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.4e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.397e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.393e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.367e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.358e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.33e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.318e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.318e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.313e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.306e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.304e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.299e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.286e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.283e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.244e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.235e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[3]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.23e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.229e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.213e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.176e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[1]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.17e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.168e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.154e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.146e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.119e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[1]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.113e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.108e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.105e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.103e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.102e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.098e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.084e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.083e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.082e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.075e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.07e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.069e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.059e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.054e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.05e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.049e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.048e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.039e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.037e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.033e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.032e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.032e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.03e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.025e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.023e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.021e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.021e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[14]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.012e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.011e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.009e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -2.001e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.997e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.997e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.993e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.988e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.987e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[13]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.986e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.98e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.956e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.948e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.936e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.936e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.935e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.931e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.915e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.901e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.901e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.884e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.882e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.878e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.868e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.867e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[14]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.841e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.837e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.833e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[13]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.82e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.812e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.809e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.805e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[3]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.802e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.8e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.799e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.796e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.796e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.793e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.79e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.79e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.789e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.785e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.777e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.765e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.762e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.761e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.757e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.754e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.749e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.746e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[12]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.743e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.741e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.738e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.732e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.731e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.725e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.725e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.722e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.72e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.717e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.716e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[3]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.716e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.71e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.705e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.705e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.699e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.691e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.691e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.684e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.674e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.664e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.663e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.663e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.661e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.658e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.648e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.632e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[8]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.631e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.631e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.63e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.625e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.615e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[0]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.614e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.612e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.602e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[10]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.593e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.592e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.591e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.59e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.585e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.58e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[8]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.579e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.575e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.573e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.572e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.569e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.562e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.557e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.557e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.545e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.543e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.533e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.529e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.52e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[10]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.516e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.514e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.503e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.502e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.496e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.495e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.493e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.488e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.488e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.488e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.485e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.481e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.479e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.478e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.469e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.469e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.467e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.461e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.461e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.461e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.46e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.458e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.457e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.452e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.451e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.449e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.449e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.444e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.443e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.443e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[0]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.442e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[12]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.434e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.431e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[8]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.43e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[13]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.427e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.422e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.42e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.418e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.413e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.413e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.412e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.409e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.409e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.408e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.405e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.399e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.397e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.393e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.391e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.387e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.387e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.384e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.382e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.382e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.38e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.379e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.378e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.376e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.375e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.371e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.367e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.367e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.365e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.365e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[0]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.364e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[14]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.354e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.346e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.345e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.338e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.338e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.336e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.334e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.333e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[10]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.33e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.329e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.328e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.318e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.317e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.313e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.312e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.308e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.304e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.304e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.292e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.288e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.277e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.276e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.266e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.262e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.257e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.239e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.232e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.231e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.225e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.218e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.214e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.213e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.213e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.213e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.207e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.205e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[13]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.205e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.204e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.195e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.195e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.195e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.193e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.191e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.189e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.187e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.187e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.187e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.184e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.17e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.169e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.164e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.163e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.161e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[3]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.159e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.158e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.158e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.156e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.155e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.152e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.148e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.148e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.143e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.135e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[13]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.132e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.13e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.128e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[14]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.126e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[11]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.122e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[0]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.12e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.117e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.114e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.113e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.111e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.102e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.101e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.099e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[13]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.099e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.097e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.096e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.086e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.085e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.085e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.084e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.074e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.069e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[0]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.066e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.065e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[12]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.061e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.06e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.056e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.048e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.047e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.045e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.038e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.028e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.017e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.015e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.015e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.009e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[8]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.006e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -1.004e-11,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[1]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.998e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.997e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[8]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.969e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.956e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.926e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.87e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.84e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.832e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.816e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.774e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.77e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[5]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.708e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.631e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.609e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.606e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.591e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.56e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.522e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.493e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.49e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.479e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.427e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.424e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.407e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.392e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.387e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.376e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.338e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.292e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.278e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.252e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.225e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.214e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.211e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[5]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.208e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.165e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.157e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[2]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.125e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.095e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[10]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.09e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.088e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.084e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9.026e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -9e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.945e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[0]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.932e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.875e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.851e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[8]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.838e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.824e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.817e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[9]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.748e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.74e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[12]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.7e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.696e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.681e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.667e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[5]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.637e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.616e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[12]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.525e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.471e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[12]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.461e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.409e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[14]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.394e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.372e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[6]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.325e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.316e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.3e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[5]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.257e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.249e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.248e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[3]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.244e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.243e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.212e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.196e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[1]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.19e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[11]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.173e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.153e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.109e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -8.047e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.998e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.977e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.955e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.791e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[14]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.786e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[14]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.77e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.77e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.766e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.755e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.727e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.724e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.699e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[6]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.683e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[5]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.66e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.628e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[2]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.624e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.611e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.586e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[10]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.575e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.557e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.476e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.437e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[8]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[8]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.434e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.412e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[13]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.382e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[10]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.322e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.28e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.195e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.192e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.165e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -7.03e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.997e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.959e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[7]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.944e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[13]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.926e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[5]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[6]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.916e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.909e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.907e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.878e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[5]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.84e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[4]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.813e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.785e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.719e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.687e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.686e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[6]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[14]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.637e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.603e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.583e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.561e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[9]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.553e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[5]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.552e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[4]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.492e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[12]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.469e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.468e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.454e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.433e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[10]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.433e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.432e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[3]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.36e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[3]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.355e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[8]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.34e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[10]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.336e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.294e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[1]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.252e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[14]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[15]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.248e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.b_reg.out[14]$_DFFE_PP_/QN",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[9]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.24e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[7]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[11]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.239e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[12]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.167e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[10]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    },
+    {
+      "endpoint": "resp_msg[7]",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -6.147e-12,
+      "source_clock": "core_clock",
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+      "target_clock": "core_clock"
+    }
+  ]
+}

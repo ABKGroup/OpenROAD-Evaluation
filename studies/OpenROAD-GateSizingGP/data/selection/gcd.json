@@ -1,0 +1,94 @@
+{
+  "apply": {
+    "applied": [
+      {
+        "candidate_cell": "NOR2_X1",
+        "current_cell": "NOR2_X4",
+        "fraction": 0.9999998193486083,
+        "index": 17,
+        "instance": "_537_",
+        "leakage_saving": 63.598597999999996,
+        "max_delta_ps": 19.84530383243917
+      }
+    ]
+  },
+  "deltas": {
+    "hold_tns": 0.0,
+    "hold_wns": 0.0,
+    "setup_tns": -2.0841992021125577e-10,
+    "setup_wns": -3.513775381769335e-11
+  },
+  "elapsed_seconds": 2.825657468289137,
+  "limits": {
+    "hold_tns_min_delta_ps": -0.001,
+    "hold_wns_min_delta_ps": -5.0,
+    "setup_tns_min_delta_ps": -0.001,
+    "setup_wns_min_delta_ps": -0.001
+  },
+  "post_reload": {
+    "check_placement": {
+      "ok": true
+    },
+    "timing": {
+      "endpoint_count": 75,
+      "hold_tns": 0.0,
+      "hold_wns": 6.092991389206048e-11,
+      "setup_tns": -5.617847298466927e-10,
+      "setup_wns": -6.806352703669916e-11
+    },
+    "timing_gate": {
+      "checks": {
+        "hold_tns": true,
+        "hold_wns": true,
+        "post_hold_tns": true,
+        "post_hold_wns": true,
+        "post_setup_tns": true,
+        "post_setup_wns": true,
+        "setup_tns": false,
+        "setup_wns": false
+      },
+      "deltas_ps": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": -208.41992021125577,
+        "setup_wns": -35.13775381769335
+      },
+      "limits_ps": {
+        "hold_tns_min_delta": -0.001,
+        "hold_wns_min_delta": -5.0,
+        "post_hold_tns_min": null,
+        "post_hold_wns_min": null,
+        "post_setup_tns_min": null,
+        "post_setup_wns_min": null,
+        "setup_tns_min_delta": -0.001,
+        "setup_wns_min_delta": -0.001
+      },
+      "ok": false,
+      "post_ps": {
+        "hold_tns": 0.0,
+        "hold_wns": 60.92991389206048,
+        "setup_tns": -561.7847298466927,
+        "setup_wns": -68.06352703669916
+      }
+    }
+  },
+  "pre": {
+    "endpoint_count": 75,
+    "hold_tns": 0.0,
+    "hold_wns": 6.092991389206048e-11,
+    "setup_tns": -3.5336480963543693e-10,
+    "setup_wns": -3.2925773219005805e-11
+  },
+  "schema": "gpu-boyd.rsz.apply.v0",
+  "selection_counts": {
+    "candidate_count": 182,
+    "context_budgeted_count": 34,
+    "context_ordered_count": 34,
+    "context_selected_count": 34,
+    "final_selected_count": 1,
+    "initial_selected_count": 1,
+    "pre_context_selected_count": 34,
+    "sta_candidate_filter_kept_count": null,
+    "sta_candidate_filter_rejected_count": null
+  }
+}

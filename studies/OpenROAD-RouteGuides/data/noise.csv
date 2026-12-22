@@ -1,0 +1,5 @@
+id,design,row,included,june_raw_pct,threads,comparison,wall_delta,wall_ci95,wall_verdict,wall_threshold,wall_sigma,cpu_delta,cpu_ci95,cpu_verdict,cpu_threshold,cpu_sigma,metadata_delta,metadata_ci95,metadata_verdict,metadata_threshold,metadata_sigma
+G-GRT,nangate45/gcd,6,1,6.896551724,16,1,-0.1,0.2234743833,within_noise,0.4843690959,0.1614563653,-0.325,0.4696848731,within_noise,1.723227923,0.5744093076,-0.1,0.2234743833,within_noise,0.3077126992,0.1025708997
+G-GRT,nangate45/ibex,7,1,4.227642276,16,1,2.03,1.219381515,within_noise,2.808896534,0.9362988446,5.775,3.527251309,within_noise,7.678029764,2.559343255,2.03,1.219381515,within_noise,2.73902326,0.9130077535
+G-GRT,nangate45/jpeg,8,0,-0.1051524711,16,1,2.76,3.742830287,insufficient_noise_baseline,,,7.35,8.984948703,insufficient_noise_baseline,,,2.76,3.742830287,insufficient_noise_baseline,,
+G-GRT,sky130hd/ibex,9,0,0.1232032854,16,1,0.82,2.033730228,insufficient_noise_baseline,,,4.805,1.979915321,insufficient_noise_baseline,,,0.82,2.033730228,insufficient_noise_baseline,,

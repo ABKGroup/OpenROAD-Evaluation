@@ -1,0 +1,3 @@
+id,design,row,included,june_raw_pct,threads,comparison,wall_delta,wall_ci95,wall_verdict,wall_threshold,wall_sigma,cpu_delta,cpu_ci95,cpu_verdict,cpu_threshold,cpu_sigma,metadata_delta,metadata_ci95,metadata_verdict,metadata_threshold,metadata_sigma
+G-SKEW,nangate45/ibex,32,1,5.12,16,1,-1.84,0.42401283,within_noise,2.808896534,0.9362988446,-8.62,1.772364613,speedup,7.678029764,2.559343255,-1.84,0.42401283,within_noise,2.73902326,0.9130077535
+G-SKEW,nangate45/gcd,33,1,7.01754386,16,1,-1.985,0.1095673309,speedup,0.4843690959,0.1614563653,-8.3,0.4437138718,speedup,1.723227923,0.5744093076,-1.985,0.1095673309,speedup,0.3077126992,0.1025708997

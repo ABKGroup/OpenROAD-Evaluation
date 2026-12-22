@@ -1,0 +1,50 @@
+{
+  "added_prediction_tokens_per_arm": 65408,
+  "differences": {
+    "general_wikitext_heldout": {
+      "bootstrap_samples": 5000,
+      "ci95_cluster_bootstrap": [
+        -0.002232142857142857,
+        -0.0006879892367906066
+      ],
+      "cluster_unit": "record",
+      "clusters": 64,
+      "observed_by_seed": {
+        "20260820": -0.0014677103718199191,
+        "20260822": -0.0014524217221136837
+      },
+      "observed_seed_mean": -0.0014600660469668014,
+      "records": 64
+    },
+    "prior_eda_heldout": {
+      "bootstrap_samples": 5000,
+      "ci95_cluster_bootstrap": [
+        -0.0017657295945769402,
+        0.0009227418070123985
+      ],
+      "cluster_unit": "record",
+      "clusters": 64,
+      "observed_by_seed": {
+        "20260820": -0.0003403892237310302,
+        "20260822": -0.00043115968339257904
+      },
+      "observed_seed_mean": -0.0003857744535618046,
+      "records": 64
+    },
+    "source_heldout": {
+      "bootstrap_samples": 5000,
+      "ci95_cluster_bootstrap": [
+        -0.004374559950159943,
+        0.0005614833999508484
+      ],
+      "cluster_unit": "source_repository",
+      "clusters": 10,
+      "observed_by_seed": {
+        "20260820": -0.0016290290489453518,
+        "20260822": -0.0024248905690409384
+      },
+      "observed_seed_mean": -0.002026959808993145,
+      "records": 41
+    }
+  }
+}

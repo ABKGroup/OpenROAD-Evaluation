@@ -1,0 +1,16 @@
+trial,line,op,wall_s,rc
+gpu-dpl-gcd45,1,extract_dpl,8.487630092,0
+gpu-dpl-gcd45,2,cupdlpx,4.550387491,0
+gpu-dpl-gcd45,3,scipy-highs,4.084174434,0
+gpu-dpl-gcd45,4,round,1.482533227,0
+gpu-dpl-gcd45,5,apply_dpl,4.395195153,0
+gpu-dpl-ibex45,1,extract_dpl,1.478228193,1
+gpu-dpl-ibex45,2,extract_dpl,480.7144805,124
+gpu-dpl-ibex45,3,extract_dpl,162.6831857,0
+gpu-dpl-ibex45,4,cupdlpx,8.468885107,0
+gpu-dpl-ibex45,5,round,17.22073721,0
+gpu-dpl-ibex45,6,apply_dpl,19.18649783,0
+gpu-dpl-jpeg45,1,extract_dpl,757.0389228,0
+gpu-dpl-jpeg45,2,cupdlpx,27.08503181,0
+gpu-dpl-jpeg45,3,round,164.4699993,0
+gpu-dpl-jpeg45,4,apply_dpl,58.33267504,0

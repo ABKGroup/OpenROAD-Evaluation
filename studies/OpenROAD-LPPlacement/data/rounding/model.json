@@ -1,0 +1,27 @@
+{
+  "core": {
+    "x0": 2280,
+    "x1": 71440,
+    "y0": 2800,
+    "y1": 70000
+  },
+  "dbu_per_micron": 2000,
+  "lp_sha256": "8a31e27c1328f4684c41edd075705600d923d9cc69bea61f6d55639b39542e13",
+  "max_displacement": {
+    "x_sites": 500.0,
+    "y_rows": 100.0
+  },
+  "objective": {
+    "flow_variable_unit": "site_width",
+    "mode": "cell_unweighted",
+    "unit": "site_width_scaled_dbu_manhattan",
+    "x_weight": 1.0,
+    "y_weight": 7.368421052631579
+  },
+  "padding": {
+    "left_sites": 0,
+    "right_sites": 0
+  },
+  "row_height_dbu": 2800,
+  "site_width_dbu": 380
+}

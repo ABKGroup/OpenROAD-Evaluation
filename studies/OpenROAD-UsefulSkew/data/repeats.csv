@@ -1,0 +1,2 @@
+batch,inputs,id,arm,threads,n_A,n_B,A_s,B_s,saved_pct,range_floor_pct,delta_dpl_s,delta_cts_s,delta_grt_s,delta_drt_s,delta_report_s,delta_area_um2,delta_wire_um,delta_vias,delta_drc,delta_setup_ps,delta_hold_ps,delta_setup_tns_ps,delta_hold_tns_ps,delta_power_mw,delta_pct_area_um2,delta_pct_power_mw,delta_pct_wire_um,delta_pct_vias
+d,saved,G-SKEW,skew,3,4,4,50.14608435,48.37047079,3.540881758,-65.69567712,-0.005,0.105,-2.07,0.075,-0.14,17.822,63,3,0,-8.0321,0.197,-14.326,0,0.11301,2.016250376,3.246900634,1.444954128,0.08178844057

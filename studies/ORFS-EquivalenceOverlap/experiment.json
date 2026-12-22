@@ -1,0 +1,33 @@
+{
+  "base_openroad": "88b868cd4ef34011a86290a6afe7bbcf26c070b1",
+  "base_orfs": "e0e80885a2c807020b44958ae2457171a2a3d864",
+  "claim": {
+    "June_best_pct": "32.81552015",
+    "June_clock": "CTS to global route targets",
+    "June_design": "nangate45/aes",
+    "June_eligible_median_pct": "29.74108363",
+    "June_rows": "3",
+    "June_threads": "48",
+    "candidate_s": "26.56957612",
+    "control_s": "42.37115024",
+    "credit_reason": "no all-case separation",
+    "eligible": "2",
+    "fresh_clock": "through required proof join",
+    "fresh_design": "nangate45/aes",
+    "fresh_range_floor_pct": "36.56820106",
+    "fresh_saved_pct": "37.29323851",
+    "fresh_threads": "12",
+    "id": "O-EQY",
+    "mechanism": "Equivalence overlap",
+    "n_A": "2",
+    "n_B": "2",
+    "portability_credit_pct": "0",
+    "replay_notes": "AES, both completed proofs. Width and software environment differ."
+  },
+  "kind": "setting",
+  "kit": "june-2026-module-evaluation.zip",
+  "kit_sha256": "853310c7028870c94d0849c2e1aad6b3499aa916c6c29b6f74f534bc8209b4ad",
+  "missing_opensta": "22bdf982842af6dea66b03990ea56d666b7ef0dc",
+  "replay_opensta": "16ac05c87a2a7f4a85dca8ae571beab7879bb09b",
+  "transfer_openroad": "943a4d2c9284cce991a916b67937157d890fe133"
+}

@@ -1,0 +1,10 @@
+# Columns : 10 Rows : 10
+# Width : 100 Height : 100
+# Block : synthetic
+# Area : 200
+# Routes per micron, hor : 10 ver : 10
+# Routes used by macros, hor : 1 ver : 1
+# Smoothing factor : 2
+# Overlap threshold : 0.001
+0 15 25 N 0
+1 75 85 N 0

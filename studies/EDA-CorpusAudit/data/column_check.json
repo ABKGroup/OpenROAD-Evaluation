@@ -1,0 +1,39 @@
+{
+  "all": {
+    "cases": 108,
+    "cell": 108,
+    "matching_header": 101,
+    "number": 108,
+    "other_header": 2,
+    "qualified_header": 58,
+    "unprefixed_header": 43,
+    "wire_label": 5
+  },
+  "tns": {
+    "cases": 58,
+    "cell": 58,
+    "matching_header": 58,
+    "number": 58,
+    "qualified_header": 58
+  },
+  "totalwirelength": {
+    "cases": 5,
+    "cell": 5,
+    "number": 5,
+    "wire_label": 5
+  },
+  "wns": {
+    "cases": 44,
+    "cell": 44,
+    "matching_header": 43,
+    "number": 44,
+    "other_header": 1,
+    "unprefixed_header": 43
+  },
+  "worstslack": {
+    "cases": 1,
+    "cell": 1,
+    "number": 1,
+    "other_header": 1
+  }
+}

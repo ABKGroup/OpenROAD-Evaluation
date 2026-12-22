@@ -1,0 +1,62 @@
+diff --git a/flow/scripts/floorplan.tcl b/flow/scripts/floorplan.tcl
+index 7928cb717..3218eba58 100644
+--- a/flow/scripts/floorplan.tcl
++++ b/flow/scripts/floorplan.tcl
+@@ -139,6 +139,18 @@ if { $::env(REMOVE_ABC_BUFFERS) } {
+   # remove buffers inserted by yosys/abc
+   remove_buffers
+ } else {
++  proc append_floorplan_repair_int_arg { arg_var env_name repair_arg min_value max_value } {
++    upvar 1 $arg_var repair_args
++    if { ![env_var_exists_and_non_empty $env_name] } {
++      return
++    }
++    set value $::env($env_name)
++    if { ![string is integer -strict $value] || $value < $min_value || $value > $max_value } {
++      error "$env_name must be an integer in range $min_value-$max_value (got '$value')"
++    }
++    lappend repair_args $repair_arg $value
++  }
++
+   # Skip clone & split
+   #
+   # Floorplan repair_timing can be expensive. Provide a floorplan-only knob to
+@@ -156,15 +168,18 @@ if { $::env(REMOVE_ABC_BUFFERS) } {
+     error "FLOORPLAN_TNS_END_PERCENT must be -1, 0, or an integer 1-100 (got '$fp_tns_mode')"
+   }
+ 
++  set floorplan_repair_args [list -setup -skip_last_gasp -sequence "unbuffer,sizeup,swap,vt_swap"]
++  append_floorplan_repair_int_arg floorplan_repair_args FLOORPLAN_REPAIR_MAX_ITERATIONS -max_iterations 1 1000000
++
+   if { $fp_tns_mode == 0 } {
+     puts "Skipping floorplan repair_timing (FLOORPLAN_TNS_END_PERCENT=0)"
+   } elseif { $fp_tns_mode == -1 } {
+-    repair_timing_helper -setup -skip_last_gasp -sequence "unbuffer,sizeup,swap,vt_swap"
++    repair_timing_helper {*}$floorplan_repair_args
+   } else {
+     if { $fp_tns_mode < 1 || $fp_tns_mode > 100 } {
+       error "FLOORPLAN_TNS_END_PERCENT must be -1, 0, or an integer 1-100 (got '$fp_tns_mode')"
+     }
+-    repair_timing_helper -repair_tns $fp_tns_mode -setup -skip_last_gasp -sequence "unbuffer,sizeup,swap,vt_swap"
++    repair_timing_helper -repair_tns $fp_tns_mode {*}$floorplan_repair_args
+   }
+ }
+ 
+diff --git a/flow/scripts/variables.yaml b/flow/scripts/variables.yaml
+index 7171c8186..d69c83376 100644
+--- a/flow/scripts/variables.yaml
++++ b/flow/scripts/variables.yaml
+@@ -851,6 +851,13 @@ FLOORPLAN_TNS_END_PERCENT:
+   stages:
+     - floorplan
+   default: -1
++FLOORPLAN_REPAIR_MAX_ITERATIONS:
++  description: >
++    Optional floorplan-only bound passed to `repair_timing -max_iterations`.
++    Unset keeps OpenROAD's default repair loop.
++  stages:
++    - floorplan
++  default: ""
+ MIN_ROUTING_LAYER:
+   description: |
+     The lowest metal layer name to be used in routing.

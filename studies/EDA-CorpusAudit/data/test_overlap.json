@@ -1,0 +1,15 @@
+{
+  "both_in_train": 630,
+  "le10": 614,
+  "rows": 4682,
+  "rtl_in_train": 630,
+  "rtl_plus_synth": 630,
+  "rtl_seen": 630,
+  "same_answer": 580,
+  "same_answer_tokens": 3653,
+  "same_both": 62,
+  "same_le10": 517,
+  "same_question": 174,
+  "same_uri": 2233,
+  "tokens": 585308
+}

@@ -1,0 +1,3 @@
+design,lane,num_cores,magnitude,status,removed_pct
+nangate45/swerv_wrapper,exact_cpu,8,1.230588370920,scoped,18.738058669253466
+asap7/swerv_wrapper,exact_cpu,8,1.226325309625,scoped,18.455568669149326

@@ -1,4 +1,4 @@
-"""Rebuild the analysis tables from the pinned public OpenROAD study repositories."""
+"""Rebuild the analysis tables from this checkout of the OpenROAD studies."""
 
 import argparse
 import csv
@@ -6,7 +6,6 @@ import hashlib
 import json
 from decimal import Decimal
 from pathlib import Path
-import subprocess
 
 ROOT = Path(__file__).resolve().parent
 
@@ -29,7 +28,7 @@ def select(row, fields):
 
 def project(repos, dest):
     registry = json.loads((ROOT / "studies.json").read_text(encoding="utf-8"))
-    paths = {k: repos / v["repository"] for k, v in registry.items()}
+    paths = {k: repos / v["directory"] for k, v in registry.items()}
     dest.mkdir(exist_ok=True, parents=True)
     inputs = []
 
@@ -92,25 +91,16 @@ def project(repos, dest):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("repositories", type=Path, help="directory containing the 12 source repositories at their pins")
     cli.add_argument("destination", type=Path, help="new directory for the reconstructed tables")
-    cli.add_argument("--clone", action="store_true", help="populate a new repository directory from GitHub")
+    cli.add_argument("--studies", type=Path, default=ROOT / "studies", help="alternate study directory")
     args = cli.parse_args()
     if args.destination.exists():
         cli.error("use a new output directory")
-    if args.clone:
-        args.repositories.mkdir(exist_ok=False, parents=True)
-        studies = json.loads((ROOT / "studies.json").read_text(encoding="utf-8"))
-        for tag, rec in studies.items():
-            if tag.startswith(("G-", "O-")) or tag == "stack":
-                repo = args.repositories / rec["repository"]
-                subprocess.run(["git", "clone", "--no-checkout", rec["url"] + ".git", str(repo)], check=True)
-                subprocess.run(["git", "-C", str(repo), "checkout", "--detach", rec["revision"]], check=True)
-    project(args.repositories, args.destination)
+    project(args.studies, args.destination)
     for f in (ROOT / "data").glob("*.csv"):
         if f.name != "papers.csv" and f.read_bytes() != (args.destination / f.name).read_bytes():
             raise SystemExit("Table differs: " + f.name)
-    print("All software experiment tables reproduced from the source repositories.")
+    print("All software experiment tables reproduced from the study directories.")
 
 
 if __name__ == "__main__":

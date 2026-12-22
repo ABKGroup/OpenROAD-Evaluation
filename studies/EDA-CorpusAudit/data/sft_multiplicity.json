@@ -1,0 +1,98 @@
+{
+  "all/parent": {
+    "crossing": 0,
+    "keys": 810561,
+    "multi_family": 283933,
+    "repeated_five": 351179,
+    "rows": 9467944,
+    "rows_five": 8974430,
+    "singletons": 433507,
+    "test_in_train": 0,
+    "test_rows": 234043,
+    "top": 190
+  },
+  "hardware/parent": {
+    "crossing": 0,
+    "keys": 30355,
+    "multi_family": 2189,
+    "repeated_five": 4224,
+    "rows": 135048,
+    "rows_five": 108640,
+    "singletons": 25900,
+    "test_in_train": 0,
+    "test_rows": 3209,
+    "top": 68
+  },
+  "review/answers": {
+    "crossing": 300,
+    "keys": 165212,
+    "multi_family": 0,
+    "repeated_five": 456,
+    "rows": 190446,
+    "rows_five": 22856,
+    "singletons": 162718,
+    "test_in_train": 580,
+    "test_rows": 4682,
+    "top": 7724
+  },
+  "review/message_hash": {
+    "crossing": 0,
+    "keys": 190446,
+    "multi_family": 0,
+    "repeated_five": 0,
+    "rows": 190446,
+    "rows_five": 0,
+    "singletons": 190446,
+    "test_in_train": 0,
+    "test_rows": 4682,
+    "top": 1
+  },
+  "review/parent": {
+    "crossing": 0,
+    "keys": 8056,
+    "multi_family": 145,
+    "repeated_five": 4218,
+    "rows": 103762,
+    "rows_five": 99854,
+    "singletons": 3791,
+    "test_in_train": 0,
+    "test_rows": 2460,
+    "top": 55
+  },
+  "review/questions": {
+    "crossing": 237,
+    "keys": 175730,
+    "multi_family": 0,
+    "repeated_five": 205,
+    "rows": 190446,
+    "rows_five": 1691,
+    "singletons": 165340,
+    "test_in_train": 174,
+    "test_rows": 4682,
+    "top": 48
+  },
+  "review/split_group": {
+    "crossing": 0,
+    "keys": 79978,
+    "multi_family": 145,
+    "repeated_five": 4230,
+    "rows": 190446,
+    "rows_five": 99915,
+    "singletons": 63950,
+    "test_in_train": 0,
+    "test_rows": 4682,
+    "top": 55
+  },
+  "review/uri": {
+    "crossing": 248,
+    "keys": 75011,
+    "multi_family": 102,
+    "repeated_five": 1062,
+    "rows": 190446,
+    "rows_five": 101461,
+    "singletons": 62215,
+    "test_in_train": 2233,
+    "test_rows": 4682,
+    "top": 8290
+  }
+}

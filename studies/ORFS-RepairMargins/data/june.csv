@@ -1,0 +1,4 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+O-RSZ,2,21-sealed-scopes,16,cpu-exact-stage,1.544300x,scoped,1,35.24574241,,,,
+O-RSZ,3,asap7/jpeg,128,cpu-exact-highvcpu,1.280227x,scoped,1,21.88885252,,,,
+O-RSZ,4,common-baseline-cpp,-,cpu-exact-cpp,0.947812x,no-promotion,0,-5.506155229,,,,

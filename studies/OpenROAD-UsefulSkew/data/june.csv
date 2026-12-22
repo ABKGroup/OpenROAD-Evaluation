@@ -1,0 +1,3 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+G-SKEW,32,nangate45/ibex,,m4skew_capped5_bound50_abspen0p1,,clean_speedup,1,5.12,312.5,296.5,pass,0.0
+G-SKEW,33,nangate45/gcd,,m4skew_gcd_capped1_bufx1_bound50_abspen0p1_wide,,clean_speedup,1,7.01754386,28.5,26.5,pass,0.0

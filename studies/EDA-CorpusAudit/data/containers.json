@@ -1,0 +1,38 @@
+{
+  "type/final_report": {
+    "bytes": 7837253633027,
+    "marked": 36242,
+    "marked_only": 12672,
+    "markers": 49096,
+    "multi_mark": 9962,
+    "nothing": 375,
+    "nothing_bytes": 89503031778,
+    "paths": 37426,
+    "selected": 24231,
+    "source": 24379
+  },
+  "type/other_tar_gz": {
+    "bytes": 573416507169,
+    "marked": 13205,
+    "marked_only": 13032,
+    "markers": 16151,
+    "multi_mark": 2862,
+    "nothing": 29,
+    "nothing_bytes": 1811608338,
+    "paths": 13234,
+    "selected": 136,
+    "source": 173
+  },
+  "type/tgz": {
+    "bytes": 23993886628,
+    "marked": 1424,
+    "marked_only": 723,
+    "markers": 1736,
+    "multi_mark": 251,
+    "nothing": 64,
+    "nothing_bytes": 801250493,
+    "paths": 1489,
+    "selected": 549,
+    "source": 702
+  }
+}

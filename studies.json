@@ -1,98 +1,114 @@
 {
   "G-DPL": {
-    "repository": "OpenROAD-LPPlacement",
+    "directory": "OpenROAD-LPPlacement",
     "revision": "bf5c9576548248df0fdb754110ef4b6fa450c55a",
     "title": "Linear programming for local standard-cell placement",
-    "url": "https://github.com/ABKGroup/OpenROAD-LPPlacement"
+    "topic": 3,
+    "tree": "9211b1f352cb7e475e6af999ec8134069560678a"
   },
   "G-GP": {
-    "repository": "OpenROAD-GateSizingGP",
+    "directory": "OpenROAD-GateSizingGP",
     "revision": "79aed0fb92b2b91e958f68e99aaf7de2c128a147",
     "title": "From geometric programming to two discrete gate swaps",
-    "url": "https://github.com/ABKGroup/OpenROAD-GateSizingGP"
+    "topic": 4,
+    "tree": "4e67716cb383cf5ed44b7941d8786ff80f65f0f4"
   },
   "G-GRT": {
-    "repository": "OpenROAD-RouteGuides",
+    "directory": "OpenROAD-RouteGuides",
     "revision": "1bcd5dfc2ddf4a57cea1fd83597b38c1fb69c6cf",
     "title": "From a multicommodity flow solution to routing guides",
-    "url": "https://github.com/ABKGroup/OpenROAD-RouteGuides"
+    "topic": 3,
+    "tree": "922d17c6e18085a24080bf41242025f2d8820218"
   },
   "G-PPL": {
-    "repository": "OpenROAD-PinAssignmentLP",
+    "directory": "OpenROAD-PinAssignmentLP",
     "revision": "0cf527901b78fa89d04124c0924387bc8b456dc3",
     "title": "Pin assignment by linear programming",
-    "url": "https://github.com/ABKGroup/OpenROAD-PinAssignmentLP"
+    "topic": 3,
+    "tree": "51a3f39e9d854761a6ef3ffdbebfdd1d5f2a57c8"
   },
   "G-SKEW": {
-    "repository": "OpenROAD-UsefulSkew",
+    "directory": "OpenROAD-UsefulSkew",
     "revision": "6955b78d1a416f698aa62ccdc19ad571998dc6ad",
     "title": "Realizing useful clock skew with legal buffers",
-    "url": "https://github.com/ABKGroup/OpenROAD-UsefulSkew"
+    "topic": 4,
+    "tree": "921c3b5567f5fcd003b2886cac0ab9097dc9bb84"
   },
   "O-DPL": {
-    "repository": "OpenROAD-DisplacementFilter",
+    "directory": "OpenROAD-DisplacementFilter",
     "revision": "61e950377fe224be4dd8a9a7abf02b2f874cf887",
     "title": "An early displacement test for detailed placement",
-    "url": "https://github.com/ABKGroup/OpenROAD-DisplacementFilter"
+    "topic": 1,
+    "tree": "27dc6d11e4eeded0d2492d941f65d890b757f166"
   },
   "O-EQY": {
-    "repository": "ORFS-EquivalenceOverlap",
+    "directory": "ORFS-EquivalenceOverlap",
     "revision": "87f8b303a40efff5ec2ca084d42420fe30e5f1ec",
     "title": "Overlapping equivalence checking with physical implementation",
-    "url": "https://github.com/ABKGroup/ORFS-EquivalenceOverlap"
+    "topic": 2,
+    "tree": "5f7629e41ff9d59ebed124bb7d0edac278bca567"
   },
   "O-GRT": {
-    "repository": "ORFS-RouteMetrics",
+    "directory": "ORFS-RouteMetrics",
     "revision": "a078a3d17730ea5c09fd7f6fd8a9489b393b51e9",
     "title": "Timing metrics before the global routing database is closed",
-    "url": "https://github.com/ABKGroup/ORFS-RouteMetrics"
+    "topic": 2,
+    "tree": "291228a8e180f3a365548441f11524e863cf5052"
   },
   "O-ORK": {
-    "repository": "OpenROAD-RerouteOrder",
+    "directory": "OpenROAD-RerouteOrder",
     "revision": "f0e2c9a91688d724b74d4f5d10fe218b632b3e21",
     "title": "Seeded reroute ordering in detailed routing",
-    "url": "https://github.com/ABKGroup/OpenROAD-RerouteOrder"
+    "topic": 3,
+    "tree": "c73f7e986bf520b2bea5f731929a81f041eb7070"
   },
   "O-REPORT": {
-    "repository": "ORFS-ParallelReports",
+    "directory": "ORFS-ParallelReports",
     "revision": "0578b39184f667c8a7f2bf92b85fefef1ee20019",
     "title": "Parallel final reports under a fixed CPU allocation",
-    "url": "https://github.com/ABKGroup/ORFS-ParallelReports"
+    "topic": 2,
+    "tree": "2a58d1249e48b11e9c43a5acbab24f3a9b9d8446"
   },
   "O-RSZ": {
-    "repository": "ORFS-RepairMargins",
+    "directory": "ORFS-RepairMargins",
     "revision": "853ea4cfd6786e0ccb7135e97d7aefe7014a5ef0",
     "title": "When can design repair be skipped?",
-    "url": "https://github.com/ABKGroup/ORFS-RepairMargins"
+    "topic": 1,
+    "tree": "ffc4bfcdbf32b542511d20c8bda5faa068a74cc4"
   },
   "cap": {
-    "repository": "ORFS-FloorplanRepairCap",
+    "directory": "ORFS-FloorplanRepairCap",
     "revision": "e10774b011b4151c43cb13504fb85d90aedd9531",
     "title": "Bounding setup repair during floorplanning",
-    "url": "https://github.com/ABKGroup/ORFS-FloorplanRepairCap"
+    "topic": 1,
+    "tree": "438bdf1d87619b83638a93da35cadfa66a04d662"
   },
   "data": {
-    "repository": "EDA-CorpusAudit",
+    "directory": "EDA-CorpusAudit",
     "revision": "8f7804df737a8bcbb2f1c42d3ceb4d40f1c68016",
     "title": "An audit of EDA pretraining and supervised data",
-    "url": "https://github.com/ABKGroup/EDA-CorpusAudit"
+    "topic": 7,
+    "tree": "f3031b836cfc56c3e4aa632ff15f1900c19106d4"
   },
   "macro": {
-    "repository": "MacroPlacement-Downstream",
+    "directory": "MacroPlacement-Downstream",
     "revision": "aeaed5131bcec96ffe82221d0d7a7853a01e4d7b",
     "title": "Macro placement from proxy scores to routed results",
-    "url": "https://github.com/ABKGroup/MacroPlacement-Downstream"
+    "topic": 6,
+    "tree": "01de052327456898ca84ca5a8b5b1b81902e5d06"
   },
   "repair": {
-    "repository": "RTL-RepairFeedback",
+    "directory": "RTL-RepairFeedback",
     "revision": "49e3b28609d47a22ef1960172e7c6406c7283353",
     "title": "When does counterexample feedback improve RTL repair?",
-    "url": "https://github.com/ABKGroup/RTL-RepairFeedback"
+    "topic": 7,
+    "tree": "521ae423bc54a8357d3f36ebe60bab599b8d2c72"
   },
   "stack": {
-    "repository": "ORFS-Composition",
+    "directory": "ORFS-Composition",
     "revision": "201a95d37639920d36c1d9a46d26fbfa275c8181",
     "title": "Do improvements to OpenROAD compose?",
-    "url": "https://github.com/ABKGroup/ORFS-Composition"
+    "topic": 5,
+    "tree": "3ef9df41e3cebac2c9c63daadf31759a3685731b"
   }
 }

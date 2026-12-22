@@ -1,0 +1,25 @@
+{
+  "archive_sha256": {
+    "inputs/challenge.tar.gz": "ae8d549f5db1295ea0d31abea8395fd5e6890bfb167002c14df692b39d60a509",
+    "inputs/floorplans.tar.gz": "48c8472d843a75385f0fd2026bc6336813918073806622282d5b9a8d7938a6d5",
+    "inputs/gap.tar.gz": "0af46c0b3c179d7ba7e446c0655438377e7894cedd55a12cfac79f9c4817d6fe",
+    "inputs/orfs.tar.gz": "3c418cfe3123817fdba6a40594106413f877f86beb76d8c34c88cc62a6dc3465",
+    "inputs/solver.tar.gz": "404e269c2383bb547d34651fa5bd6c06d5cfc5f8d02215f0de264e7dfabd3db7",
+    "inputs/stock.tar.gz": "591764c96ec1eb606eabe5592dd4dbcc86ca5ced00a4e56fc6a1b09215fc3765"
+  },
+  "commits": {
+    "The-OpenROAD-Project/OpenROAD": "49bd051a10f0dd5bb89eba9acf668e8362b883d8",
+    "The-OpenROAD-Project/OpenROAD-flow-scripts": "8abc6a9035ca36490a1577867addca732a87cee8",
+    "The-OpenROAD-Project/yosys": "8449dd4700821ea021b241a6addaaf8ccd171dfc",
+    "earlier_gap_recipe": "b193ae6212f94c5f2d24b7ef7bfa95bbb54c4e7a",
+    "kwisatz_export": "fb915cc5acc8d563f7a3790bbd62e66cc890b4ce",
+    "partcleda/MacroPlacement": "45a721d01dfe56fc4800b95da52e9b4193b76d04",
+    "partcleda/macro-place-challenge-2026": "55c2a4b5f9c9d977675c87b320798564d8d24536",
+    "project_solver": "146aa1aa8d763da734dd94ecf246b6fd04f86840",
+    "ronitamitra/mpc26-team-marcopolo": "72070c2506fb1b95cca60058711d2510aff52611",
+    "tobias-x/kwisatz-placer": "f6367ddb2af8ddc9da791d94b2ced1c03c0bde00",
+    "vmallela0/macro-place-challenge-2026": "771408418cdcf8895afa50fc956891cc70a0cf74"
+  },
+  "kit": "june-macro-evaluation.zip",
+  "kit_sha256": "d1e0beb46dfa41efa7a5b201a678e052cccc4a11819d03198add4dbb9b9a9e71"
+}

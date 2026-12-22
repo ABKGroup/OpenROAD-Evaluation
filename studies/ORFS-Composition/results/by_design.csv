@@ -1,0 +1,7 @@
+pdk,design,n,stack,first_lead,faster,inverted,late_rescue,wall_and_cpu,clean_base,clean_test,both_clean,quality_screen,qualified_subset
+asap7,ibex,1,0,0,0,0,0,0,1,1,1,0,0
+nangate45,gcd,38,22,29,30,1,2,25,0,0,0,0,0
+nangate45,ibex,34,16,19,31,2,14,30,34,21,21,10,9
+nangate45,jpeg,6,0,3,4,0,1,3,0,0,0,0,0
+nangate45,swerv_wrapper,1,0,0,0,0,0,0,0,0,0,0,0
+sky130hd,ibex,4,1,1,2,1,2,2,0,0,0,0,0

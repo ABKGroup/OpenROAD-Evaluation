@@ -1,0 +1,44 @@
+{
+  "training": {
+    "rows": 44631,
+    "tokens": 173596643
+  },
+  "windows": {
+    "128": {
+      "any_match": 837,
+      "complete": 449,
+      "eligible": 1249,
+      "ge90": 738,
+      "positions": 1776342,
+      "test": 1456,
+      "test_covered": 840481,
+      "test_tokens": 1531921,
+      "withheld_docs": 4309,
+      "withheld_tokens": 13307454
+    },
+    "16": {
+      "any_match": 1208,
+      "complete": 530,
+      "eligible": 1456,
+      "ge90": 876,
+      "positions": 6713859,
+      "test": 1456,
+      "test_covered": 902688,
+      "test_tokens": 1531921,
+      "withheld_docs": 22421,
+      "withheld_tokens": 63069890
+    },
+    "50": {
+      "any_match": 1019,
+      "complete": 522,
+      "eligible": 1431,
+      "ge90": 848,
+      "positions": 3105226,
+      "test": 1456,
+      "test_covered": 869708,
+      "test_tokens": 1531921,
+      "withheld_docs": 9225,
+      "withheld_tokens": 27798539
+    }
+  }
+}

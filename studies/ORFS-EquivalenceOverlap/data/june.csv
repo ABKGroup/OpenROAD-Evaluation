@@ -1,0 +1,4 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+O-EQY,2,nangate45/aes,96,exact_cpu,1.363636x,accepted_scoped,1,26.66664711,,,,
+O-EQY,3,nangate45/aes,48,exact_cpu,1.488439x,accepted_scoped,1,32.81552015,,,,
+O-EQY,4,nangate45/aes,96,exact_cpu,0.998657718x(wider-vs-sealed),no-promotion,0,-0.1344086143,,,,

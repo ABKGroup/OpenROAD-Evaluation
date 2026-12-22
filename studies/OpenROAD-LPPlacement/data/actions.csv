@@ -1,0 +1,4 @@
+id,case,legal,backend,pins_changed,swaps,setup_tns_delta_ps,setup_wns_delta_ps,post_timing_pass,status,objective,registers,buffers
+G-DPL,gcd45,True,cupdlpx,,,,,,,,,
+G-DPL,ibex45,True,cupdlpx,,,,,,,,,
+G-DPL,jpeg45,True,cupdlpx,,,,,,,,,

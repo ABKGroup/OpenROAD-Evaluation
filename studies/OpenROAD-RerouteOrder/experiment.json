@@ -1,0 +1,33 @@
+{
+  "base_openroad": "88b868cd4ef34011a86290a6afe7bbcf26c070b1",
+  "base_orfs": "e0e80885a2c807020b44958ae2457171a2a3d864",
+  "claim": {
+    "June_best_pct": "22.71805276",
+    "June_clock": "route policy",
+    "June_design": "nangate45/swerv_wrapper",
+    "June_eligible_median_pct": "10.20833334",
+    "June_rows": "8",
+    "June_threads": "192",
+    "candidate_s": "558.8043743",
+    "control_s": "562.5511618",
+    "credit_reason": "no all-case separation",
+    "eligible": "6",
+    "fresh_clock": "detailed routing",
+    "fresh_design": "asap7/jpeg",
+    "fresh_range_floor_pct": "0.6269967553",
+    "fresh_saved_pct": "0.6660349642",
+    "fresh_threads": "12",
+    "id": "O-ORK",
+    "mechanism": "Reroute ordering",
+    "n_A": "2",
+    "n_B": "2",
+    "portability_credit_pct": "0",
+    "replay_notes": "JPEG K=0.10 in place of SweRV K=0.05. Routing database changes."
+  },
+  "kind": "setting",
+  "kit": "june-2026-module-evaluation.zip",
+  "kit_sha256": "853310c7028870c94d0849c2e1aad6b3499aa916c6c29b6f74f534bc8209b4ad",
+  "missing_opensta": "22bdf982842af6dea66b03990ea56d666b7ef0dc",
+  "replay_opensta": "16ac05c87a2a7f4a85dca8ae571beab7879bb09b",
+  "transfer_openroad": "943a4d2c9284cce991a916b67937157d890fe133"
+}

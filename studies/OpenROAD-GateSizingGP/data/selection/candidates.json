@@ -1,0 +1,1642 @@
+{
+  "candidates": [
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 0,
+      "instance": "_514_",
+      "max_delta_ps": 11.12369143619535
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 1,
+      "instance": "_515_",
+      "max_delta_ps": 18.677223325028596
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 2,
+      "instance": "_515_",
+      "max_delta_ps": 6.757508776926282
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 3,
+      "instance": "_518_",
+      "max_delta_ps": 39.92433516401857
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 4,
+      "instance": "_518_",
+      "max_delta_ps": 13.48111052007809
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 5,
+      "instance": "_519_",
+      "max_delta_ps": 42.96744444820737
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 6,
+      "instance": "_519_",
+      "max_delta_ps": 14.824559052148997
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 7,
+      "instance": "_521_",
+      "max_delta_ps": 17.47775454031877
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 8,
+      "instance": "_523_",
+      "max_delta_ps": 12.330879237425561
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 9,
+      "instance": "_527_",
+      "max_delta_ps": 9.723314184626952
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 10,
+      "instance": "_528_",
+      "max_delta_ps": 12.403331474384808
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X2",
+      "current_leakage": 42.399074,
+      "index": 11,
+      "instance": "_530_",
+      "max_delta_ps": 39.372454123690495
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X2",
+      "current_leakage": 42.399074,
+      "index": 12,
+      "instance": "_531_",
+      "max_delta_ps": 26.777994624975637
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 13,
+      "instance": "_532_",
+      "max_delta_ps": 19.369237194898524
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 14,
+      "instance": "_532_",
+      "max_delta_ps": 7.0876034108329
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 15,
+      "instance": "_534_",
+      "max_delta_ps": 35.280203773907495
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 16,
+      "instance": "_534_",
+      "max_delta_ps": 12.336555190199359
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 17,
+      "instance": "_537_",
+      "max_delta_ps": 19.84530383243917
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 18,
+      "instance": "_537_",
+      "max_delta_ps": 7.4945452471001115
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 19,
+      "instance": "_540_",
+      "max_delta_ps": 22.027091508952367
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 20,
+      "instance": "_540_",
+      "max_delta_ps": 7.517981771150727
+    },
+    {
+      "candidate_cell": "XOR2_X1",
+      "candidate_leakage": 36.163718,
+      "current_cell": "XOR2_X2",
+      "current_leakage": 72.593483,
+      "index": 21,
+      "instance": "_546_",
+      "max_delta_ps": 3.627023306515009
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 22,
+      "instance": "_547_",
+      "max_delta_ps": 29.92491279686755
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 23,
+      "instance": "_547_",
+      "max_delta_ps": 11.260406119784095
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 24,
+      "instance": "_548_",
+      "max_delta_ps": 4.6421235061849995
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X4",
+      "current_leakage": 90.477187,
+      "index": 25,
+      "instance": "_549_",
+      "max_delta_ps": 86.06668076743475
+    },
+    {
+      "candidate_cell": "OAI21_X2",
+      "candidate_leakage": 45.238687,
+      "current_cell": "OAI21_X4",
+      "current_leakage": 90.477187,
+      "index": 26,
+      "instance": "_549_",
+      "max_delta_ps": 29.905900975441476
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 27,
+      "instance": "_550_",
+      "max_delta_ps": 12.29562125107082
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 28,
+      "instance": "_554_",
+      "max_delta_ps": 32.8665579853472
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 29,
+      "instance": "_554_",
+      "max_delta_ps": 11.442613344889207
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 30,
+      "instance": "_555_",
+      "max_delta_ps": 32.687298238878746
+    },
+    {
+      "candidate_cell": "INV_X2",
+      "candidate_leakage": 28.706376,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 31,
+      "instance": "_555_",
+      "max_delta_ps": 10.506577588676574
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 32,
+      "instance": "_564_",
+      "max_delta_ps": 10.755068837873216
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 33,
+      "instance": "_570_",
+      "max_delta_ps": 8.771968513738702
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 34,
+      "instance": "_571_",
+      "max_delta_ps": 87.14924619974815
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 35,
+      "instance": "_571_",
+      "max_delta_ps": 30.56438055440325
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 36,
+      "instance": "_577_",
+      "max_delta_ps": 49.66407619179995
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 37,
+      "instance": "_577_",
+      "max_delta_ps": 16.744302854033815
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 38,
+      "instance": "_586_",
+      "max_delta_ps": 13.3028072090906
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 39,
+      "instance": "_587_",
+      "max_delta_ps": 13.832908143912785
+    },
+    {
+      "candidate_cell": "INV_X2",
+      "candidate_leakage": 28.706376,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 40,
+      "instance": "_587_",
+      "max_delta_ps": 5.133749934629069
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 41,
+      "instance": "_589_",
+      "max_delta_ps": 66.59919531380231
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 42,
+      "instance": "_589_",
+      "max_delta_ps": 23.32277337216672
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 43,
+      "instance": "_618_",
+      "max_delta_ps": 19.826549472299998
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 44,
+      "instance": "_618_",
+      "max_delta_ps": 7.169432002756473
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 45,
+      "instance": "_619_",
+      "max_delta_ps": 11.19327559444129
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 46,
+      "instance": "_621_",
+      "max_delta_ps": 29.99939026031477
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 47,
+      "instance": "_621_",
+      "max_delta_ps": 10.194839816525452
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 48,
+      "instance": "_623_",
+      "max_delta_ps": 10.98501201952263
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 49,
+      "instance": "_624_",
+      "max_delta_ps": 12.652100821749409
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 50,
+      "instance": "_627_",
+      "max_delta_ps": 21.810932963877374
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 51,
+      "instance": "_627_",
+      "max_delta_ps": 7.709610001468763
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 52,
+      "instance": "_635_",
+      "max_delta_ps": 41.43664181398908
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 53,
+      "instance": "_635_",
+      "max_delta_ps": 14.235868406918883
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 54,
+      "instance": "_637_",
+      "max_delta_ps": 24.169807661594863
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 55,
+      "instance": "_637_",
+      "max_delta_ps": 8.842287841545893
+    },
+    {
+      "candidate_cell": "AND2_X1",
+      "candidate_leakage": 25.066064,
+      "current_cell": "AND2_X2",
+      "current_leakage": 50.35316,
+      "index": 56,
+      "instance": "_638_",
+      "max_delta_ps": 8.788808363168425
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 57,
+      "instance": "_639_",
+      "max_delta_ps": 6.43478951310467
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 58,
+      "instance": "_640_",
+      "max_delta_ps": 10.8711754454468
+    },
+    {
+      "candidate_cell": "XNOR2_X1",
+      "candidate_leakage": 36.441009,
+      "current_cell": "XNOR2_X2",
+      "current_leakage": 73.102975,
+      "index": 59,
+      "instance": "_646_",
+      "max_delta_ps": 12.088549562935384
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 60,
+      "instance": "_656_",
+      "max_delta_ps": 40.65867053200547
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 61,
+      "instance": "_656_",
+      "max_delta_ps": 13.73779725340278
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 62,
+      "instance": "_657_",
+      "max_delta_ps": 33.284568545129176
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 63,
+      "instance": "_657_",
+      "max_delta_ps": 11.569019051526848
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 64,
+      "instance": "_668_",
+      "max_delta_ps": 33.662857919727365
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 65,
+      "instance": "_668_",
+      "max_delta_ps": 11.51320018185954
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 66,
+      "instance": "_669_",
+      "max_delta_ps": 28.863406091053818
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 67,
+      "instance": "_669_",
+      "max_delta_ps": 10.366134475821811
+    },
+    {
+      "candidate_cell": "AND2_X1",
+      "candidate_leakage": 25.066064,
+      "current_cell": "AND2_X4",
+      "current_leakage": 100.706457,
+      "index": 68,
+      "instance": "_670_",
+      "max_delta_ps": 13.934238773397265
+    },
+    {
+      "candidate_cell": "AND2_X2",
+      "candidate_leakage": 50.35316,
+      "current_cell": "AND2_X4",
+      "current_leakage": 100.706457,
+      "index": 69,
+      "instance": "_670_",
+      "max_delta_ps": 4.957104161241988
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 70,
+      "instance": "_671_",
+      "max_delta_ps": 7.706318712803035
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 71,
+      "instance": "_672_",
+      "max_delta_ps": 8.88300150256225
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 72,
+      "instance": "_673_",
+      "max_delta_ps": 14.352683239549194
+    },
+    {
+      "candidate_cell": "INV_X2",
+      "candidate_leakage": 28.706376,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 73,
+      "instance": "_673_",
+      "max_delta_ps": 5.563949396085017
+    },
+    {
+      "candidate_cell": "XNOR2_X1",
+      "candidate_leakage": 36.441009,
+      "current_cell": "XNOR2_X2",
+      "current_leakage": 73.102975,
+      "index": 74,
+      "instance": "_674_",
+      "max_delta_ps": 14.155035211448345
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 75,
+      "instance": "_676_",
+      "max_delta_ps": 40.62851699533117
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 76,
+      "instance": "_676_",
+      "max_delta_ps": 13.91765295679844
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 77,
+      "instance": "_682_",
+      "max_delta_ps": 10.08254991800394
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 78,
+      "instance": "_683_",
+      "max_delta_ps": 41.60290419303457
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 79,
+      "instance": "_683_",
+      "max_delta_ps": 14.335104761793831
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X2",
+      "current_leakage": 42.399074,
+      "index": 80,
+      "instance": "_685_",
+      "max_delta_ps": 2.6860504956832822
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 81,
+      "instance": "_688_",
+      "max_delta_ps": 6.052497187875314
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 82,
+      "instance": "_689_",
+      "max_delta_ps": 6.562262033640787
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 83,
+      "instance": "_690_",
+      "max_delta_ps": 43.56454448731674
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 84,
+      "instance": "_690_",
+      "max_delta_ps": 14.864840723983288
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X2",
+      "current_leakage": 42.399074,
+      "index": 85,
+      "instance": "_691_",
+      "max_delta_ps": 15.604910468346516
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X2",
+      "current_leakage": 42.399074,
+      "index": 86,
+      "instance": "_699_",
+      "max_delta_ps": 16.313912951554943
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 87,
+      "instance": "_705_",
+      "max_delta_ps": 6.57184713627247
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 88,
+      "instance": "_713_",
+      "max_delta_ps": 8.753172643480196
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 89,
+      "instance": "_721_",
+      "max_delta_ps": 11.386448913518704
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 90,
+      "instance": "_722_",
+      "max_delta_ps": 19.751259712248928
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 91,
+      "instance": "_722_",
+      "max_delta_ps": 7.167848380191593
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 92,
+      "instance": "_724_",
+      "max_delta_ps": 27.497406706357925
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 93,
+      "instance": "_724_",
+      "max_delta_ps": 9.352613781316178
+    },
+    {
+      "candidate_cell": "XOR2_X1",
+      "candidate_leakage": 36.163718,
+      "current_cell": "XOR2_X2",
+      "current_leakage": 72.593483,
+      "index": 94,
+      "instance": "_725_",
+      "max_delta_ps": 5.2022215040722735
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 95,
+      "instance": "_728_",
+      "max_delta_ps": 18.78744155114337
+    },
+    {
+      "candidate_cell": "XOR2_X1",
+      "candidate_leakage": 36.163718,
+      "current_cell": "XOR2_X2",
+      "current_leakage": 72.593483,
+      "index": 96,
+      "instance": "_731_",
+      "max_delta_ps": 3.790728276435262
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 97,
+      "instance": "_732_",
+      "max_delta_ps": 31.289085792983006
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 98,
+      "instance": "_732_",
+      "max_delta_ps": 11.302283120540242
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X2",
+      "current_leakage": 28.706376,
+      "index": 99,
+      "instance": "_733_",
+      "max_delta_ps": 7.355592300702486
+    },
+    {
+      "candidate_cell": "NOR2_X1",
+      "candidate_leakage": 21.199545,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 100,
+      "instance": "_734_",
+      "max_delta_ps": 32.778475454424935
+    },
+    {
+      "candidate_cell": "NOR2_X2",
+      "candidate_leakage": 42.399074,
+      "current_cell": "NOR2_X4",
+      "current_leakage": 84.798143,
+      "index": 101,
+      "instance": "_734_",
+      "max_delta_ps": 11.308223737513895
+    },
+    {
+      "candidate_cell": "AND2_X1",
+      "candidate_leakage": 25.066064,
+      "current_cell": "AND2_X4",
+      "current_leakage": 100.706457,
+      "index": 102,
+      "instance": "_735_",
+      "max_delta_ps": 21.31504347923057
+    },
+    {
+      "candidate_cell": "AND2_X2",
+      "candidate_leakage": 50.35316,
+      "current_cell": "AND2_X4",
+      "current_leakage": 100.706457,
+      "index": 103,
+      "instance": "_735_",
+      "max_delta_ps": 7.430525527191642
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 104,
+      "instance": "_736_",
+      "max_delta_ps": 16.30405676442566
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 105,
+      "instance": "_736_",
+      "max_delta_ps": 5.598508879019152
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 106,
+      "instance": "_750_",
+      "max_delta_ps": 6.997685080732071
+    },
+    {
+      "candidate_cell": "AND2_X1",
+      "candidate_leakage": 25.066064,
+      "current_cell": "AND2_X2",
+      "current_leakage": 50.35316,
+      "index": 107,
+      "instance": "_754_",
+      "max_delta_ps": 14.612956097957868
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 108,
+      "instance": "_755_",
+      "max_delta_ps": 105.14781403969212
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 109,
+      "instance": "_755_",
+      "max_delta_ps": 34.85300085887372
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X4",
+      "current_leakage": 72.419123,
+      "index": 110,
+      "instance": "_764_",
+      "max_delta_ps": 18.172908639704147
+    },
+    {
+      "candidate_cell": "NAND3_X2",
+      "candidate_leakage": 36.209558,
+      "current_cell": "NAND3_X4",
+      "current_leakage": 72.419123,
+      "index": 111,
+      "instance": "_764_",
+      "max_delta_ps": 6.7327550668286085
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 112,
+      "instance": "_767_",
+      "max_delta_ps": 26.138013681649966
+    },
+    {
+      "candidate_cell": "NAND2_X2",
+      "candidate_leakage": 34.78663,
+      "current_cell": "NAND2_X4",
+      "current_leakage": 69.57324,
+      "index": 113,
+      "instance": "_767_",
+      "max_delta_ps": 9.074211296737918
+    },
+    {
+      "candidate_cell": "INV_X1",
+      "candidate_leakage": 14.353185,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 114,
+      "instance": "_768_",
+      "max_delta_ps": 107.11091147038452
+    },
+    {
+      "candidate_cell": "INV_X2",
+      "candidate_leakage": 28.706376,
+      "current_cell": "INV_X4",
+      "current_leakage": 57.41285,
+      "index": 115,
+      "instance": "_768_",
+      "max_delta_ps": 38.5347176076792
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 116,
+      "instance": "_770_",
+      "max_delta_ps": 6.717745334639259
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 117,
+      "instance": "_780_",
+      "max_delta_ps": 1.5681950880560727
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 118,
+      "instance": "_781_",
+      "max_delta_ps": 6.715937254163305
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 119,
+      "instance": "_784_",
+      "max_delta_ps": 1.931237515160989
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 120,
+      "instance": "_785_",
+      "max_delta_ps": 6.61822974946105
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 121,
+      "instance": "_788_",
+      "max_delta_ps": 1.5636693243329896
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 122,
+      "instance": "_789_",
+      "max_delta_ps": 6.826394401513702
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 123,
+      "instance": "_792_",
+      "max_delta_ps": 1.844400877755592
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 124,
+      "instance": "_793_",
+      "max_delta_ps": 6.622440483092838
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 125,
+      "instance": "_796_",
+      "max_delta_ps": 1.7201486424441987
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 126,
+      "instance": "_803_",
+      "max_delta_ps": 2.0003883099807824
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 127,
+      "instance": "_808_",
+      "max_delta_ps": 1.985880495257492
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 128,
+      "instance": "_813_",
+      "max_delta_ps": 1.9875735034574407
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 129,
+      "instance": "_814_",
+      "max_delta_ps": 6.958935413713149
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 130,
+      "instance": "_817_",
+      "max_delta_ps": 1.7022298001857925
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 131,
+      "instance": "_818_",
+      "max_delta_ps": 7.080747518053742
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 132,
+      "instance": "_821_",
+      "max_delta_ps": 1.5616911078949653
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 133,
+      "instance": "_826_",
+      "max_delta_ps": 2.0008196714475246
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 134,
+      "instance": "_827_",
+      "max_delta_ps": 6.662716294882294
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 135,
+      "instance": "_830_",
+      "max_delta_ps": 1.6237206605958054
+    },
+    {
+      "candidate_cell": "NAND2_X1",
+      "candidate_leakage": 17.39336,
+      "current_cell": "NAND2_X2",
+      "current_leakage": 34.78663,
+      "index": 136,
+      "instance": "_831_",
+      "max_delta_ps": 6.6576568580664075
+    },
+    {
+      "candidate_cell": "NAND3_X1",
+      "candidate_leakage": 18.104768,
+      "current_cell": "NAND3_X2",
+      "current_leakage": 36.209558,
+      "index": 137,
+      "instance": "_834_",
+      "max_delta_ps": 1.72411987162871
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 138,
+      "instance": "_844_",
+      "max_delta_ps": 1.9739058555994782
+    },
+    {
+      "candidate_cell": "AOI21_X1",
+      "candidate_leakage": 27.858395,
+      "current_cell": "AOI21_X4",
+      "current_leakage": 111.433338,
+      "index": 139,
+      "instance": "_854_",
+      "max_delta_ps": 115.72524307689764
+    },
+    {
+      "candidate_cell": "AOI21_X2",
+      "candidate_leakage": 55.71672,
+      "current_cell": "AOI21_X4",
+      "current_leakage": 111.433338,
+      "index": 140,
+      "instance": "_854_",
+      "max_delta_ps": 64.02416496066718
+    },
+    {
+      "candidate_cell": "AOI21_X1",
+      "candidate_leakage": 27.858395,
+      "current_cell": "AOI21_X2",
+      "current_leakage": 55.71672,
+      "index": 141,
+      "instance": "_878_",
+      "max_delta_ps": 4.184726041680167
+    },
+    {
+      "candidate_cell": "OAI21_X1",
+      "candidate_leakage": 22.619394,
+      "current_cell": "OAI21_X2",
+      "current_leakage": 45.238687,
+      "index": 142,
+      "instance": "_982_",
+      "max_delta_ps": 2.235623961458853
+    },
+    {
+      "candidate_cell": "AOI21_X1",
+      "candidate_leakage": 27.858395,
+      "current_cell": "AOI21_X2",
+      "current_leakage": 55.71672,
+      "index": 143,
+      "instance": "_989_",
+      "max_delta_ps": 5.311416319971243
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 144,
+      "instance": "output36",
+      "max_delta_ps": 9.971311370009907
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 145,
+      "instance": "output37",
+      "max_delta_ps": 9.672079850431123
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 146,
+      "instance": "output38",
+      "max_delta_ps": 8.070634038809581
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 147,
+      "instance": "output39",
+      "max_delta_ps": 8.033117147237748
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 148,
+      "instance": "output40",
+      "max_delta_ps": 7.831721713240702
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 149,
+      "instance": "output41",
+      "max_delta_ps": 8.853332902767074
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 150,
+      "instance": "output42",
+      "max_delta_ps": 8.54831992753676
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 151,
+      "instance": "output43",
+      "max_delta_ps": 1.0204773428236058
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 152,
+      "instance": "output44",
+      "max_delta_ps": 10.465444480028255
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 153,
+      "instance": "output45",
+      "max_delta_ps": 10.384294664123662
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 154,
+      "instance": "output46",
+      "max_delta_ps": 10.059314458141033
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 155,
+      "instance": "output47",
+      "max_delta_ps": 11.192321802439267
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 156,
+      "instance": "output48",
+      "max_delta_ps": 0.9407498316564172
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 157,
+      "instance": "output49",
+      "max_delta_ps": 0.9393703676707094
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 158,
+      "instance": "output50",
+      "max_delta_ps": 10.493075707387915
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 159,
+      "instance": "output51",
+      "max_delta_ps": 0.927772858283552
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 160,
+      "instance": "output52",
+      "max_delta_ps": 8.177686674797151
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 161,
+      "instance": "output53",
+      "max_delta_ps": 8.055937176290984
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 162,
+      "instance": "place71",
+      "max_delta_ps": 110.68353538983598
+    },
+    {
+      "candidate_cell": "BUF_X1",
+      "candidate_leakage": 21.438247,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 163,
+      "instance": "place71",
+      "max_delta_ps": 49.07974858939623
+    },
+    {
+      "candidate_cell": "CLKBUF_X2",
+      "candidate_leakage": 22.91762,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 164,
+      "instance": "place71",
+      "max_delta_ps": 50.13578600769263
+    },
+    {
+      "candidate_cell": "BUF_X2",
+      "candidate_leakage": 43.06082,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 165,
+      "instance": "place71",
+      "max_delta_ps": 17.21174924516457
+    },
+    {
+      "candidate_cell": "CLKBUF_X3",
+      "candidate_leakage": 30.558215,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 166,
+      "instance": "place71",
+      "max_delta_ps": 34.67018975322021
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 167,
+      "instance": "place72",
+      "max_delta_ps": 118.8338605693386
+    },
+    {
+      "candidate_cell": "BUF_X1",
+      "candidate_leakage": 21.438247,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 168,
+      "instance": "place72",
+      "max_delta_ps": 52.75063603127335
+    },
+    {
+      "candidate_cell": "CLKBUF_X2",
+      "candidate_leakage": 22.91762,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 169,
+      "instance": "place72",
+      "max_delta_ps": 53.81797382629526
+    },
+    {
+      "candidate_cell": "BUF_X2",
+      "candidate_leakage": 43.06082,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 170,
+      "instance": "place72",
+      "max_delta_ps": 18.897053579616983
+    },
+    {
+      "candidate_cell": "CLKBUF_X3",
+      "candidate_leakage": 30.558215,
+      "current_cell": "BUF_X4",
+      "current_leakage": 86.121805,
+      "index": 171,
+      "instance": "place72",
+      "max_delta_ps": 36.89547336391077
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 172,
+      "instance": "place74",
+      "max_delta_ps": 10.01427143499915
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X2",
+      "current_leakage": 43.06082,
+      "index": 173,
+      "instance": "place75",
+      "max_delta_ps": 21.156088024788723
+    },
+    {
+      "candidate_cell": "BUF_X1",
+      "candidate_leakage": 21.438247,
+      "current_cell": "BUF_X2",
+      "current_leakage": 43.06082,
+      "index": 174,
+      "instance": "place75",
+      "max_delta_ps": 11.126343245345742
+    },
+    {
+      "candidate_cell": "CLKBUF_X2",
+      "candidate_leakage": 22.91762,
+      "current_cell": "BUF_X2",
+      "current_leakage": 43.06082,
+      "index": 175,
+      "instance": "place75",
+      "max_delta_ps": 7.594237542168818
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 176,
+      "instance": "place82",
+      "max_delta_ps": 13.336676721958948
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 177,
+      "instance": "rebuffer103",
+      "max_delta_ps": 9.669380092637168
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X1",
+      "current_leakage": 21.438247,
+      "index": 178,
+      "instance": "rebuffer122",
+      "max_delta_ps": 11.001675091513611
+    },
+    {
+      "candidate_cell": "CLKBUF_X1",
+      "candidate_leakage": 11.214093,
+      "current_cell": "BUF_X2",
+      "current_leakage": 43.06082,
+      "index": 179,
+      "instance": "rebuffer85",
+      "max_delta_ps": 26.951461317032052
+    },
+    {
+      "candidate_cell": "BUF_X1",
+      "candidate_leakage": 21.438247,
+      "current_cell": "BUF_X2",
+      "current_leakage": 43.06082,
+      "index": 180,
+      "instance": "rebuffer85",
+      "max_delta_ps": 10.532051374123093
+    },
+    {
+      "candidate_cell": "CLKBUF_X2",
+      "candidate_leakage": 22.91762,
+      "current_cell": "BUF_X2",
+      "current_leakage": 43.06082,
+      "index": 181,
+      "instance": "rebuffer85",
+      "max_delta_ps": 8.541739610342837
+    }
+  ]
+}

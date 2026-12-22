@@ -1,0 +1,24 @@
+{
+  "16": {
+    "covered": 5528002,
+    "hits": 4040936,
+    "rows": 38414,
+    "rows_almost_all": 26708,
+    "rows_half": 37329,
+    "rows_overlap": 38364,
+    "rows_with_window": 38377,
+    "tokens": 6101406,
+    "windows": 5525751
+  },
+  "50": {
+    "covered": 1229652,
+    "hits": 315520,
+    "rows": 38414,
+    "rows_almost_all": 600,
+    "rows_half": 7109,
+    "rows_overlap": 15001,
+    "rows_with_window": 38377,
+    "tokens": 6101406,
+    "windows": 4220933
+  }
+}

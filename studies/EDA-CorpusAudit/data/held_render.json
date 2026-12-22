@@ -1,0 +1,13 @@
+{
+  "50": {
+    "covered": 10335940,
+    "hits": 6255054,
+    "rows": 38414,
+    "rows_almost_all": 4915,
+    "rows_half": 33632,
+    "rows_overlap": 37998,
+    "rows_with_window": 38414,
+    "tokens": 15336907,
+    "windows": 13454621
+  }
+}

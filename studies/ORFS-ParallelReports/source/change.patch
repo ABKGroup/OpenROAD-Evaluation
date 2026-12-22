@@ -1,0 +1,3569 @@
+diff --git a/flow/scripts/final_report.tcl b/flow/scripts/final_report.tcl
+index 76ba51095..71b1c23f3 100644
+--- a/flow/scripts/final_report.tcl
++++ b/flow/scripts/final_report.tcl
+@@ -2,6 +2,8 @@ utl::set_metrics_stage "finish__{}"
+ source $::env(SCRIPTS_DIR)/load.tcl
+ erase_non_stage_variables final
+ load_design 6_1_fill.odb 6_1_fill.sdc
++set high_core_host [orfs_high_core_host]
++set gpu_accel_host [orfs_gpu_accel_host]
+ 
+ set_propagated_clock [all_clocks]
+ 
+@@ -15,6 +17,7 @@ set pdnsim_async_chan ""
+ set pdnsim_async_metrics_tcl ""
+ set pdnsim_async_log ""
+ set pdnsim_async_start_sec 0
++set pdnsim_async_wait_for_spef 0
+ 
+ # Optional: reuse PDNSim metrics computed earlier in the flow (e.g. started
+ # asynchronously during detailed routing) to keep PDNSim off the final-report
+@@ -22,8 +25,78 @@ set pdnsim_async_start_sec 0
+ # in this OpenROAD process.
+ set pdnsim_early_metrics_tcl [file join $::env(OBJECTS_DIR) "pdnsim_metrics_early.tcl"]
+ set pdnsim_early_done_file [file join $::env(OBJECTS_DIR) "pdnsim_metrics_early.done"]
++set pdnsim_early_manifest_json [file join $::env(OBJECTS_DIR) "pdnsim_metrics_early.manifest.json"]
+ set pdnsim_early_loaded 0
++
++proc validate_pdnsim_early_manifest { metrics_tcl manifest_json } {
++  set require_manifest 0
++  if {
++    [env_var_exists_and_non_empty PDNSIM_EARLY_REQUIRE_MANIFEST] &&
++    $::env(PDNSIM_EARLY_REQUIRE_MANIFEST) != 0
++  } {
++    set require_manifest 1
++  }
++  set require_portable_exact 0
++  if {
++    [env_var_exists_and_non_empty PDNSIM_EARLY_REQUIRE_PORTABLE_EXACT] &&
++    $::env(PDNSIM_EARLY_REQUIRE_PORTABLE_EXACT) != 0
++  } {
++    set require_manifest 1
++    set require_portable_exact 1
++  }
++
++  if { ![file exists $manifest_json] } {
++    if { $require_manifest } {
++      utl::error FLW 58 "PDNSim early metrics manifest is required but missing: ${manifest_json}"
++    }
++    return
++  }
++
++  if { ![env_var_exists_and_non_empty PYTHON_EXE] || ![file executable $::env(PYTHON_EXE)] } {
++    utl::error FLW 59 "Cannot validate PDNSim early manifest because PYTHON_EXE is not executable."
++  }
++  if { ![env_var_exists_and_non_empty UTILS_DIR] || ![file isdirectory $::env(UTILS_DIR)] } {
++    utl::error FLW 60 "Cannot validate PDNSim early manifest because UTILS_DIR is not set."
++  }
++
++  set validator [file join $::env(UTILS_DIR) "pdnsim_cache_manifest.py"]
++  if { ![file exists $validator] } {
++    utl::error FLW 61 "Cannot validate PDNSim early manifest because ${validator} is missing."
++  }
++
++  set orfs_root [file normalize [file join $::env(FLOW_HOME) ".."]]
++  set cmd [list \
++    $::env(PYTHON_EXE) $validator validate \
++    --manifest $manifest_json \
++    --metrics $metrics_tcl \
++    --module "6_report" \
++    --platform $::env(PLATFORM) \
++    --design $::env(DESIGN_NICKNAME) \
++    --results-dir $::env(RESULTS_DIR) \
++    --orfs-root $orfs_root]
++  if { [env_var_exists_and_non_empty FLOW_VARIANT] } {
++    lappend cmd --variant $::env(FLOW_VARIANT)
++  }
++  if { $require_portable_exact } {
++    lappend cmd --require-portable-exact
++  }
++  if { [catch { exec {*}$cmd } out] } {
++    utl::error FLW 62 "PDNSim early manifest validation failed. ${out}"
++  }
++  puts $out
++}
++
++if {
++  [file exists $pdnsim_early_done_file] &&
++  ![file exists $pdnsim_early_metrics_tcl] &&
++  [env_var_exists_and_non_empty PDNSIM_EARLY_REQUIRE_MANIFEST] &&
++  $::env(PDNSIM_EARLY_REQUIRE_MANIFEST) != 0
++} {
++  utl::error FLW 63 "PDNSim early metrics done marker exists but metrics file is missing: ${pdnsim_early_metrics_tcl}"
++}
++
+ if { [file exists $pdnsim_early_done_file] && [file exists $pdnsim_early_metrics_tcl] } {
++  validate_pdnsim_early_manifest $pdnsim_early_metrics_tcl $pdnsim_early_manifest_json
+   utl::info FLW 25 "Using early PDNSim metrics from ${pdnsim_early_metrics_tcl}."
+   source $pdnsim_early_metrics_tcl
+   set pdnsim_early_loaded 1
+@@ -36,14 +109,176 @@ set power_async_metrics_tcl ""
+ set power_async_report ""
+ set power_async_log ""
+ set power_async_start_sec 0
++set checks_async_chan ""
++set checks_async_dir ""
++set checks_async_log ""
++set checks_async_start_sec 0
+ set power_spef_path ""
+ set power_spef_tmp_path ""
+ catch { unset ::env(REPORT_METRICS_EXTERNAL_POWER_REPORT) }
+ catch { unset ::env(REPORT_METRICS_EXTERNAL_POWER_TCL) }
+ catch { unset ::env(REPORT_METRICS_EXTERNAL_POWER_TIMEOUT_S) }
++catch { unset ::env(REPORT_METRICS_EXTERNAL_CHECKS_DIR) }
++catch { unset ::env(REPORT_METRICS_EXTERNAL_CHECKS_TIMEOUT_S) }
+ catch { unset ::env(REPORT_POWER_WAIT_FOR_SPEF) }
+ catch { unset ::env(REPORT_POWER_WAIT_FOR_SPEF_TIMEOUT_S) }
+ 
++proc orfs_report_parallel_auto_under_max { odb_bytes } {
++  set max_odb_bytes 1000000000
++  if { [env_var_exists_and_non_empty REPORT_PARALLEL_MAX_ODB_BYTES] } {
++    set max_odb_bytes $::env(REPORT_PARALLEL_MAX_ODB_BYTES)
++  }
++  if { ![string is integer -strict $max_odb_bytes] || $max_odb_bytes < 0 } {
++    utl::error FLW 54 "REPORT_PARALLEL_MAX_ODB_BYTES must be an integer >= 0 (got '$max_odb_bytes')."
++  }
++  return [expr { $max_odb_bytes == 0 || $odb_bytes <= $max_odb_bytes }]
++}
++
++proc maybe_start_report_checks_parallel {
++  power_spef_path
++  finish_odb_bytes
++  high_core_host
++  gpu_accel_host
++  wait_for_spef
++} {
++  upvar checks_async_chan checks_async_chan
++  upvar checks_async_dir checks_async_dir
++  upvar checks_async_log checks_async_log
++  upvar checks_async_start_sec checks_async_start_sec
++
++  if { $checks_async_chan ne "" } {
++    return
++  }
++
++  set checks_parallel_mode -1
++  set checks_parallel_timeout_s 900
++  if { [env_var_exists_and_non_empty REPORT_CHECKS_PARALLEL] } {
++    set checks_parallel_mode $::env(REPORT_CHECKS_PARALLEL)
++  }
++  if {
++    $checks_parallel_mode != -1 &&
++    $checks_parallel_mode != 0 &&
++    $checks_parallel_mode != 1
++  } {
++    utl::error FLW 42 "REPORT_CHECKS_PARALLEL must be -1, 0, or 1 (got '$checks_parallel_mode')."
++  }
++  if { [env_var_exists_and_non_empty REPORT_CHECKS_PARALLEL_TIMEOUT_S] } {
++    set checks_parallel_timeout_s $::env(REPORT_CHECKS_PARALLEL_TIMEOUT_S)
++  }
++  if {
++    ![string is integer -strict $checks_parallel_timeout_s] ||
++    $checks_parallel_timeout_s <= 0
++  } {
++    utl::error FLW 43 "REPORT_CHECKS_PARALLEL_TIMEOUT_S must be a positive integer (got '$checks_parallel_timeout_s')."
++  }
++
++  set use_parallel_checks 0
++  if { $checks_parallel_mode == 1 } {
++    set use_parallel_checks 1
++  } elseif { $checks_parallel_mode == -1 } {
++    set checks_auto_platforms "asap7 nangate45"
++    if { [env_var_exists_and_non_empty REPORT_CHECKS_PARALLEL_AUTO_PLATFORMS] } {
++      set checks_auto_platforms $::env(REPORT_CHECKS_PARALLEL_AUTO_PLATFORMS)
++    }
++
++    set checks_min_default_odb_bytes 20000000
++    set checks_min_odb_bytes $checks_min_default_odb_bytes
++    if { [env_var_exists_and_non_empty REPORT_CHECKS_PARALLEL_MIN_ODB_BYTES] } {
++      set checks_min_odb_bytes $::env(REPORT_CHECKS_PARALLEL_MIN_ODB_BYTES)
++      if {
++        [env_var_exists_and_non_empty PLATFORM] &&
++        $::env(PLATFORM) eq "nangate45" &&
++        $checks_min_odb_bytes == $checks_min_default_odb_bytes
++      } {
++        set checks_min_odb_bytes 10000000
++      }
++    } elseif {
++      [env_var_exists_and_non_empty PLATFORM] &&
++      $::env(PLATFORM) eq "nangate45"
++    } {
++      set checks_min_odb_bytes 10000000
++    }
++    if { ![string is integer -strict $checks_min_odb_bytes] || $checks_min_odb_bytes < 0 } {
++      utl::error FLW 50 "REPORT_CHECKS_PARALLEL_MIN_ODB_BYTES must be an integer >= 0 (got '$checks_min_odb_bytes')."
++    }
++
++    set report_metrics_fast_mode 0
++    if { [env_var_exists_and_non_empty REPORT_METRICS_FAST] } {
++      set report_metrics_fast_mode $::env(REPORT_METRICS_FAST)
++    }
++
++    if {
++      $report_metrics_fast_mode == 0 &&
++      $high_core_host &&
++      [env_var_exists_and_non_empty PLATFORM] &&
++      [lsearch -exact $checks_auto_platforms $::env(PLATFORM)] != -1 &&
++      [orfs_report_parallel_auto_under_max $finish_odb_bytes] &&
++      $finish_odb_bytes >= $checks_min_odb_bytes
++    } {
++      set use_parallel_checks 1
++      utl::info FLW 51 "Auto-selecting async report_checks fragments for ${::env(PLATFORM)} report (6_1_fill.odb=${finish_odb_bytes} bytes)."
++    }
++  }
++
++  if { !$use_parallel_checks } {
++    return
++  }
++
++  if { ![env_var_exists_and_non_empty PYTHON_EXE] || ![file executable $::env(PYTHON_EXE)] } {
++    puts {[WARNING FLW-0044] REPORT_CHECKS_PARALLEL enabled but PYTHON_EXE is not executable; disabling external report_checks.}
++  } elseif { ![env_var_exists_and_non_empty UTILS_DIR] || ![file isdirectory $::env(UTILS_DIR)] } {
++    puts {[WARNING FLW-0045] REPORT_CHECKS_PARALLEL enabled but UTILS_DIR is not set; disabling external report_checks.}
++  } elseif { ![env_var_exists_and_non_empty OPENROAD_EXE] || ![file executable $::env(OPENROAD_EXE)] } {
++    puts {[WARNING FLW-0046] REPORT_CHECKS_PARALLEL enabled but OPENROAD_EXE is not executable; disabling external report_checks.}
++  } else {
++    set checks_parallel_script [file join $::env(UTILS_DIR) "report_checks_parallel.py"]
++    if { ![file exists $checks_parallel_script] } {
++      puts {[WARNING FLW-0047] REPORT_CHECKS_PARALLEL enabled but report_checks_parallel.py not found; disabling external report_checks.}
++    } else {
++      set checks_async_dir [file join $::env(OBJECTS_DIR) "report_checks_parallel"]
++      set checks_async_log [file join $::env(LOG_DIR) "report_checks_parallel.log"]
++      if { [file exists $checks_async_dir] } {
++        file delete -force $checks_async_dir
++      }
++      if { [file exists $checks_async_log] } {
++        file delete -force $checks_async_log
++      }
++
++      set checks_cmd [list $::env(PYTHON_EXE) $checks_parallel_script \
++        --odb 6_1_fill.odb \
++        --sdc 6_1_fill.sdc \
++        --spef $power_spef_path \
++        --out-dir $checks_async_dir]
++
++      if { [env_var_exists_and_non_empty REPORT_CHECKS_PARALLEL_THREADS] } {
++        set checks_threads $::env(REPORT_CHECKS_PARALLEL_THREADS)
++        if { $checks_threads != -1 } {
++          sta::check_positive_integer "--threads" $checks_threads
++        }
++        lappend checks_cmd --threads $checks_threads
++      }
++
++      set checks_cmd_str [join $checks_cmd " "]
++      set wait_env ""
++      if { $wait_for_spef } {
++        set wait_env "REPORT_CHECKS_WAIT_FOR_SPEF=1 REPORT_CHECKS_WAIT_FOR_SPEF_TIMEOUT_S=${checks_parallel_timeout_s} "
++      }
++      set shell_cmd "${wait_env}${checks_cmd_str} > ${checks_async_log} 2>&1"
++      puts "Starting report_checks in parallel (async): $shell_cmd"
++      set checks_async_start_sec [clock seconds]
++      if { [catch { open "|/bin/bash -lc \"$shell_cmd\"" r } checks_async_chan] } {
++        puts [format {[WARNING FLW-0048] Failed to launch async report_checks wrapper; continuing in-process. Error: %s} $checks_async_chan]
++        set checks_async_chan ""
++        set checks_async_dir ""
++        set checks_async_log ""
++      } else {
++        set ::env(REPORT_METRICS_EXTERNAL_CHECKS_DIR) $checks_async_dir
++        set ::env(REPORT_METRICS_EXTERNAL_CHECKS_TIMEOUT_S) $checks_parallel_timeout_s
++      }
++    }
++  }
++}
++
+ # Ensure all OR created (rsz/cts) instances are connected
+ global_connect
+ 
+@@ -80,10 +315,11 @@ if {
+ 
+   # Static IR drop analysis
+   #
+-  # If PDNSim is run via the parallel wrapper in async mode, start it as early
+-  # as possible to overlap with extraction and STA/reporting in this parent
+-  # OpenROAD process. If PDNSIM_PARALLEL_READ_SPEF=1 is set, PDNSim will start
+-  # after the SPEF is written.
++  # If PDNSim is explicitly run via the parallel wrapper in async mode, start it
++  # as early as possible to overlap with extraction and STA/reporting in this
++  # parent OpenROAD process. By default the wrapper reads the final SPEF and
++  # starts after it is written. Set PDNSIM_PARALLEL_READ_SPEF=0 to opt into the
++  # earlier no-SPEF overlap.
+   set pdnsim_nets {}
+   if { [env_var_exists_and_non_empty PWR_NETS_VOLTAGES] } {
+     dict for {pwrNetName pwrNetVoltage} $::env(PWR_NETS_VOLTAGES) {
+@@ -105,7 +341,132 @@ if {
+   } elseif { $pdnsim_early_loaded } {
+     utl::info FLW 39 "PDNSim early metrics already loaded; skipping PDNSim in final_report."
+   } else {
+-    auto_enable_pdnsim_cuda_cg
++    set pdnsim_parallel_cpu_preferred 0
++    set pdnsim_odb_bytes 0
++    set pdnsim_odb_path [file join $::env(RESULTS_DIR) "6_1_fill.odb"]
++    if { [file exists $pdnsim_odb_path] } {
++      set pdnsim_odb_bytes [file size $pdnsim_odb_path]
++    }
++
++    # On the largest validated ASAP7/Nangate45 report cases, exact per-net CPU
++    # PDNSim workers beat the single-process path. Also prefer that exact CPU
++    # fallback for medium reports when another process is already saturating the
++    # visible CUDA device.
++    if { $gpu_accel_host } {
++      set cuda_cg_requested 0
++      if {
++        [env_var_exists_and_non_empty OPENROAD_PSM_USE_CUDA_CG] &&
++        $::env(OPENROAD_PSM_USE_CUDA_CG) != 0
++      } {
++        set cuda_cg_requested 1
++      }
++      set cpu_can_override_cuda 1
++      if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_CPU_OVERRIDE_CUDA_CG] } {
++        set cpu_can_override_cuda [expr { $::env(PDNSIM_PARALLEL_CPU_OVERRIDE_CUDA_CG) != 0 }]
++      }
++      set parallel_cpu_platforms "asap7 nangate45"
++      if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_CPU_AUTO_PLATFORMS] } {
++        set parallel_cpu_platforms $::env(PDNSIM_PARALLEL_CPU_AUTO_PLATFORMS)
++      }
++
++      set parallel_cpu_min_default_odb_bytes 400000000
++      set parallel_cpu_min_odb_bytes $parallel_cpu_min_default_odb_bytes
++      set parallel_cpu_reason "very large"
++      if {
++        [env_var_exists_and_non_empty PLATFORM] &&
++        $::env(PLATFORM) eq "asap7"
++      } {
++        set parallel_cpu_min_odb_bytes 50000000
++        set parallel_cpu_reason "medium/large"
++      } elseif {
++        [env_var_exists_and_non_empty PLATFORM] &&
++        $::env(PLATFORM) eq "nangate45"
++      } {
++        set parallel_cpu_min_odb_bytes 50000000
++      }
++      if { [orfs_cuda_device_busy_for_pdnsim] } {
++        set parallel_cpu_min_odb_bytes 40000000
++        set parallel_cpu_reason "busy CUDA device"
++        if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_CPU_BUSY_GPU_MIN_ODB_BYTES] } {
++          set parallel_cpu_min_odb_bytes $::env(PDNSIM_PARALLEL_CPU_BUSY_GPU_MIN_ODB_BYTES)
++        }
++      }
++      if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_CPU_MIN_ODB_BYTES] } {
++        set parallel_cpu_min_odb_bytes $::env(PDNSIM_PARALLEL_CPU_MIN_ODB_BYTES)
++        if {
++          [env_var_exists_and_non_empty PLATFORM] &&
++          $::env(PLATFORM) eq "asap7" &&
++          $parallel_cpu_min_odb_bytes == $parallel_cpu_min_default_odb_bytes
++        } {
++          set parallel_cpu_min_odb_bytes 50000000
++        } elseif {
++          [env_var_exists_and_non_empty PLATFORM] &&
++          $::env(PLATFORM) eq "nangate45" &&
++          $parallel_cpu_min_odb_bytes == $parallel_cpu_min_default_odb_bytes
++        } {
++          set parallel_cpu_min_odb_bytes 50000000
++        }
++      }
++      if {
++        ![string is integer -strict $parallel_cpu_min_odb_bytes] ||
++        $parallel_cpu_min_odb_bytes < 0
++      } {
++        utl::error FLW 40 "PDNSIM_PARALLEL_CPU_MIN_ODB_BYTES must be an integer >= 0 (got '$parallel_cpu_min_odb_bytes')."
++      }
++
++      if {
++        (!$cuda_cg_requested || $cpu_can_override_cuda) &&
++        [env_var_exists_and_non_empty PLATFORM] &&
++        [lsearch -exact $parallel_cpu_platforms $::env(PLATFORM)] != -1 &&
++        [orfs_report_parallel_auto_under_max $pdnsim_odb_bytes] &&
++        $pdnsim_odb_bytes >= $parallel_cpu_min_odb_bytes
++      } {
++        set pdnsim_parallel_cpu_preferred 1
++        if { $cuda_cg_requested } {
++          utl::info FLW 53 "Overriding OPENROAD_PSM_USE_CUDA_CG=1 with exact per-net CPU PDNSim auto for ${::env(PLATFORM)} report; set PDNSIM_PARALLEL_CPU_OVERRIDE_CUDA_CG=0 to keep CUDA."
++        }
++        set ::env(OPENROAD_PSM_USE_CUDA_CG) 0
++        if {
++          ![env_var_exists_and_non_empty PDNSIM_PARALLEL_THREADS] ||
++          $::env(PDNSIM_PARALLEL_THREADS) == -1
++        } {
++          if {
++            [env_var_exists_and_non_empty PLATFORM] &&
++            $::env(PLATFORM) eq "asap7" &&
++            $pdnsim_odb_bytes >= 450000000
++          } {
++            set pdnsim_threads 24
++            set pdnsim_threads_max 24
++          } else {
++            set pdnsim_threads [expr { [normalized_num_cores] / 2 }]
++            if { $pdnsim_threads < 1 } {
++              set pdnsim_threads 1
++            }
++            set pdnsim_threads_max 20
++          }
++          if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_CPU_AUTO_MAX_THREADS] } {
++            sta::check_positive_integer "PDNSIM_PARALLEL_CPU_AUTO_MAX_THREADS" \
++              $::env(PDNSIM_PARALLEL_CPU_AUTO_MAX_THREADS)
++            set pdnsim_threads_max $::env(PDNSIM_PARALLEL_CPU_AUTO_MAX_THREADS)
++            if {
++              [env_var_exists_and_non_empty PLATFORM] &&
++              $::env(PLATFORM) eq "asap7" &&
++              $pdnsim_odb_bytes >= 450000000 &&
++              $pdnsim_threads_max == 20
++            } {
++              set pdnsim_threads_max 24
++            }
++          }
++          if { $pdnsim_threads > $pdnsim_threads_max } {
++            set pdnsim_threads $pdnsim_threads_max
++          }
++          set ::env(PDNSIM_PARALLEL_THREADS) $pdnsim_threads
++        }
++        utl::info FLW 40 "Auto-selecting per-net CPU PDNSim for ${parallel_cpu_reason} ${::env(PLATFORM)} report (6_1_fill.odb=${pdnsim_odb_bytes} bytes)."
++      }
++    }
++
++    auto_enable_pdnsim_cuda_cg 6_1_fill.odb
+ 
+     if { [env_var_exists_and_non_empty OPENROAD_PSM_USE_CUDA_CG] && $::env(OPENROAD_PSM_USE_CUDA_CG) != 0 } {
+       utl::info FLW 26 "PDNSim CUDA CG is enabled (OPENROAD_PSM_USE_CUDA_CG=$::env(OPENROAD_PSM_USE_CUDA_CG))."
+@@ -126,14 +487,10 @@ if {
+     if { $pdnsim_parallel_mode == 1 } {
+       set use_parallel_pdnsim 1
+     } elseif { $pdnsim_parallel_mode == -1 } {
+-      if { [env_var_exists_and_non_empty NUM_CORES] && $::env(NUM_CORES) >= 48 && [dict size $pdnsim_nets] >= 2 } {
++      if { $pdnsim_parallel_cpu_preferred } {
++        set use_parallel_pdnsim 1
++      } elseif { $high_core_host && [dict size $pdnsim_nets] >= 2 } {
+         # Avoid for small designs where process startup dominates.
+-        set odb_bytes 0
+-        set odb_path [file join $::env(RESULTS_DIR) "6_1_fill.odb"]
+-        if { [file exists $odb_path] } {
+-          set odb_bytes [file size $odb_path]
+-        }
+-
+         set min_odb_bytes 200000000
+         if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_MIN_ODB_BYTES] } {
+           set min_odb_bytes $::env(PDNSIM_PARALLEL_MIN_ODB_BYTES)
+@@ -142,7 +499,7 @@ if {
+           utl::error FLW 25 "PDNSIM_PARALLEL_MIN_ODB_BYTES must be an integer >= 0 (got '$min_odb_bytes')."
+         }
+ 
+-        if { $odb_bytes >= $min_odb_bytes } {
++        if { $pdnsim_odb_bytes >= $min_odb_bytes } {
+           set use_parallel_pdnsim 1
+         }
+       }
+@@ -181,7 +538,9 @@ if {
+       if { $pdnsim_parallel_async_mode == 1 } {
+         set use_async_parallel_pdnsim 1
+       } elseif { $pdnsim_parallel_async_mode == -1 } {
+-        if { [env_var_exists_and_non_empty NUM_CORES] && $::env(NUM_CORES) >= 48 } {
++        if { $pdnsim_parallel_cpu_preferred } {
++          set use_async_parallel_pdnsim 1
++        } elseif { $high_core_host } {
+           set use_async_parallel_pdnsim 1
+         }
+       }
+@@ -203,9 +562,10 @@ if {
+           --sdc 6_1_fill.sdc \
+           --emit-tcl $pdnsim_metrics_tcl]
+ 
+-        # PDNSim does not require SPEF; avoid redundant read_spef work in each
+-        # subprocess by default. Opt in via PDNSIM_PARALLEL_READ_SPEF=1.
+-        set pdnsim_read_spef 0
++        # Keep default semantics identical to the in-process path, which reads
++        # SPEF before analyze_power_grid. Users can force the earlier no-SPEF
++        # overlap with PDNSIM_PARALLEL_READ_SPEF=0 when they accept metric drift.
++        set pdnsim_read_spef 1
+         if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_READ_SPEF] } {
+           set pdnsim_read_spef [expr { $::env(PDNSIM_PARALLEL_READ_SPEF) != 0 }]
+         }
+@@ -229,7 +589,30 @@ if {
+           lappend cmd --net "${netName}=${netVoltage}"
+         }
+ 
+-        if { $use_async_parallel_pdnsim && !$pdnsim_read_spef } {
++        set pdnsim_early_launch_mode -1
++        if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_EARLY_LAUNCH] } {
++          set pdnsim_early_launch_mode $::env(PDNSIM_PARALLEL_EARLY_LAUNCH)
++        }
++        if {
++          $pdnsim_early_launch_mode != -1 &&
++          $pdnsim_early_launch_mode != 0 &&
++          $pdnsim_early_launch_mode != 1
++        } {
++          utl::error FLW 52 "PDNSIM_PARALLEL_EARLY_LAUNCH must be -1, 0, or 1 (got '$pdnsim_early_launch_mode')."
++        }
++
++        set launch_pdnsim_before_spef 0
++        if { $use_async_parallel_pdnsim } {
++          if { !$pdnsim_read_spef } {
++            set launch_pdnsim_before_spef 1
++          } elseif { $pdnsim_early_launch_mode == 1 } {
++            set launch_pdnsim_before_spef 1
++          } elseif { $pdnsim_early_launch_mode == -1 && $pdnsim_parallel_cpu_preferred } {
++            set launch_pdnsim_before_spef 1
++          }
++        }
++
++        if { $launch_pdnsim_before_spef } {
+           # Redirect the orchestration script output to a log file to prevent
+           # pipe backpressure while OpenROAD continues doing STA/reporting work.
+           set pdnsim_async_log [file join $::env(LOG_DIR) "pdnsim_parallel.log"]
+@@ -238,7 +621,15 @@ if {
+           }
+ 
+           set cmd_str [join $cmd " "]
+-          set shell_cmd "${cmd_str} > ${pdnsim_async_log} 2>&1"
++          set wait_env ""
++          if { $pdnsim_read_spef } {
++            set wait_env "PDNSIM_WAIT_FOR_SPEF=1 "
++            if { [env_var_exists_and_non_empty PDNSIM_WAIT_FOR_SPEF_TIMEOUT_S] } {
++              set wait_env "${wait_env}PDNSIM_WAIT_FOR_SPEF_TIMEOUT_S=$::env(PDNSIM_WAIT_FOR_SPEF_TIMEOUT_S) "
++            }
++            set pdnsim_async_wait_for_spef 1
++          }
++          set shell_cmd "${wait_env}${cmd_str} > ${pdnsim_async_log} 2>&1"
+           puts "Starting PDNSim in parallel (async): $shell_cmd"
+           set pdnsim_async_start_sec [clock seconds]
+           set pdnsim_async_chan [open "|/bin/bash -lc \"$shell_cmd\"" r]
+@@ -280,22 +671,55 @@ if {
+     set finish_odb_bytes [file size $finish_odb_path]
+   }
+ 
++  if {
++    $finish_odb_bytes >= 450000000 &&
++    [env_var_exists_and_non_empty PLATFORM] &&
++    $::env(PLATFORM) eq "asap7" &&
++    (
++      ![env_var_exists_and_non_empty REPORT_POWER_PARALLEL_THREADS] ||
++      $::env(REPORT_POWER_PARALLEL_THREADS) == -1
++    )
++  } {
++    set ::env(REPORT_POWER_PARALLEL_THREADS) 8
++    utl::info FLW 41 "Auto-selecting REPORT_POWER_PARALLEL_THREADS=8 for large ASAP7 report (6_1_fill.odb=${finish_odb_bytes} bytes)."
++  }
++
+   if { $power_parallel_mode == 1 } {
+     set use_parallel_power 1
+   } elseif { $power_parallel_mode == -1 } {
+-    if { [env_var_exists_and_non_empty NUM_CORES] && $::env(NUM_CORES) >= 48 } {
+-      # JPEG-class ASAP7 designs (~80MB post-fill ODBs) still benefit from the
+-      # async report_power overlap, while smaller designs around 40MB show only
+-      # marginal gains. Lower the auto threshold enough to catch the former
+-      # without broadening to the latter by default.
++    set power_auto_platforms "asap7 nangate45"
++    if { [env_var_exists_and_non_empty REPORT_POWER_PARALLEL_AUTO_PLATFORMS] } {
++      set power_auto_platforms $::env(REPORT_POWER_PARALLEL_AUTO_PLATFORMS)
++    }
++    if {
++      ($high_core_host || $gpu_accel_host) &&
++      [env_var_exists_and_non_empty PLATFORM] &&
++      [lsearch -exact $power_auto_platforms $::env(PLATFORM)] != -1
++    } {
++      # GPU-host ASAP7 rows down to roughly 20MB still show small exact wins
++      # from overlapping report_power with the rest of report_metrics. Below
++      # that, subprocess startup is flat/noisy.
+       set min_odb_bytes 60000000
+       if { [env_var_exists_and_non_empty REPORT_POWER_PARALLEL_MIN_ODB_BYTES] } {
+         set min_odb_bytes $::env(REPORT_POWER_PARALLEL_MIN_ODB_BYTES)
+       }
++      if { $gpu_accel_host && $min_odb_bytes == 60000000 } {
++        if {
++          [env_var_exists_and_non_empty PLATFORM] &&
++          $::env(PLATFORM) eq "nangate45"
++        } {
++          set min_odb_bytes 10000000
++        } else {
++          set min_odb_bytes 20000000
++        }
++      }
+       if { ![string is integer -strict $min_odb_bytes] || $min_odb_bytes < 0 } {
+         utl::error FLW 32 "REPORT_POWER_PARALLEL_MIN_ODB_BYTES must be an integer >= 0 (got '$min_odb_bytes')."
+       }
+-      if { $finish_odb_bytes >= $min_odb_bytes } {
++      if {
++        [orfs_report_parallel_auto_under_max $finish_odb_bytes] &&
++        $finish_odb_bytes >= $min_odb_bytes
++      } {
+         set use_parallel_power 1
+       }
+     }
+@@ -372,6 +796,12 @@ if {
+     }
+   }
+ 
++  # Start external report_checks early, before extraction, so its subprocess can
++  # load the design while the parent writes the final SPEF. The subprocess waits
++  # for the atomically published SPEF before reading parasitics.
++  maybe_start_report_checks_parallel $power_spef_path $finish_odb_bytes \
++    $high_core_host $gpu_accel_host 1
++
+   log_cmd extract_parasitics {*}$rcx_args
+ 
+   # Write Spef to a temp path and atomically publish it so any async consumer
+@@ -397,6 +827,11 @@ if {
+     set pdnsim_parallel_started 1
+   }
+ 
++  # If the early report_checks launch failed or was deferred, keep the previous
++  # after-SPEF launch point as a fallback.
++  maybe_start_report_checks_parallel $power_spef_path $finish_odb_bytes \
++    $high_core_host $gpu_accel_host 0
++
+   # Read Spef for OpenSTA
+   log_cmd read_spef $power_spef_path
+ 
+@@ -417,9 +852,10 @@ if {
+             --sdc 6_1_fill.sdc \
+             --emit-tcl $pdnsim_metrics_tcl]
+ 
+-          # PDNSim does not require SPEF; avoid redundant read_spef work in each
+-          # subprocess by default. Opt in via PDNSIM_PARALLEL_READ_SPEF=1.
+-          set pdnsim_read_spef 0
++          # Keep default semantics identical to the in-process path, which reads
++          # SPEF before analyze_power_grid. Users can force the earlier no-SPEF
++          # overlap with PDNSIM_PARALLEL_READ_SPEF=0 when they accept metric drift.
++          set pdnsim_read_spef 1
+           if { [env_var_exists_and_non_empty PDNSIM_PARALLEL_READ_SPEF] } {
+             set pdnsim_read_spef [expr { $::env(PDNSIM_PARALLEL_READ_SPEF) != 0 }]
+           }
+@@ -450,9 +886,9 @@ if {
+             utl::warn FLW 24 "PDNSim parallel run did not produce metrics; falling back to in-process PDNSim."
+             set use_parallel_pdnsim 0
+           }
+-        } else {
+-          # Async parallel PDNSim already started above.
+         }
++      } else {
++        # Async parallel PDNSim already started above.
+       }
+     }
+ 
+@@ -488,6 +924,27 @@ if {
+ # flow still fails-fast on logical mismatches while allowing overlap with route.
+ await_equivalence_test
+ 
++# If PDNSim was launched asynchronously, wait and source the emitted metrics
++# before report_metrics so the final JSON keeps the same metric order as the
++# in-process path while still allowing overlap with SPEF read/report work.
++if { $pdnsim_async_chan ne "" } {
++  set wait_rc [catch { close $pdnsim_async_chan } wait_err]
++  set dt [expr { [clock seconds] - $pdnsim_async_start_sec }]
++  puts "Took ${dt} seconds: PDNSim parallel async"
++  if { $pdnsim_async_wait_for_spef } {
++    puts "PDNSim parallel async was launched before SPEF publication and waited for final SPEF."
++  }
++  if { $wait_rc != 0 } {
++    utl::error FLW 28 "PDNSim parallel async failed after ${dt}s. See ${pdnsim_async_log}. Error: ${wait_err}"
++  }
++
++  if { $pdnsim_async_metrics_tcl ne "" && [file exists $pdnsim_async_metrics_tcl] } {
++    source $pdnsim_async_metrics_tcl
++  } else {
++    utl::warn FLW 29 "PDNSim parallel async completed but did not produce metrics at '${pdnsim_async_metrics_tcl}'."
++  }
++}
++
+ report_cell_usage
+ 
+ report_metrics 6 "finish"
+@@ -495,9 +952,20 @@ report_metrics 6 "finish"
+ catch { unset ::env(REPORT_METRICS_EXTERNAL_POWER_REPORT) }
+ catch { unset ::env(REPORT_METRICS_EXTERNAL_POWER_TCL) }
+ catch { unset ::env(REPORT_METRICS_EXTERNAL_POWER_TIMEOUT_S) }
++catch { unset ::env(REPORT_METRICS_EXTERNAL_CHECKS_DIR) }
++catch { unset ::env(REPORT_METRICS_EXTERNAL_CHECKS_TIMEOUT_S) }
+ catch { unset ::env(REPORT_POWER_WAIT_FOR_SPEF) }
+ catch { unset ::env(REPORT_POWER_WAIT_FOR_SPEF_TIMEOUT_S) }
+ 
++if { $checks_async_chan ne "" } {
++  set wait_rc [catch { close $checks_async_chan } wait_err]
++  set dt [expr { [clock seconds] - $checks_async_start_sec }]
++  puts "Took ${dt} seconds: report_checks parallel async"
++  if { $wait_rc != 0 } {
++    utl::error FLW 49 "report_checks parallel async failed after ${dt}s. See ${checks_async_log}. Error: ${wait_err}"
++  }
++}
++
+ if { $power_async_chan ne "" } {
+   set wait_rc [catch { close $power_async_chan } wait_err]
+   set dt [expr { [clock seconds] - $power_async_start_sec }]
+@@ -507,24 +975,14 @@ if { $power_async_chan ne "" } {
+   }
+ }
+ 
+-# If PDNSim was launched asynchronously, wait for it here and then load its
+-# emitted metrics into this parent process.
+-if { $pdnsim_async_chan ne "" } {
+-  set wait_rc [catch { close $pdnsim_async_chan } wait_err]
+-  set dt [expr { [clock seconds] - $pdnsim_async_start_sec }]
+-  puts "Took ${dt} seconds: PDNSim parallel async"
+-  if { $wait_rc != 0 } {
+-    utl::error FLW 28 "PDNSim parallel async failed after ${dt}s. See ${pdnsim_async_log}. Error: ${wait_err}"
+-  }
+-
+-  if { $pdnsim_async_metrics_tcl ne "" && [file exists $pdnsim_async_metrics_tcl] } {
+-    source $pdnsim_async_metrics_tcl
+-  } else {
+-    utl::warn FLW 29 "PDNSim parallel async completed but did not produce metrics at '${pdnsim_async_metrics_tcl}'."
+-  }
++# Save a final image if openroad is compiled with the gui.
++set orfs_skip_save_images 0
++if {
++  [env_var_exists_and_non_empty ORFS_SKIP_SAVE_IMAGES] &&
++  $::env(ORFS_SKIP_SAVE_IMAGES) != 0
++} {
++  set orfs_skip_save_images 1
+ }
+-
+-# Save a final image if openroad is compiled with the gui
+-if { [ord::openroad_gui_compiled] } {
++if { [ord::openroad_gui_compiled] && !$orfs_skip_save_images } {
+   gui::show "source $::env(SCRIPTS_DIR)/save_images.tcl" false
+ }
+diff --git a/flow/scripts/pdnsim_single_net.tcl b/flow/scripts/pdnsim_single_net.tcl
+index b14be6986..ad7d6c548 100644
+--- a/flow/scripts/pdnsim_single_net.tcl
++++ b/flow/scripts/pdnsim_single_net.tcl
+@@ -29,6 +29,13 @@ if { [info exists ::env(PDNSIM_SPEF)] && $::env(PDNSIM_SPEF) ne "" } {
+     set spef_alt [file join $::env(RESULTS_DIR) $spef_path]
+     if { [file exists $spef_alt] } {
+       set spef_path $spef_alt
++    } elseif {
++      [env_var_exists_and_non_empty PDNSIM_WAIT_FOR_SPEF] &&
++      $::env(PDNSIM_WAIT_FOR_SPEF) != 0
++    } {
++      # Keep the resolved path; wait_for_pdnsim_spef will block until the parent
++      # final_report atomically publishes the final SPEF.
++      set spef_path $spef_alt
+     } else {
+       error "PDNSIM_SPEF '$::env(PDNSIM_SPEF)' does not exist"
+     }
+@@ -40,16 +47,61 @@ if { [info exists ::env(PDNSIM_ERROR_FILE)] && $::env(PDNSIM_ERROR_FILE) ne "" }
+   set error_file $::env(PDNSIM_ERROR_FILE)
+ }
+ 
++proc wait_for_pdnsim_spef { path } {
++  if {
++    ![env_var_exists_and_non_empty PDNSIM_WAIT_FOR_SPEF] ||
++    $::env(PDNSIM_WAIT_FOR_SPEF) == 0
++  } {
++    return
++  }
++
++  set timeout_s 900
++  if { [env_var_exists_and_non_empty PDNSIM_WAIT_FOR_SPEF_TIMEOUT_S] } {
++    set timeout_s $::env(PDNSIM_WAIT_FOR_SPEF_TIMEOUT_S)
++  }
++  if {
++    ![string is integer -strict $timeout_s] ||
++    $timeout_s <= 0
++  } {
++    error "PDNSIM_WAIT_FOR_SPEF_TIMEOUT_S must be a positive integer (got '$timeout_s')"
++  }
++
++  set deadline_ms [expr { [clock milliseconds] + ($timeout_s * 1000) }]
++  while { ![file exists $path] } {
++    if { [clock milliseconds] >= $deadline_ms } {
++      error "Timed out waiting for PDNSIM_SPEF '$path' after ${timeout_s}s"
++    }
++    after 200
++  }
++}
++
+ load_design $::env(PDNSIM_ODB) $::env(PDNSIM_SDC)
+ set_propagated_clock [all_clocks]
+ global_connect
+ 
+ if { $spef_path ne "" } {
++  wait_for_pdnsim_spef $spef_path
+   log_cmd read_spef $spef_path
+ }
+ 
+-sta::check_positive_float "-pdnsim_voltage" $::env(PDNSIM_VOLTAGE)
+-set_pdnsim_net_voltage -net $::env(PDNSIM_NET) -voltage $::env(PDNSIM_VOLTAGE)
++set pdnsim_net_voltages {}
++if { [info exists ::env(PDNSIM_ALL_NET_VOLTAGES)] && $::env(PDNSIM_ALL_NET_VOLTAGES) ne "" } {
++  foreach raw_spec $::env(PDNSIM_ALL_NET_VOLTAGES) {
++    if { ![regexp {^([^=]+)=(.+)$} $raw_spec -> net_name net_voltage] } {
++      error "Invalid PDNSIM_ALL_NET_VOLTAGES entry '$raw_spec' (expected NET=VOLTAGE)"
++    }
++    dict set pdnsim_net_voltages $net_name $net_voltage
++  }
++} else {
++  dict set pdnsim_net_voltages $::env(PDNSIM_NET) $::env(PDNSIM_VOLTAGE)
++}
++if { ![dict exists $pdnsim_net_voltages $::env(PDNSIM_NET)] } {
++  dict set pdnsim_net_voltages $::env(PDNSIM_NET) $::env(PDNSIM_VOLTAGE)
++}
++dict for {net_name net_voltage} $pdnsim_net_voltages {
++  sta::check_positive_float "-pdnsim_voltage" $net_voltage
++  set_pdnsim_net_voltage -net $net_name -voltage $net_voltage
++}
+ 
+ set args [list -net $::env(PDNSIM_NET)]
+ if { $error_file ne "" } {
+diff --git a/flow/scripts/report_checks_parallel.tcl b/flow/scripts/report_checks_parallel.tcl
+new file mode 100644
+index 000000000..d777afcda
+--- /dev/null
++++ b/flow/scripts/report_checks_parallel.tcl
+@@ -0,0 +1,91 @@
++utl::set_metrics_stage "{}"
++
++source $::env(SCRIPTS_DIR)/load.tcl
++
++foreach required_var {REPORT_CHECKS_ODB REPORT_CHECKS_SDC REPORT_CHECKS_SPEF REPORT_CHECKS_OUT_DIR} {
++  if { ![info exists ::env($required_var)] || $::env($required_var) eq "" } {
++    error "$required_var is required"
++  }
++}
++
++set spef_path $::env(REPORT_CHECKS_SPEF)
++if { ![file exists $spef_path] } {
++  set spef_alt [file join $::env(RESULTS_DIR) $spef_path]
++  if { [file exists $spef_alt] } {
++    set spef_path $spef_alt
++  } elseif {
++    [env_var_exists_and_non_empty REPORT_CHECKS_WAIT_FOR_SPEF] &&
++    $::env(REPORT_CHECKS_WAIT_FOR_SPEF) != 0
++  } {
++    # Keep the requested path; wait_for_report_checks_spef will block until the
++    # parent publishes the final SPEF.
++  } else {
++    error "REPORT_CHECKS_SPEF '$::env(REPORT_CHECKS_SPEF)' does not exist"
++  }
++}
++
++file mkdir $::env(REPORT_CHECKS_OUT_DIR)
++
++proc report_checks_fragment_path { key } {
++  return [file join $::env(REPORT_CHECKS_OUT_DIR) "${key}.rpt"]
++}
++
++proc write_report_checks_fragment { key args } {
++  set out [report_checks_fragment_path $key]
++  set tmp "${out}.tmp"
++  if { [file exists $tmp] } {
++    file delete -force $tmp
++  }
++  report_checks {*}$args > $tmp
++  file rename -force $tmp $out
++}
++
++proc wait_for_report_checks_spef { path } {
++  set wait_for_spef 0
++  if { [env_var_exists_and_non_empty REPORT_CHECKS_WAIT_FOR_SPEF] } {
++    set wait_for_spef [expr { $::env(REPORT_CHECKS_WAIT_FOR_SPEF) != 0 }]
++  }
++  if { !$wait_for_spef } {
++    return
++  }
++
++  set timeout_s 900
++  if { [env_var_exists_and_non_empty REPORT_CHECKS_WAIT_FOR_SPEF_TIMEOUT_S] } {
++    set timeout_s $::env(REPORT_CHECKS_WAIT_FOR_SPEF_TIMEOUT_S)
++  }
++  if {
++    ![string is integer -strict $timeout_s] ||
++    $timeout_s <= 0
++  } {
++    error "REPORT_CHECKS_WAIT_FOR_SPEF_TIMEOUT_S must be a positive integer (got '$timeout_s')"
++  }
++
++  set deadline_ms [expr { [clock milliseconds] + ($timeout_s * 1000) }]
++  while { ![file exists $path] } {
++    if { [clock milliseconds] >= $deadline_ms } {
++      error "Timed out waiting for REPORT_CHECKS_SPEF '$path' after ${timeout_s}s"
++    }
++    after 200
++  }
++}
++
++load_design $::env(REPORT_CHECKS_ODB) $::env(REPORT_CHECKS_SDC)
++set_propagated_clock [all_clocks]
++global_connect
++define_process_corner -ext_model_index 0 X
++wait_for_report_checks_spef $spef_path
++log_cmd read_spef $spef_path
++
++write_report_checks_fragment path_delay_min \
++  -path_delay min -fields {slew cap input net fanout} -format full_clock_expanded
++write_report_checks_fragment path_delay_max \
++  -path_delay max -fields {slew cap input net fanout} -format full_clock_expanded
++write_report_checks_fragment unconstrained \
++  -unconstrained -fields {slew cap input net fanout} -format full_clock_expanded
++
++if { [llength [all_registers]] != 0 } {
++  write_report_checks_fragment reg_to_reg_max \
++    -path_delay max -from [all_registers] -to [all_registers] -format full_clock_expanded
++  write_report_checks_fragment reg_to_reg_min \
++    -path_delay min -from [all_registers] -to [all_registers] -format full_clock_expanded
++}
+diff --git a/flow/scripts/report_metrics.tcl b/flow/scripts/report_metrics.tcl
+index 4a301e38d..2792bcd3f 100644
+--- a/flow/scripts/report_metrics.tcl
++++ b/flow/scripts/report_metrics.tcl
+@@ -38,6 +38,16 @@ proc wait_for_report_artifacts { label paths timeout_s } {
+   }
+ }
+ 
++proc report_checks_external_or_run { use_external external_dir timeout_s key filename args } {
++  if { $use_external } {
++    set fragment [file join $external_dir "${key}.rpt"]
++    wait_for_report_artifacts "external report_checks $key" [list $fragment] $timeout_s
++    report_cat $fragment $filename
++  } else {
++    report_checks {*}$args >> $filename
++  }
++}
++
+ proc report_metrics { stage when { include_erc true } { include_clock_skew true } } {
+   if { $::env(SKIP_REPORT_METRICS) } {
+     return
+@@ -58,26 +68,40 @@ proc report_metrics { stage when { include_erc true } { include_clock_skew true
+   } elseif { $fast_mode == -1 } {
+     # Auto-mode heuristic: enable fast timing reports for large designs on
+     # high-core hosts where report_checks verbosity can dominate wall time.
+-    set num_cores 1
+-    if { [info exists ::env(NUM_CORES)] && $::env(NUM_CORES) != "" } {
+-      catch { set num_cores [expr { int($::env(NUM_CORES)) }] }
+-    }
+-    if { $num_cores < 1 } {
+-      set num_cores 1
+-    }
+-
+     set inst_count 0
+     set pin_count 0
+     catch { set inst_count [sta::network_leaf_instance_count] }
+     catch { set pin_count [sta::network_leaf_pin_count] }
+ 
+-    if { $num_cores >= 48 && ($inst_count >= 100000 || $pin_count >= 250000) } {
++    if { [orfs_high_core_host] && ($inst_count >= 100000 || $pin_count >= 250000) } {
+       set fast_reports 1
+     }
+   }
+   if { $fast_reports } {
+     puts "report_metrics: fast mode enabled (REPORT_METRICS_FAST=$fast_mode)"
+   }
++
++  set use_external_checks 0
++  set external_checks_dir ""
++  set external_checks_timeout_s 900
++  if { [env_var_exists_and_non_empty REPORT_METRICS_EXTERNAL_CHECKS_DIR] } {
++    if { $fast_reports } {
++      puts "report_metrics: ignoring external report_checks fragments because fast mode is enabled"
++    } else {
++      set external_checks_dir $::env(REPORT_METRICS_EXTERNAL_CHECKS_DIR)
++      set use_external_checks 1
++      if { [env_var_exists_and_non_empty REPORT_METRICS_EXTERNAL_CHECKS_TIMEOUT_S] } {
++        set external_checks_timeout_s $::env(REPORT_METRICS_EXTERNAL_CHECKS_TIMEOUT_S)
++      }
++      if {
++        ![string is integer -strict $external_checks_timeout_s] ||
++        $external_checks_timeout_s <= 0
++      } {
++        error "REPORT_METRICS_EXTERNAL_CHECKS_TIMEOUT_S must be a positive integer (got '$external_checks_timeout_s')"
++      }
++    }
++  }
++
+   puts "Report metrics stage $stage, $when..."
+   set filename $::env(REPORTS_DIR)/${stage}_[string map {" " "_"} $when].rpt
+   set fileId [open $filename w]
+@@ -122,8 +146,9 @@ proc report_metrics { stage when { include_erc true } { include_clock_skew true
+   if { $fast_reports } {
+     report_checks -path_delay min -format summary -group_path_count 1 -endpoint_path_count 1 >> $filename
+   } else {
+-    report_checks -path_delay min -fields {slew cap input net fanout} \
+-      -format full_clock_expanded >> $filename
++    report_checks_external_or_run $use_external_checks $external_checks_dir $external_checks_timeout_s \
++      path_delay_min $filename -path_delay min -fields {slew cap input net fanout} \
++      -format full_clock_expanded
+   }
+ 
+   report_puts "\n=========================================================================="
+@@ -132,8 +157,9 @@ proc report_metrics { stage when { include_erc true } { include_clock_skew true
+   if { $fast_reports } {
+     report_checks -path_delay max -format summary -group_path_count 1 -endpoint_path_count 1 >> $filename
+   } else {
+-    report_checks -path_delay max -fields {slew cap input net fanout} \
+-      -format full_clock_expanded >> $filename
++    report_checks_external_or_run $use_external_checks $external_checks_dir $external_checks_timeout_s \
++      path_delay_max $filename -path_delay max -fields {slew cap input net fanout} \
++      -format full_clock_expanded
+   }
+ 
+   report_puts "\n=========================================================================="
+@@ -142,8 +168,9 @@ proc report_metrics { stage when { include_erc true } { include_clock_skew true
+   if { $fast_reports } {
+     report_checks -unconstrained -format summary -group_path_count 1 -endpoint_path_count 1 >> $filename
+   } else {
+-    report_checks -unconstrained -fields {slew cap input net fanout} \
+-      -format full_clock_expanded >> $filename
++    report_checks_external_or_run $use_external_checks $external_checks_dir $external_checks_timeout_s \
++      unconstrained $filename -unconstrained -fields {slew cap input net fanout} \
++      -format full_clock_expanded
+   }
+ 
+   if { $include_erc } {
+@@ -247,8 +274,9 @@ proc report_metrics { stage when { include_erc true } { include_clock_skew true
+         report_checks -path_delay max -from [all_registers] -to [all_registers] \
+           -format summary -group_path_count 1 -endpoint_path_count 1 >> $filename
+       } else {
+-        report_checks -path_delay max -from [all_registers] -to [all_registers] \
+-          -format full_clock_expanded >> $filename
++        report_checks_external_or_run $use_external_checks $external_checks_dir $external_checks_timeout_s \
++          reg_to_reg_max $filename -path_delay max -from [all_registers] -to [all_registers] \
++          -format full_clock_expanded
+       }
+       report_puts "\n=========================================================================="
+       report_puts "$when report_checks -path_delay min reg to reg"
+@@ -257,8 +285,9 @@ proc report_metrics { stage when { include_erc true } { include_clock_skew true
+         report_checks -path_delay min -from [all_registers] -to [all_registers] \
+           -format summary -group_path_count 1 -endpoint_path_count 1 >> $filename
+       } else {
+-        report_checks -path_delay min -from [all_registers] -to [all_registers] \
+-          -format full_clock_expanded >> $filename
++        report_checks_external_or_run $use_external_checks $external_checks_dir $external_checks_timeout_s \
++          reg_to_reg_min $filename -path_delay min -from [all_registers] -to [all_registers] \
++          -format full_clock_expanded
+       }
+ 
+       set inp_to_reg_critical_path \
+diff --git a/flow/scripts/util.tcl b/flow/scripts/util.tcl
+index 786b90218..e1dfcbb0e 100644
+--- a/flow/scripts/util.tcl
++++ b/flow/scripts/util.tcl
+@@ -15,9 +15,18 @@ proc log_cmd { cmd args } {
+ 
+ proc repair_timing_helper { args } {
+   set additional_args {}
+-  append_env_var additional_args SETUP_SLACK_MARGIN -setup_margin 1
+-  append_env_var additional_args HOLD_SLACK_MARGIN -hold_margin 1
+-  append_env_var additional_args SETUP_MOVE_SEQUENCE -sequence 1
++  # Allow explicit per-call overrides without getting duplicate flags (some
++  # OpenROAD versions take the first occurrence, which can make the override
++  # ineffective).
++  if { [lsearch -exact $args "-setup_margin"] == -1 } {
++    append_env_var additional_args SETUP_SLACK_MARGIN -setup_margin 1
++  }
++  if { [lsearch -exact $args "-hold_margin"] == -1 } {
++    append_env_var additional_args HOLD_SLACK_MARGIN -hold_margin 1
++  }
++  if { [lsearch -exact $args "-sequence"] == -1 } {
++    append_env_var additional_args SETUP_MOVE_SEQUENCE -sequence 1
++  }
+   # Allow callers to override -repair_tns explicitly without getting duplicate
+   # flags (some OpenROAD versions take the first occurrence, which can make the
+   # override ineffective).
+@@ -133,6 +142,95 @@ proc env_var_or_empty { env_var } {
+   return ""
+ }
+ 
++proc normalized_num_cores { } {
++  set num_cores 1
++  if { [env_var_exists_and_non_empty NUM_CORES] } {
++    catch { set num_cores [expr { int($::env(NUM_CORES)) }] }
++  }
++  if { $num_cores < 1 } {
++    set num_cores 1
++  }
++  return $num_cores
++}
++
++proc orfs_high_core_host { } {
++  if { [env_var_exists_and_non_empty ORFS_HIGH_CORE_HOST] } {
++    return [expr { $::env(ORFS_HIGH_CORE_HOST) != 0 }]
++  }
++  return [expr { [normalized_num_cores] >= 48 }]
++}
++
++proc orfs_host_has_a100 { } {
++  if { [env_var_exists_and_non_empty ORFS_HOST_HAS_A100] } {
++    return [expr { $::env(ORFS_HOST_HAS_A100) != 0 }]
++  }
++  if { [info exists ::orfs_host_has_a100_cache] } {
++    return $::orfs_host_has_a100_cache
++  }
++
++  set ::orfs_host_has_a100_cache 0
++  if { ![catch { exec nvidia-smi -L } out] } {
++    foreach line [split $out "\n"] {
++      if { [string match "*A100*" $line] } {
++        set ::orfs_host_has_a100_cache 1
++        break
++      }
++    }
++  }
++
++  return $::orfs_host_has_a100_cache
++}
++
++proc orfs_host_has_h100 { } {
++  if { [env_var_exists_and_non_empty ORFS_HOST_HAS_H100] } {
++    return [expr { $::env(ORFS_HOST_HAS_H100) != 0 }]
++  }
++  if { [info exists ::orfs_host_has_h100_cache] } {
++    return $::orfs_host_has_h100_cache
++  }
++
++  set ::orfs_host_has_h100_cache 0
++  if { ![catch { exec nvidia-smi -L } out] } {
++    foreach line [split $out "\n"] {
++      if { [string match "*H100*" $line] } {
++        set ::orfs_host_has_h100_cache 1
++        break
++      }
++    }
++  }
++
++  return $::orfs_host_has_h100_cache
++}
++
++proc orfs_a100_accel_host { } {
++  if { [env_var_exists_and_non_empty ORFS_A100_ACCEL_HOST] } {
++    return [expr { $::env(ORFS_A100_ACCEL_HOST) != 0 }]
++  }
++  return [expr {
++    [orfs_high_core_host] &&
++    [orfs_host_has_a100] &&
++    [visible_cuda_device_count] > 0
++  }]
++}
++
++proc orfs_h100_accel_host { } {
++  if { [env_var_exists_and_non_empty ORFS_H100_ACCEL_HOST] } {
++    return [expr { $::env(ORFS_H100_ACCEL_HOST) != 0 }]
++  }
++  return [expr {
++    [normalized_num_cores] >= 32 &&
++    [orfs_host_has_h100] &&
++    [visible_cuda_device_count] > 0
++  }]
++}
++
++proc orfs_gpu_accel_host { } {
++  if { [env_var_exists_and_non_empty ORFS_GPU_ACCEL_HOST] } {
++    return [expr { $::env(ORFS_GPU_ACCEL_HOST) != 0 }]
++  }
++  return [expr { [orfs_a100_accel_host] || [orfs_h100_accel_host] }]
++}
++
+ proc visible_cuda_device_count { } {
+   if { [env_var_exists_and_non_empty CUDA_VISIBLE_DEVICES] } {
+     set visible [string trim $::env(CUDA_VISIBLE_DEVICES)]
+@@ -162,19 +260,239 @@ proc visible_cuda_device_count { } {
+   return 0
+ }
+ 
+-proc auto_enable_pdnsim_cuda_cg { } {
++proc orfs_cuda_device_busy_for_pdnsim { } {
++  if { [env_var_exists_and_non_empty PDNSIM_CUDA_CG_SKIP_BUSY_GPU] } {
++    if { $::env(PDNSIM_CUDA_CG_SKIP_BUSY_GPU) == 0 } {
++      return 0
++    }
++  }
++  if { [info exists ::orfs_cuda_device_busy_for_pdnsim_cache] } {
++    return $::orfs_cuda_device_busy_for_pdnsim_cache
++  }
++
++  set util_threshold 90
++  if { [env_var_exists_and_non_empty PDNSIM_CUDA_BUSY_UTIL_PCT] } {
++    set util_threshold $::env(PDNSIM_CUDA_BUSY_UTIL_PCT)
++    if { ![string is integer -strict $util_threshold] || $util_threshold < 0 } {
++      utl::error FLW 55 "PDNSIM_CUDA_BUSY_UTIL_PCT must be an integer >= 0 (got '$util_threshold')."
++    }
++  }
++
++  set mem_threshold 70
++  if { [env_var_exists_and_non_empty PDNSIM_CUDA_BUSY_MEM_PCT] } {
++    set mem_threshold $::env(PDNSIM_CUDA_BUSY_MEM_PCT)
++    if { ![string is integer -strict $mem_threshold] || $mem_threshold < 0 } {
++      utl::error FLW 56 "PDNSIM_CUDA_BUSY_MEM_PCT must be an integer >= 0 (got '$mem_threshold')."
++    }
++  }
++
++  set ::orfs_cuda_device_busy_for_pdnsim_cache 0
++  if {
++    [catch {
++      exec nvidia-smi \
++        --query-gpu=utilization.gpu,memory.used,memory.total \
++        --format=csv,noheader,nounits
++    } out]
++  } {
++    return 0
++  }
++
++  foreach line [split $out "\n"] {
++    set line [string trim $line]
++    if { $line eq "" } {
++      continue
++    }
++    set fields [split $line ","]
++    if { [llength $fields] < 3 } {
++      continue
++    }
++    set util [string trim [lindex $fields 0]]
++    set mem_used [string trim [lindex $fields 1]]
++    set mem_total [string trim [lindex $fields 2]]
++    if {
++      ![string is double -strict $util] ||
++      ![string is double -strict $mem_used] ||
++      ![string is double -strict $mem_total] ||
++      $mem_total <= 0
++    } {
++      continue
++    }
++    set mem_pct [expr { 100.0 * double($mem_used) / double($mem_total) }]
++    if { $util >= $util_threshold || $mem_pct >= $mem_threshold } {
++      set ::orfs_cuda_device_busy_for_pdnsim_cache 1
++      return 1
++    }
++  }
++
++  return 0
++}
++
++proc auto_enable_pdnsim_cuda_cg { {odb_file ""} } {
+   if { [env_var_exists_and_non_empty OPENROAD_PSM_USE_CUDA_CG] } {
+     return
+   }
+   if { ![ord::openroad_gpu_compiled] } {
+     return
+   }
++  if { ![orfs_gpu_accel_host] } {
++    return
++  }
++  set auto_platforms "asap7"
++  if { [env_var_exists_and_non_empty PDNSIM_CUDA_CG_AUTO_PLATFORMS] } {
++    set auto_platforms $::env(PDNSIM_CUDA_CG_AUTO_PLATFORMS)
++  }
++  if { [env_var_exists_and_non_empty PLATFORM] } {
++    if { [lsearch -exact $auto_platforms $::env(PLATFORM)] == -1 } {
++      return
++    }
++  }
+ 
+-  if { [visible_cuda_device_count] > 0 } {
+-    set ::env(OPENROAD_PSM_USE_CUDA_CG) 1
++  set min_odb_bytes 40000000
++  if { [env_var_exists_and_non_empty PDNSIM_CUDA_CG_MIN_ODB_BYTES] } {
++    set min_odb_bytes $::env(PDNSIM_CUDA_CG_MIN_ODB_BYTES)
++    if { ![string is integer -strict $min_odb_bytes] || $min_odb_bytes < 0 } {
++      utl::error FLW 54 "PDNSIM_CUDA_CG_MIN_ODB_BYTES must be an integer >= 0 (got '$min_odb_bytes')."
++    }
++  }
++
++  set odb_bytes 0
++  if { $odb_file ne "" } {
++    set odb_path $odb_file
++    if { [file pathtype $odb_path] ne "absolute" } {
++      set odb_path [file join $::env(RESULTS_DIR) $odb_file]
++    }
++    if { [file exists $odb_path] } {
++      set odb_bytes [file size $odb_path]
++    }
++  }
++  if { $odb_bytes < $min_odb_bytes } {
++    return
++  }
++  if { [orfs_cuda_device_busy_for_pdnsim] } {
++    utl::info FLW 57 "Skipping auto PDNSim CUDA CG because the visible CUDA device is already busy."
++    return
++  }
++
++  set ::env(OPENROAD_PSM_USE_CUDA_CG) 1
++  if { ![env_var_exists_and_non_empty OPENROAD_PSM_CUDA_CG_TOL] } {
++    set ::env(OPENROAD_PSM_CUDA_CG_TOL) 1e-8
++  }
++  if { ![env_var_exists_and_non_empty OPENROAD_PSM_CUDA_CG_MAX_ITERS] } {
++    set ::env(OPENROAD_PSM_CUDA_CG_MAX_ITERS) 50000
+   }
+ }
+ 
++proc configure_detailed_route_cuda_bfs { odb_file {cloud_size 1} } {
++  set mode -1
++  if { [env_var_exists_and_non_empty DETAILED_ROUTE_USE_CUDA_BFS] } {
++    set mode $::env(DETAILED_ROUTE_USE_CUDA_BFS)
++  }
++  if { $mode != -1 && $mode != 0 && $mode != 1 } {
++    utl::error FLW 50 "DETAILED_ROUTE_USE_CUDA_BFS must be -1 (auto), 0, or 1 (got '$mode')."
++  }
++
++  set explicit_bound [env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_BOUND]
++  set auto_configured 0
++
++  if { $mode == 0 } {
++    set ::env(OPENROAD_DRT_CUDA_BFS_BOUND) 0
++    return 0
++  }
++
++  if { $mode == 1 } {
++    if { ![ord::openroad_gpu_compiled] } {
++      utl::error FLW 51 "DETAILED_ROUTE_USE_CUDA_BFS=1 requires a GPU-enabled OpenROAD build."
++    }
++    if { [visible_cuda_device_count] <= 0 } {
++      utl::error FLW 52 "DETAILED_ROUTE_USE_CUDA_BFS=1 requires at least one visible CUDA device."
++    }
++  } elseif { !$explicit_bound } {
++    if { ![ord::openroad_gpu_compiled] || ![orfs_gpu_accel_host] } {
++      return 0
++    }
++
++    set min_odb_bytes 150000000
++    if { [env_var_exists_and_non_empty DETAILED_ROUTE_CUDA_BFS_MIN_ODB_BYTES] } {
++      set min_odb_bytes $::env(DETAILED_ROUTE_CUDA_BFS_MIN_ODB_BYTES)
++      if { ![string is integer -strict $min_odb_bytes] || $min_odb_bytes < 0 } {
++        utl::error FLW 53 "DETAILED_ROUTE_CUDA_BFS_MIN_ODB_BYTES must be an integer >= 0 (got '$min_odb_bytes')."
++      }
++    }
++
++    set odb_bytes 0
++    set odb_path [file join $::env(RESULTS_DIR) $odb_file]
++    if { [file exists $odb_path] } {
++      set odb_bytes [file size $odb_path]
++    }
++    if { $odb_bytes < $min_odb_bytes } {
++      return 0
++    }
++
++    set auto_configured 1
++  }
++
++  if { $mode == 1 || $auto_configured } {
++    set ::env(OPENROAD_DRT_CUDA_BFS_BOUND) 1
++    if { $cloud_size == 1 && ![env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_DEVICE] } {
++      set ::env(OPENROAD_DRT_CUDA_BFS_DEVICE) 0
++    }
++    if { ![env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_FULL_GRID] } {
++      set ::env(OPENROAD_DRT_CUDA_BFS_FULL_GRID) 1
++    }
++    if { ![env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_DEFER_POPS] } {
++      set ::env(OPENROAD_DRT_CUDA_BFS_DEFER_POPS) 50000
++    }
++    if { ![env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_FAST_COST] } {
++      set ::env(OPENROAD_DRT_CUDA_BFS_FAST_COST) 1
++    }
++    if { ![env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_FAST_COST_PCT] } {
++      set ::env(OPENROAD_DRT_CUDA_BFS_FAST_COST_PCT) 125
++    }
++  }
++
++  set enabled [expr {
++    [env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_BOUND]
++    && $::env(OPENROAD_DRT_CUDA_BFS_BOUND) != 0
++  }]
++  if { !$enabled } {
++    return 0
++  }
++
++  set source "env"
++  if { $mode == 1 } {
++    set source "flow forced"
++  } elseif { $auto_configured } {
++    set source "flow auto"
++  }
++
++  set full_grid [expr {
++    [env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_FULL_GRID]
++    ? $::env(OPENROAD_DRT_CUDA_BFS_FULL_GRID)
++    : 0
++  }]
++  set defer_pops [env_var_or_empty OPENROAD_DRT_CUDA_BFS_DEFER_POPS]
++  if { $defer_pops eq "" } {
++    set defer_pops 0
++  }
++  set fast_cost [expr {
++    [env_var_exists_and_non_empty OPENROAD_DRT_CUDA_BFS_FAST_COST]
++    ? $::env(OPENROAD_DRT_CUDA_BFS_FAST_COST)
++    : 0
++  }]
++  set fast_cost_pct [env_var_or_empty OPENROAD_DRT_CUDA_BFS_FAST_COST_PCT]
++  if { $fast_cost_pct eq "" } {
++    set fast_cost_pct 100
++  }
++  set device [env_var_or_empty OPENROAD_DRT_CUDA_BFS_DEVICE]
++  if { $device eq "" } {
++    set device auto
++  }
++
++  utl::info FLW 46 "Detailed-route CUDA BFS config: bound=on full_grid=${full_grid} defer_pops=${defer_pops} fast_cost=${fast_cost} fast_cost_pct=${fast_cost_pct} device=${device} cloud_size=${cloud_size} (${source})."
++
++  return 1
++}
++
+ proc maybe_start_pdnsim_early_async { odb_file sdc_file {min_odb_bytes 150000000} } {
+   if { ![env_var_exists_and_non_empty PWR_NETS_VOLTAGES] && ![env_var_exists_and_non_empty GND_NETS_VOLTAGES] } {
+     return
+@@ -191,11 +509,6 @@ proc maybe_start_pdnsim_early_async { odb_file sdc_file {min_odb_bytes 150000000
+     return
+   }
+ 
+-  set num_cores 1
+-  if { [env_var_exists_and_non_empty NUM_CORES] } {
+-    set num_cores $::env(NUM_CORES)
+-  }
+-
+   set odb_bytes 0
+   set odb_path [file join $::env(RESULTS_DIR) $odb_file]
+   if { [file exists $odb_path] } {
+@@ -203,10 +516,14 @@ proc maybe_start_pdnsim_early_async { odb_file sdc_file {min_odb_bytes 150000000
+   }
+ 
+   if { $mode == -1 } {
+-    if { $num_cores < 48 } {
++    if { ![orfs_high_core_host] && ![orfs_gpu_accel_host] } {
+       return
+     }
+-    if { $odb_bytes < $min_odb_bytes } {
++    set auto_min_odb_bytes $min_odb_bytes
++    if { $auto_min_odb_bytes == 150000000 && [orfs_gpu_accel_host] } {
++      set auto_min_odb_bytes 100000000
++    }
++    if { $odb_bytes < $auto_min_odb_bytes } {
+       return
+     }
+     if { ![ord::openroad_gpu_compiled] } {
+@@ -245,18 +562,23 @@ proc maybe_start_pdnsim_early_async { odb_file sdc_file {min_odb_bytes 150000000
+   }
+ 
+   set pdnsim_metrics_tcl [file join $::env(OBJECTS_DIR) "pdnsim_metrics_early.tcl"]
++  set pdnsim_manifest_json [file join $::env(OBJECTS_DIR) "pdnsim_metrics_early.manifest.json"]
+   set pdnsim_done_file [file join $::env(OBJECTS_DIR) "pdnsim_metrics_early.done"]
+   set pdnsim_started_file [file join $::env(OBJECTS_DIR) "pdnsim_metrics_early.started"]
+   if { [file exists $pdnsim_done_file] || [file exists $pdnsim_started_file] } {
+     return
+   }
++  if { [file exists $pdnsim_manifest_json] } {
++    file delete -force $pdnsim_manifest_json
++  }
+ 
+-  auto_enable_pdnsim_cuda_cg
++  auto_enable_pdnsim_cuda_cg $odb_file
+ 
+   set cmd [list $::env(PYTHON_EXE) $pdnsim_parallel_script \
+     --odb $odb_file \
+     --sdc $sdc_file \
+-    --emit-tcl $pdnsim_metrics_tcl]
++    --emit-tcl $pdnsim_metrics_tcl \
++    --emit-manifest $pdnsim_manifest_json]
+ 
+   set threads_per_proc 8
+   if { [env_var_exists_and_non_empty PDNSIM_EARLY_THREADS_PER_PROC] } {
+diff --git a/flow/scripts/variables.yaml b/flow/scripts/variables.yaml
+index 7171c8186..f90ff5198 100644
+--- a/flow/scripts/variables.yaml
++++ b/flow/scripts/variables.yaml
+@@ -116,9 +116,10 @@ EQUIVALENCE_CHECK_ASYNC_TIMEOUT_S:
+     - final
+ EQUIVALENCE_CHECK_USE_SHM:
+   description: >
+-    Use /dev/shm (tmpfs) for eqy workdir to reduce filesystem overhead.
+-    Values: 0=disable, 1=enable, -1=auto (enable when /dev/shm is writable).
+-  default: -1
++    Use `/dev/shm` (tmpfs) for the eqy workdir instead of the persistent
++    `LOG_DIR` workdir. Values: 0=disable (default), 1=enable, -1=auto
++    (enable when `/dev/shm` is writable).
++  default: 0
+   stages:
+     - cts
+ EQUIVALENCE_CHECK_TASKSET:
+@@ -887,10 +888,20 @@ DETAILED_ROUTE_NO_PIN_ACCESS:
+ DETAILED_ROUTE_DISTRIBUTED:
+   description: >
+     Enable OpenROAD's distributed detailed routing mode (leader + load balancer
+-    + N workers). Values: -1=auto (enable on high-core hosts), 0=disable, 1=enable.
++    + N workers). Values: -1=auto (enable on high-core hosts for sufficiently
++    large designs), 0=disable, 1=enable.
+   default: -1
+   stages:
+     - route
++DETAILED_ROUTE_DISTRIBUTED_MIN_ODB_BYTES:
++  description: >
++    Minimum `5_1_grt.odb` size (in bytes) required to auto-enable distributed
++    detailed routing when `DETAILED_ROUTE_DISTRIBUTED=-1`. This avoids
++    distributed-mode overhead (and potential instability) on tiny designs.
++    Set to 0 to allow auto-enable regardless of design size.
++  default: 30000000
++  stages:
++    - route
+ DETAILED_ROUTE_DISTRIBUTED_PREFORK:
+   description: >
+     Enable localhost prefork mode for distributed detailed routing: the leader
+@@ -929,18 +940,42 @@ DETAILED_ROUTE_WORKER_THREADS:
+   default: -1
+   stages:
+     - route
++DETAILED_ROUTE_USE_CUDA_BFS:
++  description: >
++    Control OpenROAD's CUDA BFS cost-bound accelerator during detailed routing.
++    Values: 0=disable (default), 1=enable, or -1=auto (enable on GPU
++    acceleration hosts for very large designs). In auto/forced modes, the flow sets the current tuned
++    CUDA-BFS defaults (`OPENROAD_DRT_CUDA_BFS_BOUND=1`,
++    `OPENROAD_DRT_CUDA_BFS_DEVICE=0` for single-worker runs,
++    `OPENROAD_DRT_CUDA_BFS_FULL_GRID=1`,
++    `OPENROAD_DRT_CUDA_BFS_DEFER_POPS=50000`,
++    `OPENROAD_DRT_CUDA_BFS_FAST_COST=1`,
++    `OPENROAD_DRT_CUDA_BFS_FAST_COST_PCT=125`) unless those low-level env vars
++    are already set explicitly.
++  default: 0
++  stages:
++    - route
++DETAILED_ROUTE_CUDA_BFS_MIN_ODB_BYTES:
++  description: >
++    Minimum `5_1_grt.odb` size (in bytes) required to auto-enable
++    `DETAILED_ROUTE_USE_CUDA_BFS=-1`. Set to 0 to allow the auto mode on
++    smaller designs.
++  default: 150000000
++  stages:
++    - route
+ DETAILED_ROUTE_DIST_USE_SHM:
+   description: >
+-    Use `/dev/shm` (tmpfs) for distributed DRT shared volume to reduce filesystem
+-    overhead. Values: -1=auto, 0=disable, 1=enable.
+-  default: -1
++    Use `/dev/shm` (tmpfs) for the distributed DRT shared volume instead of the
++    persistent `OBJECTS_DIR/drt_dist` directory. Values: -1=auto, 0=disable
++    (default), 1=enable.
++  default: 0
+   stages:
+     - route
+ DETAILED_ROUTE_SHARED_VOLUME:
+   description: >
+     Optional path for distributed DRT shared volume. When empty, the flow will
+-    use a per-run directory under `OBJECTS_DIR`, or `/dev/shm` when
+-    DETAILED_ROUTE_DIST_USE_SHM enables it.
++    use a per-run directory under `OBJECTS_DIR`, or `/dev/shm` only when
++    `DETAILED_ROUTE_DIST_USE_SHM` enables it.
+   default: ""
+   stages:
+     - route
+@@ -1124,7 +1159,8 @@ PDNSIM_EARLY_ASYNC:
+   description: >
+     Start PDNSim early (asynchronously) during detailed routing so its wall time
+     overlaps CPU-bound routing. Values: -1=auto (enable on huge designs on
+-    high-core GPU hosts), 0=disable, 1=enable.
++    high-core GPU hosts, with a lower size threshold on GPU acceleration hosts),
++    0=disable, 1=enable.
+   default: -1
+   stages:
+     - route
+@@ -1142,13 +1178,54 @@ PDNSIM_EARLY_MAX_PROCS:
+   default: ""
+   stages:
+     - route
++PDNSIM_EARLY_REQUIRE_MANIFEST:
++  description: >
++    Require a PDNSim early metrics manifest when final report loads
++    `pdnsim_metrics_early.tcl`. Values: 0=allow legacy early metrics without a
++    manifest, 1=fail if the manifest is missing or invalid.
++  default: 0
++  stages:
++    - final
++PDNSIM_EARLY_REQUIRE_PORTABLE_EXACT:
++  description: >
++    Require `pdnsim_cache_manifest.py validate --require-portable-exact` when
++    final report loads early PDNSim metrics. This also requires the manifest to
++    exist and binds command, tool, source, platform, design, input artifact, and
++    hard-gate checksums before the cached metrics can be used.
++  default: 0
++  stages:
++    - final
++PDNSIM_CUDA_CG_MIN_ODB_BYTES:
++  description: >
++    Minimum ODB file size (in bytes) required before the flow auto-enables
++    PDNSim's CUDA conjugate-gradient solver on GPU acceleration hosts. Explicit
++    `OPENROAD_PSM_USE_CUDA_CG=1` still forces the CUDA solver. When the flow
++    auto-enables CUDA CG, it also defaults `OPENROAD_PSM_CUDA_CG_TOL=1e-8` and
++    `OPENROAD_PSM_CUDA_CG_MAX_ITERS=50000` unless those low-level controls are
++    already set.
++  default: 40000000
++  stages:
++    - route
++    - final
++PDNSIM_CUDA_CG_AUTO_PLATFORMS:
++  description: >
++    Whitespace-separated platform allowlist for automatic PDNSim CUDA CG.
++    Explicit `OPENROAD_PSM_USE_CUDA_CG=1` still forces the CUDA solver. The
++    default is limited to platforms validated with exact report metrics; other
++    platforms can opt in after backtesting.
++  default: "asap7"
++  stages:
++    - route
++    - final
+ PDNSIM_PARALLEL_NETS:
+   description: >
+     Parallelize PDNSim `analyze_power_grid` across nets by running each net in a
+     separate OpenROAD subprocess and then copying the resulting
+     `design_powergrid__*` metrics back into the main `6_report.json`.
+     Values: -1=auto (enable on high-core hosts when >=2 nets are present),
+-    0=disable, 1=enable.
++    0=disable, 1=enable. GPU acceleration hosts keep the in-process PDNSim path
++    by default except for allowlisted very large designs where exact per-net CPU
++    PDNSim has been validated faster than CUDA CG.
+   default: -1
+   stages:
+     - final
+@@ -1175,12 +1252,83 @@ PDNSIM_PARALLEL_MIN_ODB_BYTES:
+   default: 200000000
+   stages:
+     - final
++PDNSIM_PARALLEL_CPU_AUTO_PLATFORMS:
++  description: >
++    Whitespace-separated platform allowlist for automatically preferring exact
++    per-net CPU PDNSim over CUDA CG on very large GPU-host report cases.
++    Set to an empty value or a list without the active platform to disable the
++    CPU-preference auto path.
++  default: "asap7 nangate45"
++  stages:
++    - final
++PDNSIM_PARALLEL_CPU_OVERRIDE_CUDA_CG:
++  description: >
++    Allow the validated exact per-net CPU-PDNSim auto path to override
++    `OPENROAD_PSM_USE_CUDA_CG=1` on GPU acceleration hosts when the platform
++    and ODB-size gates match. Set to 0 to keep CUDA CG whenever
++    `OPENROAD_PSM_USE_CUDA_CG=1` is present.
++  default: 1
++  stages:
++    - final
++PDNSIM_PARALLEL_CPU_MIN_ODB_BYTES:
++  description: >
++    Minimum `6_1_fill.odb` file size (in bytes) before a GPU acceleration host
++    may auto-select exact per-net CPU PDNSim instead of auto CUDA CG. Values:
++    integer >= 0. The default is 400000000 except for validated medium/large
++    `asap7` report rows, where the auto threshold is 50000000, and validated
++    `nangate45` report rows, where the auto threshold is 50000000.
++  default: 400000000
++  stages:
++    - final
++PDNSIM_PARALLEL_CPU_AUTO_MAX_THREADS:
++  description: >
++    Maximum OpenROAD `-threads` value per PDNSim subprocess when the very-large
++    GPU-host CPU-PDNSim auto path chooses PDNSIM_PARALLEL_THREADS. Values:
++    positive integer.
++  default: 20
++  stages:
++    - final
++PDNSIM_PARALLEL_ASYNC:
++  description: >
++    Run the PDNSim per-net subprocess wrapper asynchronously when
++    PDNSIM_PARALLEL_NETS is enabled. Values: -1=auto (enable on high-core hosts
++    and on validated very-large GPU-host CPU-PDNSim cases), 0=disable, 1=enable.
++    The flow waits and sources metrics before report_metrics to preserve metric
++    insertion order.
++  default: -1
++  stages:
++    - final
++PDNSIM_PARALLEL_READ_SPEF:
++  description: >
++    Pass the final SPEF to PDNSim subprocesses. Values: 1=read SPEF (default,
++    closest to the in-process final-report path), 0=skip SPEF for earlier
++    overlap when a small power-grid metric drift is acceptable.
++  default: 1
++  stages:
++    - final
++PDNSIM_PARALLEL_EARLY_LAUNCH:
++  description: >
++    Launch asynchronous per-net PDNSim subprocesses before final SPEF is
++    published, then have each subprocess wait for the atomically published SPEF
++    before running the normal SPEF-based analysis. Values: -1=auto (enable for
++    validated very-large GPU-host CPU-PDNSim cases), 0=disable, 1=enable.
++  default: -1
++  stages:
++    - final
++PDNSIM_WAIT_FOR_SPEF_TIMEOUT_S:
++  description: >
++    Timeout in seconds used by PDNSim subprocesses waiting for the final SPEF
++    when PDNSIM_PARALLEL_EARLY_LAUNCH starts them before SPEF publication.
++    Values: positive integer.
++  default: 900
++  stages:
++    - final
+ REPORT_POWER_PARALLEL:
+   description: >
+     Run `report_power` in a separate OpenROAD subprocess so its wall time can
+     overlap the rest of `report_metrics` in `6_report`. Values:
+-    -1=auto (enable on high-core hosts for medium-to-large designs), 0=disable,
+-    1=enable.
++    -1=auto (enable on high-core hosts for medium-to-large designs, and on
++    somewhat smaller designs on GPU acceleration hosts), 0=disable, 1=enable.
+   default: -1
+   stages:
+     - final
+@@ -1196,11 +1344,20 @@ REPORT_POWER_PARALLEL_MIN_ODB_BYTES:
+   description: >
+     Minimum `6_1_fill.odb` file size (in bytes) required for
+     REPORT_POWER_PARALLEL auto mode (-1) to enable. This avoids regressions on
+-    small designs where launching the subprocess dominates wall time.
+-    Values: integer >= 0.
++    small designs where launching the subprocess dominates wall time. The
++    exported default remains 60000000; GPU acceleration hosts remap the stock
++    default to 20000000 after exact ASAP7 validation, and to 10000000 for
++    Nangate45 after exact low-band validation. Values: integer >= 0.
+   default: 60000000
+   stages:
+     - final
++REPORT_POWER_PARALLEL_AUTO_PLATFORMS:
++  description: >
++    Whitespace-separated platform allowlist for REPORT_POWER_PARALLEL auto
++    mode. Explicit REPORT_POWER_PARALLEL=1 bypasses this auto-mode allowlist.
++  default: "asap7 nangate45"
++  stages:
++    - final
+ REPORT_POWER_PARALLEL_TIMEOUT_S:
+   description: >
+     Timeout in seconds for waiting on the asynchronous `report_power`
+@@ -1208,6 +1365,59 @@ REPORT_POWER_PARALLEL_TIMEOUT_S:
+   default: 900
+   stages:
+     - final
++REPORT_CHECKS_PARALLEL:
++  description: >
++    Precompute verbose `report_checks` report fragments in a separate OpenROAD
++    subprocess. The subprocess may start before final SPEF is available and
++    wait for the atomically published SPEF while it loads the design. The parent
++    report_metrics path concatenates those fragments in the original report
++    order, preserving the report text while overlapping serial report
++    generation with other final report work. Values: -1=auto, 0=disable,
++    1=enable.
++  default: -1
++  stages:
++    - final
++REPORT_CHECKS_PARALLEL_AUTO_PLATFORMS:
++  description: >
++    Whitespace-separated platform allowlist for REPORT_CHECKS_PARALLEL auto
++    mode. The default is limited to final-report rows with exact source-default
++    validation.
++  default: "asap7 nangate45"
++  stages:
++    - final
++REPORT_CHECKS_PARALLEL_MIN_ODB_BYTES:
++  description: >
++    Minimum `6_1_fill.odb` file size (in bytes) required for
++    REPORT_CHECKS_PARALLEL auto mode (-1) to enable. Values: integer >= 0.
++    The exported default is 20000000; Nangate45 remaps that default to
++    10000000 after exact low-band validation.
++  default: 20000000
++  stages:
++    - final
++REPORT_CHECKS_PARALLEL_THREADS:
++  description: >
++    OpenROAD `-threads` value to use for the asynchronous report-checks
++    subprocess. Values: -1=auto, or a positive integer.
++  default: -1
++  stages:
++    - final
++REPORT_CHECKS_PARALLEL_TIMEOUT_S:
++  description: >
++    Timeout in seconds for waiting on asynchronous report-check fragment
++    artifacts inside `report_metrics`. Values: positive integer.
++  default: 900
++  stages:
++    - final
++REPORT_PARALLEL_MAX_ODB_BYTES:
++  description: >
++    Upper `6_1_fill.odb` file size (in bytes) for automatic source-parallel
++    final-report subprocess features. Values: integer >= 0; 0 disables the
++    upper gate. Explicit per-feature enables still override this auto-only
++    guard. The default avoids auto-enabling background report/PDNSim workers on
++    very large rows where clock-skew report tie choices were not byte-stable.
++  default: 1000000000
++  stages:
++    - final
+ BLOCKS:
+   description: >
+     Blocks used as hard macros in a hierarchical flow. Do note that you have to
+diff --git a/flow/util/pdnsim_cache_manifest.py b/flow/util/pdnsim_cache_manifest.py
+new file mode 100755
+index 000000000..71cbf0ae5
+--- /dev/null
++++ b/flow/util/pdnsim_cache_manifest.py
+@@ -0,0 +1,1250 @@
++#!/usr/bin/env python3
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import math
++import os
++import re
++import subprocess
++import sys
++from pathlib import Path
++from typing import Any
++
++
++REQUIRED_INPUT_FILES = (
++    "6_1_fill.odb",
++    "6_1_fill.sdc",
++    "5_route.sdc",
++)
++
++REQUIRED_SOURCE_HASHES = (
++    "flow/scripts/final_report.tcl",
++    "flow/scripts/pdnsim_single_net.tcl",
++    "flow/scripts/report_metrics.tcl",
++    "flow/scripts/util.tcl",
++    "flow/scripts/variables.yaml",
++    "flow/util/pdnsim_parallel.py",
++    "flow/util/pdnsim_cache_manifest.py",
++    "flow/util/report_checks_parallel.py",
++    "flow/scripts/report_checks_parallel.tcl",
++)
++
++PORTABLE_EXACT_FIELDS = (
++    "tool_versions",
++    "command_key",
++    "platform_files",
++    "design_files",
++    "hard_gates",
++)
++
++PORTABLE_EXACT_ALLOWED_FIELDS = frozenset(
++    (
++        "schema",
++        "module",
++        "platform",
++        "design",
++        "variant",
++        "metrics_sha256",
++        "input_files",
++        "env",
++        "source_hashes",
++        *PORTABLE_EXACT_FIELDS,
++    )
++)
++
++PORTABLE_EXACT_SCALAR_FIELDS = (
++    "schema",
++    "module",
++    "platform",
++    "design",
++    "variant",
++    "metrics_sha256",
++)
++
++PORTABLE_EXACT_IDENTITY_FIELDS = (
++    "module",
++    "platform",
++    "design",
++    "variant",
++)
++
++DEFAULT_ENV_KEYS = (
++    "OPENROAD_PSM_USE_CUDA_CG",
++    "OPENROAD_PSM_CUDA_CG_TOL",
++    "OPENROAD_PSM_CUDA_CG_MAX_ITERS",
++    "PDNSIM_PARALLEL_NETS",
++    "PDNSIM_PARALLEL_THREADS",
++    "PDNSIM_PARALLEL_MAX_PROCS",
++    "PDNSIM_PARALLEL_EARLY_LAUNCH",
++    "PDNSIM_PARALLEL_READ_SPEF",
++    "PDNSIM_PARALLEL_ASYNC",
++    "PDNSIM_EARLY_REQUIRE_MANIFEST",
++    "PDNSIM_EARLY_REQUIRE_PORTABLE_EXACT",
++    "REPORT_POWER_PARALLEL",
++)
++
++PORTABLE_EXACT_HARD_GATE_SETS = (
++    ("artifact_equality", "native_portable_manifest", "source_default_metrics"),
++    ("odb_exact", "json_exact", "rpt_exact", "spef_normalized"),
++)
++
++PORTABLE_EXACT_ALLOWED_HARD_GATES = frozenset(
++    gate for gate_set in PORTABLE_EXACT_HARD_GATE_SETS for gate in gate_set
++)
++
++PORTABLE_EXACT_TOOL_VERSION_KEYS = frozenset(
++    ("python", "orfs", "openroad", "manifest_utility")
++)
++
++PORTABLE_EXACT_TOOL_VERSION_FIELDS = {
++    "python": frozenset(("executable", "version", "sha256")),
++    "orfs": frozenset(("path", "git")),
++    "openroad": frozenset(("path", "sha256", "exit_code", "version")),
++    "manifest_utility": frozenset(("path", "sha256")),
++}
++
++PORTABLE_EXACT_COMMAND_KEY_FIELDS = frozenset(("cwd", "argv", "sha256"))
++PORTABLE_PATH_SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
++PORTABLE_UNSIGNED_INT_RE = re.compile(r"^[0-9]+$")
++PORTABLE_SIGNED_INT_RE = re.compile(r"^-?[0-9]+$")
++PORTABLE_FLOAT_RE = re.compile(r"^(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$")
++
++PORTABLE_BOOL_ENV_KEYS = frozenset(
++    (
++        "OPENROAD_PSM_USE_CUDA_CG",
++        "PDNSIM_PARALLEL_READ_SPEF",
++        "PDNSIM_EARLY_REQUIRE_MANIFEST",
++        "PDNSIM_EARLY_REQUIRE_PORTABLE_EXACT",
++    )
++)
++PORTABLE_MODE_INT_ENV_KEYS = frozenset(
++    (
++        "PDNSIM_PARALLEL_NETS",
++        "PDNSIM_PARALLEL_EARLY_LAUNCH",
++        "PDNSIM_PARALLEL_ASYNC",
++        "REPORT_POWER_PARALLEL",
++    )
++)
++PORTABLE_AUTO_POSITIVE_INT_ENV_KEYS = frozenset(("PDNSIM_PARALLEL_THREADS",))
++PORTABLE_POSITIVE_INT_ENV_KEYS = frozenset(
++    (
++        "OPENROAD_PSM_CUDA_CG_MAX_ITERS",
++        "PDNSIM_PARALLEL_MAX_PROCS",
++    )
++)
++PORTABLE_POSITIVE_FLOAT_ENV_KEYS = frozenset(("OPENROAD_PSM_CUDA_CG_TOL",))
++
++PLATFORM_FILE_SUFFIXES = (
++    ".cfg",
++    ".json",
++    ".lef",
++    ".lib",
++    ".mk",
++    ".rcx",
++    ".rules",
++    ".sdc",
++    ".tcl",
++    ".tf",
++    ".tlef",
++)
++
++DESIGN_FILE_SUFFIXES = (
++    ".cfg",
++    ".def",
++    ".json",
++    ".lef",
++    ".lib",
++    ".mk",
++    ".sdc",
++    ".spef",
++    ".sv",
++    ".tcl",
++    ".v",
++)
++
++
++def sha256(path: Path) -> str:
++    if not path.exists():
++        return ""
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        for chunk in iter(lambda: f.read(1024 * 1024), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def fail(message: str) -> int:
++    print(f"PDNSim cache manifest reject: {message}")
++    return 2
++
++
++def stable_json_hash(data: Any) -> str:
++    encoded = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
++    return hashlib.sha256(encoded).hexdigest()
++
++
++class DuplicateManifestKeyError(ValueError):
++    pass
++
++
++def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
++    out: dict[str, Any] = {}
++    for key, value in pairs:
++        if key in out:
++            raise DuplicateManifestKeyError(key)
++        out[key] = value
++    return out
++
++
++def load_manifest(path: Path) -> tuple[dict[str, Any] | None, str]:
++    try:
++        data = json.loads(
++            path.read_text(),
++            object_pairs_hook=reject_duplicate_json_keys,
++        )
++    except DuplicateManifestKeyError as exc:
++        return None, f"manifest JSON duplicate key: {exc}"
++    except json.JSONDecodeError as exc:
++        return None, f"manifest JSON parse failed: {exc}"
++    except OSError as exc:
++        return None, f"manifest read failed: {exc}"
++    if not isinstance(data, dict):
++        return None, "manifest JSON root is not an object"
++    return data, ""
++
++
++def resolve_path(rel: str, base: Path) -> Path:
++    path = Path(rel)
++    if not path.is_absolute():
++        path = base / path
++    return path
++
++
++def has_symlink_component(path: Path) -> bool:
++    current = Path(path.anchor) if path.is_absolute() else Path()
++    parts = path.parts[1:] if path.is_absolute() else path.parts
++    for part in parts:
++        current = current / part
++        if current.is_symlink():
++            return True
++    return False
++
++
++def is_portable_relative_key(rel: str) -> bool:
++    if not rel or rel.startswith("/") or "\\" in rel:
++        return False
++    return all(part not in ("", ".", "..") for part in rel.split("/"))
++
++
++def is_clean_identity_segment(value: str) -> bool:
++    if not value or value != value.strip() or value in {".", ".."}:
++        return False
++    if any(
++        char.isspace() or ord(char) < 32 or ord(char) == 127 or ord(char) > 126
++        for char in value
++    ):
++        return False
++    return PORTABLE_PATH_SEGMENT_RE.fullmatch(value) is not None
++
++
++def is_valid_env_key(value: str) -> bool:
++    if not value or "=" in value or "\x00" in value:
++        return False
++    return not any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in value)
++
++
++def is_valid_env_value(value: str, require_portable_exact: bool = False) -> bool:
++    if "\x00" in value:
++        return False
++    if require_portable_exact and any(
++        char.isspace() or ord(char) < 32 or ord(char) == 127
++        for char in value
++    ):
++        return False
++    return True
++
++
++def portable_env_shape_error(key: str, value: str) -> str:
++    if value == "":
++        return ""
++    if key in PORTABLE_BOOL_ENV_KEYS and value not in {"0", "1"}:
++        return f"env value must be 0 or 1 for portable exact: {key}={value}"
++    if key in PORTABLE_MODE_INT_ENV_KEYS and value not in {"-1", "0", "1"}:
++        return f"env value must be -1, 0, or 1 for portable exact: {key}={value}"
++    if key in PORTABLE_AUTO_POSITIVE_INT_ENV_KEYS:
++        if not PORTABLE_SIGNED_INT_RE.fullmatch(value):
++            return f"env value must be -1 or a positive integer for portable exact: {key}={value}"
++        numeric_value = int(value)
++        if numeric_value < -1 or numeric_value == 0:
++            return f"env value must be -1 or a positive integer for portable exact: {key}={value}"
++    if key in PORTABLE_POSITIVE_INT_ENV_KEYS:
++        if not PORTABLE_UNSIGNED_INT_RE.fullmatch(value):
++            return f"env value must be a positive integer for portable exact: {key}={value}"
++        numeric_value = int(value)
++        if numeric_value <= 0:
++            return f"env value must be a positive integer for portable exact: {key}={value}"
++    if key in PORTABLE_POSITIVE_FLOAT_ENV_KEYS:
++        if not PORTABLE_FLOAT_RE.fullmatch(value):
++            return f"env value must be a positive float for portable exact: {key}={value}"
++        numeric_value = float(value)
++        if not math.isfinite(numeric_value) or numeric_value <= 0:
++            return f"env value must be a positive finite float for portable exact: {key}={value}"
++    return ""
++
++
++def is_sha256_hex(value: str) -> bool:
++    return len(value) == 64 and all(char in "0123456789abcdef" for char in value.lower())
++
++
++def check_hash_map(
++    name: str,
++    values: Any,
++    base: Path,
++    require_relative_keys: bool = False,
++    required_prefix: str = "",
++) -> str:
++    if values is None:
++        return ""
++    if not isinstance(values, dict):
++        return f"{name} is present but not an object"
++    for rel, expected in sorted(values.items()):
++        if require_relative_keys and not is_portable_relative_key(str(rel)):
++            return f"{name} path must be relative for portable exact: {rel}"
++        if required_prefix and not str(rel).startswith(required_prefix.rstrip("/") + "/"):
++            return f"{name} path escapes portable root: {rel}"
++        if not isinstance(expected, str) or not expected:
++            return f"{name} sha missing for {rel}"
++        if require_relative_keys and not is_sha256_hex(expected):
++            return f"{name} sha must be sha256 hex for {rel}"
++        path = resolve_path(rel, base)
++        if require_relative_keys:
++            try:
++                path.resolve().relative_to(base.resolve())
++            except ValueError:
++                return f"{name} path must resolve inside orfs-root: {rel}"
++            if path.is_symlink():
++                return f"{name} path must not be a symlink for portable exact: {rel}"
++            if path.exists() and not path.is_file():
++                return f"{name} path missing or not a regular file: {rel}"
++        actual = sha256(path)
++        if expected != actual:
++            return f"{name} sha mismatch for {rel}: {expected} != {actual}"
++    return ""
++
++
++def check_hard_gates(values: Any, require_portable_exact: bool = False) -> str:
++    if values is None:
++        return ""
++    if not isinstance(values, dict) or not values:
++        return "hard_gates is present but not a non-empty object"
++    if require_portable_exact:
++        hard_gate_keys = set(values)
++        extra_hard_gates = sorted(hard_gate_keys - PORTABLE_EXACT_ALLOWED_HARD_GATES)
++        if extra_hard_gates:
++            return f"hard gate key not allowed for portable exact: {','.join(extra_hard_gates)}"
++        for gate, verdict in sorted(values.items()):
++            if not isinstance(verdict, str):
++                return f"hard gate value must be string for portable exact: {gate}"
++            text = verdict.strip().lower()
++            if text not in {"pass", "exact_match"}:
++                return f"hard gate value must be pass or exact_match for portable exact: {gate}={verdict}"
++        if not any(hard_gate_keys == set(gate_set) for gate_set in PORTABLE_EXACT_HARD_GATE_SETS):
++            sets = " or ".join("+".join(gate_set) for gate_set in PORTABLE_EXACT_HARD_GATE_SETS)
++            return f"hard_gates must match one portable exact gate set exactly: {sets}"
++        return ""
++    passing = {"pass", "true", "exact_match", "not_counted", "pass_expected_reject"}
++    for name, value in sorted(values.items()):
++        if not str(name).strip():
++            return "hard_gates key is empty"
++        if not isinstance(value, str):
++            return f"hard gate value must be string for portable exact: {name}"
++        text = str(value).strip().lower()
++        if text not in passing:
++            return f"hard_gates.{name} is not passing: {value}"
++    return ""
++
++
++def check_portable_fields(data: dict[str, Any], orfs_root: Path, require_portable_exact: bool = False) -> str:
++    tool_versions = data.get("tool_versions")
++    if tool_versions is not None and (not isinstance(tool_versions, dict) or not tool_versions):
++        return "tool_versions is present but not a non-empty object"
++
++    command_key = data.get("command_key")
++    if command_key is not None:
++        if isinstance(command_key, str):
++            if not command_key:
++                return "command_key is present but empty"
++        elif isinstance(command_key, dict):
++            digest = command_key.get("sha256")
++            argv = command_key.get("argv")
++            if not isinstance(digest, str) or not digest:
++                return "command_key.sha256 missing"
++            if not isinstance(argv, list) or not argv:
++                return "command_key.argv missing"
++        else:
++            return "command_key is present but not a string or object"
++
++    platform = str(data.get("platform", ""))
++    design = str(data.get("design", ""))
++    error = check_hash_map(
++        "platform_files",
++        data.get("platform_files"),
++        orfs_root,
++        require_portable_exact,
++        f"flow/platforms/{platform}" if require_portable_exact else "",
++    )
++    if error:
++        return error
++    error = check_hash_map(
++        "design_files",
++        data.get("design_files"),
++        orfs_root,
++        require_portable_exact,
++        f"flow/designs/{platform}/{design}" if require_portable_exact else "",
++    )
++    if error:
++        return error
++    return check_hard_gates(data.get("hard_gates"), require_portable_exact)
++
++
++def portable_missing_fields(data: dict[str, Any]) -> list[str]:
++    missing: list[str] = []
++    for field in PORTABLE_EXACT_FIELDS:
++        if data.get(field) in (None, "", {}, []):
++            missing.append(field)
++    return missing
++
++
++def validate_portable_schema(data: dict[str, Any]) -> str:
++    extra = sorted(set(data) - PORTABLE_EXACT_ALLOWED_FIELDS)
++    if extra:
++        return f"portable exact unknown fields: {','.join(extra)}"
++    return ""
++
++
++def validate_portable_scalars(data: dict[str, Any]) -> str:
++    for field in PORTABLE_EXACT_SCALAR_FIELDS:
++        if not isinstance(data.get(field), str):
++            return f"portable exact field must be string: {field}"
++    for field in PORTABLE_EXACT_IDENTITY_FIELDS:
++        if not is_clean_identity_segment(data[field]):
++            return f"portable exact identity field must be a clean portable path segment: {field}={data[field]}"
++    if not is_sha256_hex(data["metrics_sha256"]):
++        return "portable exact metrics_sha256 must be sha256 hex"
++    return ""
++
++
++def audit_manifest(data: dict[str, Any]) -> list[dict[str, str]]:
++    rows: list[dict[str, str]] = []
++    for field in (
++        "schema",
++        "module",
++        "platform",
++        "design",
++        "variant",
++        "metrics_sha256",
++        "input_files",
++        "source_hashes",
++        "env",
++        *PORTABLE_EXACT_FIELDS,
++    ):
++        value = data.get(field)
++        if field in PORTABLE_EXACT_FIELDS:
++            verdict = "pass" if value not in (None, "", {}, []) else "gap"
++        else:
++            verdict = "pass" if value not in (None, "", {}, []) else "fail"
++        rows.append(
++            {
++                "field": field,
++                "verdict": verdict,
++                "detail": "present" if verdict == "pass" else "missing",
++            }
++        )
++    input_files = data.get("input_files")
++    for rel in REQUIRED_INPUT_FILES:
++        present = isinstance(input_files, dict) and bool(input_files.get(rel))
++        rows.append(
++            {
++                "field": f"input_files.{rel}",
++                "verdict": "pass" if present else "fail",
++                "detail": "present" if present else "missing",
++            }
++        )
++    source_hashes = data.get("source_hashes")
++    for rel in REQUIRED_SOURCE_HASHES:
++        present = isinstance(source_hashes, dict) and bool(source_hashes.get(rel))
++        rows.append(
++            {
++                "field": f"source_hashes.{rel}",
++                "verdict": "pass" if present else "fail",
++                "detail": "present" if present else "missing",
++            }
++        )
++    return rows
++
++
++def validate(args: argparse.Namespace) -> int:
++    manifest_path = Path(args.manifest)
++    metrics_path = Path(args.metrics)
++    results_dir = Path(args.results_dir)
++    orfs_root = Path(args.orfs_root)
++
++    if not manifest_path.exists():
++        return fail(f"manifest missing: {manifest_path}")
++    if not metrics_path.exists():
++        return fail(f"metrics file missing: {metrics_path}")
++    if args.require_portable_exact:
++        if not manifest_path.is_absolute() or not manifest_path.is_file():
++            return fail(f"manifest must be an absolute file for portable exact: {manifest_path}")
++        if manifest_path.is_symlink():
++            return fail(f"manifest must not be a symlink for portable exact: {manifest_path}")
++        if has_symlink_component(manifest_path):
++            return fail(f"manifest must not contain symlink components for portable exact: {manifest_path}")
++        if not metrics_path.is_absolute() or not metrics_path.is_file():
++            return fail(f"metrics file must be an absolute file for portable exact: {metrics_path}")
++        if metrics_path.is_symlink():
++            return fail(f"metrics file must not be a symlink for portable exact: {metrics_path}")
++        if has_symlink_component(metrics_path):
++            return fail(f"metrics file must not contain symlink components for portable exact: {metrics_path}")
++        if not orfs_root.is_absolute() or not orfs_root.is_dir():
++            return fail(f"orfs-root must be an absolute directory for portable exact: {orfs_root}")
++        if orfs_root.is_symlink():
++            return fail(f"orfs-root must not be a symlink for portable exact: {orfs_root}")
++        if has_symlink_component(orfs_root):
++            return fail(f"orfs-root must not contain symlink components for portable exact: {orfs_root}")
++        if not results_dir.is_absolute() or not results_dir.is_dir():
++            return fail(f"results-dir must be an absolute directory for portable exact: {results_dir}")
++        if results_dir.is_symlink():
++            return fail(f"results-dir must not be a symlink for portable exact: {results_dir}")
++        if has_symlink_component(results_dir):
++            return fail(f"results-dir must not contain symlink components for portable exact: {results_dir}")
++
++    data, error = load_manifest(manifest_path)
++    if data is None:
++        return fail(error)
++    if args.require_portable_exact:
++        portable_error = validate_portable_scalars(data)
++        if portable_error:
++            return fail(portable_error)
++    if data.get("schema") != "orfs-pdnsim-cache-v1":
++        return fail("schema is not orfs-pdnsim-cache-v1")
++    if data.get("module") != args.module:
++        return fail(f"module mismatch: {data.get('module')} != {args.module}")
++    if data.get("platform") != args.platform:
++        return fail(f"platform mismatch: {data.get('platform')} != {args.platform}")
++    if data.get("design") != args.design:
++        return fail(f"design mismatch: {data.get('design')} != {args.design}")
++    if args.require_portable_exact and args.variant is None:
++        return fail("external variant expectation is required for portable exact")
++    if args.variant is not None:
++        if not is_clean_identity_segment(args.variant):
++            return fail(f"variant argument must be a clean portable path segment: {args.variant}")
++        if data.get("variant") != args.variant:
++            return fail(f"variant mismatch: {data.get('variant')} != {args.variant}")
++
++    expected_metrics = data.get("metrics_sha256", "")
++    actual_metrics = sha256(metrics_path)
++    if not expected_metrics or expected_metrics != actual_metrics:
++        return fail(f"metrics sha mismatch: {expected_metrics} != {actual_metrics}")
++
++    input_files = data.get("input_files")
++    if not isinstance(input_files, dict):
++        return fail("input_files missing or not an object")
++    if args.require_portable_exact:
++        extra_inputs = sorted(set(input_files) - set(REQUIRED_INPUT_FILES))
++        if extra_inputs:
++            return fail(f"input_files key not allowed for portable exact: {extra_inputs[0]}")
++        for rel in input_files:
++            if not is_portable_relative_key(str(rel)):
++                return fail(f"input_files key is not portable relative: {rel}")
++        for rel, expected in sorted(input_files.items()):
++            if not isinstance(expected, str) or not is_sha256_hex(expected):
++                return fail(f"input sha must be sha256 hex for {rel}")
++    for rel in REQUIRED_INPUT_FILES:
++        if not input_files.get(rel):
++            return fail(f"input sha missing for {rel}")
++    for rel, expected in sorted(input_files.items()):
++        path = Path(rel)
++        if not path.is_absolute():
++            path = results_dir / rel
++        if args.require_portable_exact:
++            try:
++                path.resolve().relative_to(results_dir.resolve())
++            except ValueError:
++                return fail(f"input_files path must resolve inside results-dir: {rel}")
++            if path.is_symlink():
++                return fail(f"input_files path must not be a symlink: {rel}")
++            if has_symlink_component(path):
++                return fail(f"input_files path must not contain symlink components: {rel}")
++            if path.exists() and not path.is_file():
++                return fail(f"input_files path missing or not a regular file: {rel}")
++        actual = sha256(path)
++        if expected != actual:
++            return fail(f"input sha mismatch for {rel}: {expected} != {actual}")
++
++    source_hashes = data.get("source_hashes")
++    if not isinstance(source_hashes, dict):
++        return fail("source_hashes missing or not an object")
++    if args.require_portable_exact:
++        extra_sources = sorted(set(source_hashes) - set(REQUIRED_SOURCE_HASHES))
++        if extra_sources:
++            return fail(f"source_hashes key not allowed for portable exact: {extra_sources[0]}")
++        for rel in source_hashes:
++            if not is_portable_relative_key(str(rel)):
++                return fail(f"source_hashes key is not portable relative: {rel}")
++        for rel, expected in sorted(source_hashes.items()):
++            if not isinstance(expected, str) or not is_sha256_hex(expected):
++                return fail(f"source sha must be sha256 hex for {rel}")
++    for rel in REQUIRED_SOURCE_HASHES:
++        if not source_hashes.get(rel):
++            return fail(f"source sha missing for {rel}")
++    for rel, expected in sorted(source_hashes.items()):
++        path = Path(rel)
++        if not path.is_absolute():
++            path = orfs_root / rel
++        if args.require_portable_exact:
++            try:
++                path.resolve().relative_to(orfs_root.resolve())
++            except ValueError:
++                return fail(f"source_hashes path must resolve inside orfs-root: {rel}")
++            if path.is_symlink():
++                return fail(f"source_hashes path must not be a symlink: {rel}")
++            if has_symlink_component(path):
++                return fail(f"source_hashes path must not contain symlink components: {rel}")
++            if path.exists() and not path.is_file():
++                return fail(f"source_hashes path missing or not a regular file: {rel}")
++        actual = sha256(path)
++        if expected != actual:
++            return fail(f"source sha mismatch for {rel}: {expected} != {actual}")
++
++    env_values = data.get("env", {})
++    if args.require_portable_exact and (not isinstance(env_values, dict) or not env_values):
++        return fail("env missing or not a non-empty object")
++    if not isinstance(env_values, dict):
++        return fail("env is present but not an object")
++    for key in env_values:
++        if not isinstance(key, str) or not is_valid_env_key(key):
++            return fail(f"env key is not valid: {key!r}")
++    if args.require_portable_exact:
++        for key in DEFAULT_ENV_KEYS:
++            if key not in env_values:
++                return fail(f"env key missing for {key}")
++        extra_env_keys = sorted(set(env_values) - set(DEFAULT_ENV_KEYS))
++        if extra_env_keys:
++            return fail(f"env key not allowed for portable exact: {extra_env_keys[0]}")
++    for key, expected in sorted(env_values.items()):
++        if not isinstance(expected, str):
++            return fail(f"env value must be string: {key}")
++        if not is_valid_env_value(expected, args.require_portable_exact):
++            if args.require_portable_exact:
++                return fail(f"env value must not contain whitespace or control characters for portable exact: {key}")
++            return fail(f"env value is not valid: {key}")
++        # Legacy manifests treated empty values as unpinned. Portable-exact
++        # manifests bind absence too, so a later populated env var is a miss.
++        if expected == "" and not args.require_portable_exact:
++            continue
++        actual = os.environ.get(key, "")
++        if expected != actual:
++            return fail(f"env mismatch for {key}: {expected!r} != {actual!r}")
++        if args.require_portable_exact:
++            shape_error = portable_env_shape_error(key, expected)
++            if shape_error:
++                return fail(shape_error)
++
++    if args.require_portable_exact:
++        portable_error = validate_portable_schema(data)
++        if portable_error:
++            return fail(portable_error)
++        missing = portable_missing_fields(data)
++        if missing:
++            return fail(f"portable exact field missing: {','.join(missing)}")
++        portable_error = validate_tool_versions(data, orfs_root)
++        if portable_error:
++            return fail(portable_error)
++        portable_error = validate_command_key(data, orfs_root)
++        if portable_error:
++            return fail(portable_error)
++
++    portable_error = check_portable_fields(data, orfs_root, args.require_portable_exact)
++    if portable_error:
++        return fail(portable_error)
++
++    if args.require_portable_exact:
++        print(f"PDNSim cache manifest portable exact accepted: {manifest_path}")
++    print(f"PDNSim cache manifest accepted: {manifest_path}")
++    return 0
++
++
++def audit(args: argparse.Namespace) -> int:
++    manifest_path = Path(args.manifest)
++    if not manifest_path.exists():
++        return fail(f"manifest missing: {manifest_path}")
++    data, error = load_manifest(manifest_path)
++    if data is None:
++        return fail(error)
++    rows = audit_manifest(data)
++    print("field\tverdict\tdetail")
++    for row in rows:
++        print(f"{row['field']}\t{row['verdict']}\t{row['detail']}")
++    if args.require_portable_exact and any(row["verdict"] != "pass" for row in rows):
++        return fail("portable exact audit fields incomplete")
++    return 0
++
++
++def git_rev(path: Path) -> str:
++    try:
++        return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
++    except subprocess.SubprocessError:
++        return ""
++
++
++def rel_to_orfs(path: Path, orfs_root: Path) -> str:
++    try:
++        return str(path.absolute().relative_to(orfs_root.absolute()))
++    except ValueError:
++        return str(path)
++
++
++def collect_hashes(root: Path, orfs_root: Path, suffixes: tuple[str, ...]) -> dict[str, str]:
++    if not root.exists():
++        return {}
++    rows: dict[str, str] = {}
++    for path in sorted(p for p in root.rglob("*") if p.is_file() and p.suffix in suffixes):
++        rows[rel_to_orfs(path, orfs_root)] = sha256(path)
++    return rows
++
++
++def hash_selected_files(orfs_root: Path, files: list[str]) -> dict[str, str]:
++    rows: dict[str, str] = {}
++    for item in files:
++        path = Path(item)
++        if not path.is_absolute():
++            path = orfs_root / path
++        rows[rel_to_orfs(path, orfs_root)] = sha256(path)
++    return rows
++
++
++def duplicate_item_error(option_name: str, items: list[str]) -> str:
++    seen = set()
++    for item in items:
++        if item in seen:
++            return f"duplicate {option_name} value: {item}"
++        seen.add(item)
++    return ""
++
++
++def invalid_build_path_key_error(option_name: str, rels: list[str]) -> str:
++    for rel in rels:
++        if not rel:
++            return f"{option_name} path key missing for manifest build"
++        if any(char.isspace() or ord(char) < 32 or ord(char) > 126 for char in rel):
++            return f"{option_name} path key must be printable ASCII without whitespace for manifest build: {rel}"
++        if any(part in {"", ".", ".."} for part in rel.split("/")):
++            return f"{option_name} path must be canonical relative form for manifest build: {rel}"
++        path = Path(rel)
++        if path.is_absolute() or ".." in path.parts or "." in path.parts:
++            return f"{option_name} path must be relative and stay within root for manifest build: {rel}"
++    return ""
++
++
++def invalid_build_env_key_error(env_keys: list[str]) -> str:
++    for key in env_keys:
++        if not is_valid_env_key(key):
++            return f"env key is not valid for manifest build: {key!r}"
++    extra_env_keys = sorted(set(env_keys) - set(DEFAULT_ENV_KEYS))
++    if extra_env_keys:
++        return f"env key not allowed for manifest build: {extra_env_keys[0]}"
++    for key in DEFAULT_ENV_KEYS:
++        if key not in env_keys:
++            return f"env key missing for manifest build: {key}"
++    return ""
++
++
++def invalid_build_identity_error(values: dict[str, str]) -> str:
++    for field, value in values.items():
++        if not is_clean_identity_segment(value):
++            return f"portable exact identity field must be a clean portable path segment for manifest build: {field}={value}"
++    return ""
++
++
++def invalid_build_manifest_path_error(path: Path) -> str:
++    if not path.is_absolute():
++        return f"manifest path must be absolute for manifest build: {path}"
++    if path.is_symlink():
++        return f"manifest path must not be a symlink for manifest build: {path}"
++    if has_symlink_component(path):
++        return f"manifest path must not contain symlink components for manifest build: {path}"
++    if path.exists() and not path.is_file():
++        return f"manifest path exists and is not a regular file for manifest build: {path}"
++    parent = path.parent
++    if parent.exists() and not parent.is_dir():
++        return f"manifest parent exists and is not a directory for manifest build: {parent}"
++    return ""
++
++
++def invalid_build_required_path_error(name: str, path: Path, kind: str) -> str:
++    if not path.is_absolute():
++        return f"{name} must be absolute for manifest build: {path}"
++    if path.is_symlink():
++        return f"{name} must not be a symlink for manifest build: {path}"
++    if has_symlink_component(path):
++        return f"{name} must not contain symlink components for manifest build: {path}"
++    if kind == "file" and not path.is_file():
++        return f"{name} must be an existing regular file for manifest build: {path}"
++    if kind == "directory" and not path.is_dir():
++        return f"{name} must be an existing directory for manifest build: {path}"
++    return ""
++
++
++def invalid_build_tree_root_error(name: str, path: Path, expected: Path) -> str:
++    path_error = invalid_build_required_path_error(name, path, "directory")
++    if path_error:
++        return path_error
++    if path.resolve() != expected.resolve():
++        return f"{name} must be the canonical portable exact root for manifest build: {path.resolve()} != {expected.resolve()}"
++    return ""
++
++
++def invalid_build_member_file_error(name: str, rels: list[str], base: Path) -> str:
++    for rel in rels:
++        path = base / rel
++        try:
++            path.resolve().relative_to(base.resolve())
++        except ValueError:
++            return f"{name} path must resolve inside base for manifest build: {rel}"
++        if path.is_symlink():
++            return f"{name} path must not be a symlink for manifest build: {rel}"
++        if has_symlink_component(path):
++            return f"{name} path must not contain symlink components for manifest build: {rel}"
++        if not path.is_file():
++            return f"{name} path missing or not a regular file for manifest build: {rel}"
++    return ""
++
++
++def parse_key_value(items: list[str]) -> dict[str, str]:
++    values: dict[str, str] = {}
++    for item in items:
++        if "=" not in item:
++            raise ValueError(f"expected KEY=VALUE: {item}")
++        key, value = item.split("=", 1)
++        if not key:
++            raise ValueError(f"empty key in {item}")
++        if key in values:
++            raise ValueError(f"duplicate key in '{item}': {key}")
++        values[key] = value
++    return values
++
++
++def tool_versions(orfs_root: Path, openroad_exe: str = "") -> dict[str, Any]:
++    manifest_utility = orfs_root / "flow" / "util" / "pdnsim_cache_manifest.py"
++    versions: dict[str, Any] = {
++        "python": {
++            "executable": sys.executable,
++            "version": sys.version.split()[0],
++            "sha256": sha256(Path(sys.executable)),
++        },
++        "orfs": {
++            "path": str(orfs_root.resolve()),
++            "git": git_rev(orfs_root),
++        },
++        "manifest_utility": {
++            "path": str(manifest_utility.resolve()),
++            "sha256": sha256(manifest_utility),
++        },
++    }
++    if not openroad_exe:
++        openroad_exe = os.environ.get("OPENROAD_EXE", "")
++    if openroad_exe:
++        openroad_path = Path(openroad_exe)
++        entry: dict[str, Any] = {
++            "path": openroad_exe,
++            "sha256": sha256(openroad_path),
++        }
++        try:
++            proc = subprocess.run(
++                [str(openroad_path), "-version"],
++                stdout=subprocess.PIPE,
++                stderr=subprocess.STDOUT,
++                text=True,
++                timeout=15,
++                check=False,
++            )
++            entry["exit_code"] = proc.returncode
++            entry["version"] = proc.stdout.strip().splitlines()[0] if proc.stdout.strip() else ""
++        except Exception as exc:
++            entry["error"] = str(exc)
++        versions["openroad"] = entry
++    return versions
++
++
++def validate_tool_versions(data: dict[str, Any], orfs_root: Path) -> str:
++    tools = data.get("tool_versions")
++    if not isinstance(tools, dict) or not tools:
++        return "tool_versions missing or not a non-empty object"
++    extra_tools = sorted(set(tools) - PORTABLE_EXACT_TOOL_VERSION_KEYS)
++    if extra_tools:
++        return f"tool_versions key not allowed for portable exact: {extra_tools[0]}"
++    for tool, allowed_fields in PORTABLE_EXACT_TOOL_VERSION_FIELDS.items():
++        entry = tools.get(tool)
++        if isinstance(entry, dict):
++            extra_fields = sorted(set(entry) - allowed_fields)
++            if extra_fields:
++                return f"tool_versions.{tool} key not allowed for portable exact: {extra_fields[0]}"
++
++    python_info = tools.get("python")
++    if not isinstance(python_info, dict) or not python_info.get("version"):
++        return "tool_versions.python.version missing"
++    if python_info.get("version") != sys.version.split()[0]:
++        return f"tool_versions.python.version mismatch: {python_info.get('version')} != {sys.version.split()[0]}"
++    python_exe = python_info.get("executable", "")
++    python_expected = python_info.get("sha256", "")
++    if not isinstance(python_exe, str) or not python_exe or not isinstance(python_expected, str) or not python_expected:
++        return "tool_versions.python executable or sha256 missing"
++    python_path = Path(python_exe)
++    if not python_path.is_absolute() or not python_path.is_file():
++        return f"tool_versions.python.executable must be an absolute file: {python_exe}"
++    current_python = Path(sys.executable)
++    if current_python.resolve() != python_path.resolve():
++        return f"tool_versions.python executable mismatch: {current_python.resolve()} != {python_path.resolve()}"
++    env_python = os.environ.get("PYTHON_EXE", "")
++    if not env_python:
++        return "PYTHON_EXE must be set for portable exact tool binding"
++    env_python_path = Path(env_python)
++    if not env_python_path.is_absolute() or not env_python_path.is_file():
++        return f"PYTHON_EXE must be an absolute file for portable exact tool binding: {env_python}"
++    if env_python_path.resolve() != python_path.resolve():
++        return f"PYTHON_EXE mismatch for portable exact: {env_python_path.resolve()} != {python_path.resolve()}"
++    if not is_sha256_hex(python_expected):
++        return "tool_versions.python sha256 must be sha256 hex"
++    python_actual = sha256(python_path)
++    if python_expected != python_actual:
++        return f"tool_versions.python sha mismatch: {python_expected} != {python_actual}"
++
++    orfs_info = tools.get("orfs")
++    if not isinstance(orfs_info, dict):
++        return "tool_versions.orfs missing or not an object"
++    orfs_git = orfs_info.get("git")
++    if not isinstance(orfs_git, str) or not orfs_git:
++        return "tool_versions.orfs.git missing"
++    orfs_path = orfs_info.get("path", "")
++    if not isinstance(orfs_path, str) or not orfs_path:
++        return "tool_versions.orfs.path missing"
++    manifest_orfs_root = Path(orfs_path)
++    if not manifest_orfs_root.is_absolute() or not manifest_orfs_root.is_dir():
++        return f"tool_versions.orfs.path must be an absolute directory: {orfs_path}"
++    if manifest_orfs_root.is_symlink():
++        return f"tool_versions.orfs.path must not be a symlink for portable exact: {orfs_path}"
++    if has_symlink_component(manifest_orfs_root):
++        return f"tool_versions.orfs.path must not contain symlink components for portable exact: {orfs_path}"
++    if manifest_orfs_root.resolve() != orfs_root.resolve():
++        return f"tool_versions.orfs.path mismatch: {manifest_orfs_root.resolve()} != {orfs_root.resolve()}"
++    actual_git = git_rev(orfs_root)
++    if orfs_git != actual_git:
++        return f"tool_versions.orfs.git mismatch: {orfs_git} != {actual_git}"
++
++    tool_paths: dict[str, Path] = {}
++    for tool in ("openroad", "manifest_utility"):
++        entry = tools.get(tool)
++        if not isinstance(entry, dict):
++            return f"tool_versions.{tool} missing or not an object"
++        path_value = entry.get("path", "")
++        expected = entry.get("sha256", "")
++        if not isinstance(path_value, str) or not path_value or not isinstance(expected, str) or not expected:
++            return f"tool_versions.{tool} path or sha256 missing"
++        path = Path(path_value)
++        if not path.is_absolute() or not path.is_file():
++            return f"tool_versions.{tool} path must be an absolute file: {path_value}"
++        if tool in {"openroad", "manifest_utility"} and path.is_symlink():
++            return f"tool_versions.{tool} path must not be a symlink for portable exact: {path_value}"
++        if tool in {"openroad", "manifest_utility"} and has_symlink_component(path):
++            return f"tool_versions.{tool} path must not contain symlink components for portable exact: {path_value}"
++        if tool == "manifest_utility" and path.resolve() != Path(__file__).resolve():
++            return f"tool_versions.manifest_utility path mismatch: {path.resolve()} != {Path(__file__).resolve()}"
++        if not is_sha256_hex(expected):
++            return f"tool_versions.{tool} sha256 must be sha256 hex"
++        actual = sha256(path)
++        if expected != actual:
++            return f"tool_versions.{tool} sha mismatch: {expected} != {actual}"
++        tool_paths[tool] = path
++    openroad_info = tools["openroad"]
++    openroad_version = openroad_info.get("version")
++    if not isinstance(openroad_version, str) or not openroad_version:
++        return "tool_versions.openroad.version missing"
++    openroad_exit_code = openroad_info.get("exit_code")
++    if type(openroad_exit_code) is not int or openroad_exit_code != 0:
++        return f"tool_versions.openroad.exit_code must be integer 0: {openroad_exit_code!r}"
++    openroad_path = tool_paths["openroad"]
++    env_openroad = os.environ.get("OPENROAD_EXE", "")
++    if not env_openroad:
++        return "OPENROAD_EXE must be set for portable exact tool binding"
++    env_openroad_path = Path(env_openroad)
++    if not env_openroad_path.is_absolute() or not env_openroad_path.is_file():
++        return f"OPENROAD_EXE must be an absolute file for portable exact tool binding: {env_openroad}"
++    if env_openroad_path.is_symlink():
++        return f"OPENROAD_EXE must not be a symlink for portable exact tool binding: {env_openroad}"
++    if has_symlink_component(env_openroad_path):
++        return f"OPENROAD_EXE must not contain symlink components for portable exact tool binding: {env_openroad}"
++    if env_openroad_path.resolve() != openroad_path.resolve():
++        return f"OPENROAD_EXE mismatch for portable exact: {env_openroad_path.resolve()} != {openroad_path.resolve()}"
++    try:
++        proc = subprocess.run(
++            [str(openroad_path), "-version"],
++            stdout=subprocess.PIPE,
++            stderr=subprocess.STDOUT,
++            text=True,
++            timeout=15,
++            check=False,
++        )
++    except Exception as exc:
++        return f"tool_versions.openroad live version failed: {exc}"
++    if proc.returncode != 0:
++        return f"tool_versions.openroad live version exit not 0: {proc.returncode}"
++    actual_version = proc.stdout.strip().splitlines()[0] if proc.stdout.strip() else ""
++    if openroad_version != actual_version:
++        return f"tool_versions.openroad version mismatch: {openroad_version} != {actual_version}"
++    return ""
++
++
++def validate_command_key(data: dict[str, Any], orfs_root: Path) -> str:
++    command_key = data.get("command_key")
++    if not isinstance(command_key, dict) or not command_key:
++        return "command_key missing or not a non-empty object"
++    extra_fields = sorted(set(command_key) - PORTABLE_EXACT_COMMAND_KEY_FIELDS)
++    if extra_fields:
++        return f"command_key field not allowed for portable exact: {extra_fields[0]}"
++    cwd = command_key.get("cwd")
++    if not isinstance(cwd, str) or not cwd or not Path(cwd).is_absolute() or not Path(cwd).is_dir():
++        return f"command_key.cwd missing or not an absolute directory: {cwd}"
++    if Path(cwd).is_symlink():
++        return f"command_key.cwd must not be a symlink for portable exact: {cwd}"
++    if has_symlink_component(Path(cwd)):
++        return f"command_key.cwd must not contain symlink components for portable exact: {cwd}"
++    expected_cwd = (orfs_root / "flow").resolve()
++    if Path(cwd).resolve() != expected_cwd:
++        return f"command_key.cwd must be ORFS flow directory for portable exact: {Path(cwd).resolve()} != {expected_cwd}"
++    argv = command_key.get("argv")
++    if not isinstance(argv, list) or not argv:
++        return "command_key.argv missing"
++    if any(not isinstance(item, str) or not item for item in argv):
++        return "command_key.argv contains non-string or empty values"
++    if any(any(ord(char) < 32 or ord(char) == 127 for char in item) for item in argv):
++        return "command_key.argv contains control characters"
++    if argv[0] != "pdnsim_parallel.py":
++        return f"command_key.argv[0] must be pdnsim_parallel.py for portable exact: {argv[0]}"
++    digest = command_key.get("sha256")
++    if not isinstance(digest, str) or not digest:
++        return "command_key.sha256 missing"
++    if not is_sha256_hex(digest):
++        return "command_key.sha256 must be sha256 hex"
++    expected = stable_json_hash(
++        {
++            "cwd": cwd,
++            "argv": argv,
++        }
++    )
++    if digest != expected:
++        return f"command_key.sha256 mismatch: {digest} != {expected}"
++    return ""
++
++
++def build(args: argparse.Namespace) -> int:
++    manifest_path = Path(args.manifest)
++    metrics_path = Path(args.metrics)
++    results_dir = Path(args.results_dir)
++    orfs_root = Path(args.orfs_root)
++    manifest_path_error = invalid_build_manifest_path_error(manifest_path)
++    if manifest_path_error:
++        return fail(manifest_path_error)
++    for name, path, kind in (
++        ("metrics file", metrics_path, "file"),
++        ("results-dir", results_dir, "directory"),
++        ("orfs-root", orfs_root, "directory"),
++    ):
++        path_error = invalid_build_required_path_error(name, path, kind)
++        if path_error:
++            return fail(path_error)
++    for option_name, items in (
++        ("--env-key", args.env_key),
++        ("--input-file", args.input_file),
++        ("--source-file", args.source_file),
++        ("--platform-file", args.platform_file),
++        ("--design-file", args.design_file),
++    ):
++        error = duplicate_item_error(option_name, items)
++        if error:
++            return fail(error)
++
++    identity_error = invalid_build_identity_error(
++        {
++            "module": args.module,
++            "platform": args.platform,
++            "design": args.design,
++            "variant": args.variant,
++        }
++    )
++    if identity_error:
++        return fail(identity_error)
++
++    platform_root = Path(args.platform_root) if args.platform_root else orfs_root / "flow" / "platforms" / args.platform
++    design_root = Path(args.design_root) if args.design_root else orfs_root / "flow" / "designs" / args.platform / args.design
++    platform_root_error = invalid_build_tree_root_error(
++        "platform-root",
++        platform_root,
++        orfs_root / "flow" / "platforms" / args.platform,
++    )
++    if platform_root_error:
++        return fail(platform_root_error)
++    design_root_error = invalid_build_tree_root_error(
++        "design-root",
++        design_root,
++        orfs_root / "flow" / "designs" / args.platform / args.design,
++    )
++    if design_root_error:
++        return fail(design_root_error)
++    try:
++        hard_gates = parse_key_value(args.hard_gate)
++    except ValueError as exc:
++        return fail(str(exc))
++    if not hard_gates:
++        return fail("hard_gates missing for manifest build")
++    hard_gate_error = check_hard_gates(hard_gates, require_portable_exact=True)
++    if hard_gate_error:
++        return fail(hard_gate_error)
++    command_payload = {
++        "cwd": args.command_cwd or os.getcwd(),
++        "argv": args.command_arg,
++    }
++    command_key = {
++        "sha256": stable_json_hash(command_payload),
++        **command_payload,
++    }
++    command_error = validate_command_key({"command_key": command_key}, orfs_root)
++    if command_error:
++        return fail(command_error)
++    tool_info = tool_versions(orfs_root, args.openroad_exe)
++    tool_error = validate_tool_versions({"tool_versions": tool_info}, orfs_root)
++    if tool_error:
++        return fail(tool_error)
++    env_keys = args.env_key if args.env_key else list(DEFAULT_ENV_KEYS)
++    input_files = args.input_file if args.input_file else list(REQUIRED_INPUT_FILES)
++    source_files = args.source_file if args.source_file else list(REQUIRED_SOURCE_HASHES)
++    env_key_error = invalid_build_env_key_error(env_keys)
++    if env_key_error:
++        return fail(env_key_error)
++    env_values = {name: os.environ.get(name, "") for name in env_keys}
++    for key, value in sorted(env_values.items()):
++        if not is_valid_env_value(value, require_portable_exact=True):
++            return fail(f"env value must not contain whitespace or control characters for manifest build: {key}")
++        shape_error = portable_env_shape_error(key, value)
++        if shape_error:
++            return fail(shape_error)
++    for option_name, rels in (
++        ("--input-file", input_files),
++        ("--source-file", source_files),
++        ("--platform-file", args.platform_file),
++        ("--design-file", args.design_file),
++    ):
++        error = invalid_build_path_key_error(option_name, rels)
++        if error:
++            return fail(error)
++    for name, rels, base in (
++        ("input file", input_files, results_dir),
++        ("source file", source_files, orfs_root),
++        ("platform file", args.platform_file, orfs_root),
++        ("design file", args.design_file, orfs_root),
++    ):
++        file_error = invalid_build_member_file_error(name, rels, base)
++        if file_error:
++            return fail(file_error)
++    platform_files = (
++        hash_selected_files(orfs_root, args.platform_file)
++        if args.platform_file
++        else collect_hashes(platform_root, orfs_root, PLATFORM_FILE_SUFFIXES)
++    )
++    design_files = (
++        hash_selected_files(orfs_root, args.design_file)
++        if args.design_file
++        else collect_hashes(design_root, orfs_root, DESIGN_FILE_SUFFIXES)
++    )
++    if not platform_files:
++        return fail(f"platform_files empty for manifest build: {platform_root}")
++    if not design_files:
++        return fail(f"design_files empty for manifest build: {design_root}")
++    data = {
++        "schema": "orfs-pdnsim-cache-v1",
++        "module": args.module,
++        "platform": args.platform,
++        "design": args.design,
++        "variant": args.variant,
++        "metrics_sha256": sha256(metrics_path),
++        "input_files": {
++            rel: sha256(results_dir / rel)
++            for rel in input_files
++        },
++        "env": env_values,
++        "source_hashes": {
++            rel: sha256(orfs_root / rel)
++            for rel in source_files
++        },
++        "tool_versions": tool_info,
++        "command_key": command_key,
++        "platform_files": platform_files,
++        "design_files": design_files,
++        "hard_gates": hard_gates,
++    }
++    manifest_path.parent.mkdir(parents=True, exist_ok=True)
++    manifest_path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
++    print(f"PDNSim cache manifest written: {manifest_path}")
++    return 0
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser()
++    sub = parser.add_subparsers(dest="cmd", required=True)
++    validate_parser = sub.add_parser("validate")
++    validate_parser.add_argument("--manifest", required=True)
++    validate_parser.add_argument("--metrics", required=True)
++    validate_parser.add_argument("--module", required=True)
++    validate_parser.add_argument("--platform", required=True)
++    validate_parser.add_argument("--design", required=True)
++    validate_parser.add_argument("--variant", default=None)
++    validate_parser.add_argument("--results-dir", required=True)
++    validate_parser.add_argument("--orfs-root", required=True)
++    validate_parser.add_argument("--require-portable-exact", action="store_true")
++    audit_parser = sub.add_parser("audit")
++    audit_parser.add_argument("--manifest", required=True)
++    audit_parser.add_argument("--require-portable-exact", action="store_true")
++    build_parser = sub.add_parser("build")
++    build_parser.add_argument("--manifest", required=True)
++    build_parser.add_argument("--metrics", required=True)
++    build_parser.add_argument("--module", required=True)
++    build_parser.add_argument("--platform", required=True)
++    build_parser.add_argument("--design", required=True)
++    build_parser.add_argument("--variant", required=True)
++    build_parser.add_argument("--results-dir", required=True)
++    build_parser.add_argument("--orfs-root", required=True)
++    build_parser.add_argument("--openroad-exe", default="")
++    build_parser.add_argument("--platform-root", default="")
++    build_parser.add_argument("--design-root", default="")
++    build_parser.add_argument("--command-cwd", default="")
++    build_parser.add_argument("--command-arg", action="append", default=[])
++    build_parser.add_argument("--env-key", action="append", default=[])
++    build_parser.add_argument("--input-file", action="append", default=[])
++    build_parser.add_argument("--source-file", action="append", default=[])
++    build_parser.add_argument("--platform-file", action="append", default=[])
++    build_parser.add_argument("--design-file", action="append", default=[])
++    build_parser.add_argument("--hard-gate", action="append", default=[])
++    args = parser.parse_args()
++    if args.cmd == "validate":
++        return validate(args)
++    if args.cmd == "audit":
++        return audit(args)
++    if args.cmd == "build":
++        return build(args)
++    raise AssertionError(args.cmd)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/flow/util/pdnsim_parallel.py b/flow/util/pdnsim_parallel.py
+index 167197e92..0c06629b7 100644
+--- a/flow/util/pdnsim_parallel.py
++++ b/flow/util/pdnsim_parallel.py
+@@ -92,25 +92,130 @@ def _override_threads(openroad_args: list[str], threads: int) -> list[str]:
+     return args + ["-threads", str(threads)]
+ 
+ 
++def _select_max_procs(requested_max_procs: int, net_count: int) -> int:
++    if requested_max_procs < 0:
++        raise RuntimeError(
++            f"--max-procs must be 0 (no limit) or a positive integer (got {requested_max_procs})"
++        )
++    max_procs = requested_max_procs if requested_max_procs > 0 else net_count
++    return max(1, min(max_procs, net_count))
++
++
++def _resolve_output_path(path: Path) -> Path:
++    if path.is_absolute():
++        return path
++    return Path(os.path.abspath(path))
++
++
++def _ensure_output_target(path: Path, label: str) -> None:
++    if path.is_symlink():
++        raise RuntimeError(f"{label} '{path}' must not be a symlink")
++    if path.exists() and path.is_dir():
++        raise RuntimeError(f"{label} '{path}' exists but is a directory")
++    path.parent.mkdir(parents=True, exist_ok=True)
++
++
++def _remove_previous_output(path: Path, label: str) -> None:
++    _ensure_output_target(path, label)
++    if path.exists():
++        path.unlink()
++
++
+ def _read_metrics(path: Path) -> dict[str, Any]:
+     try:
+-        return json.loads(path.read_text())
++        return json.loads(path.read_text(), parse_float=str, parse_int=str)
+     except Exception as e:
+         raise RuntimeError(f"Failed to read metrics JSON '{path}': {e}") from e
+ 
+ 
++def _orfs_root(base_cwd: Path) -> Path:
++    flow_home = os.environ.get("FLOW_HOME", "").strip()
++    if flow_home:
++        return Path(flow_home).resolve().parent
++    utils_dir = os.environ.get("UTILS_DIR", "").strip()
++    if utils_dir:
++        return Path(utils_dir).resolve().parents[1]
++    return base_cwd.resolve().parent
++
++
++def _emit_manifest(manifest: Path, metrics_tcl: Path, results_dir: Path, base_cwd: Path, argv: list[str]) -> None:
++    utils_dir = Path(_env_required("UTILS_DIR"))
++    if not utils_dir.is_absolute():
++        utils_dir = (base_cwd / utils_dir).resolve()
++    builder = utils_dir / "pdnsim_cache_manifest.py"
++    if not builder.is_file():
++        raise RuntimeError(f"PDNSim cache manifest builder '{builder}' not found")
++
++    platform = _env_required("PLATFORM")
++    design = os.environ.get("DESIGN_NICKNAME", "") or _env_required("DESIGN_NAME")
++    variant = os.environ.get("FLOW_VARIANT", "")
++    orfs_root = _orfs_root(base_cwd)
++    cmd = [
++        sys.executable,
++        str(builder),
++        "build",
++        "--manifest",
++        str(manifest),
++        "--metrics",
++        str(metrics_tcl),
++        "--module",
++        "6_report",
++        "--platform",
++        platform,
++        "--design",
++        design,
++        "--variant",
++        variant,
++        "--results-dir",
++        str(results_dir),
++        "--orfs-root",
++        str(orfs_root),
++        "--command-cwd",
++        str(base_cwd),
++    ]
++    openroad_exe = os.environ.get("OPENROAD_EXE", "")
++    if openroad_exe:
++        cmd.extend(["--openroad-exe", openroad_exe])
++    for item in [Path(__file__).name, *argv]:
++        cmd.append(f"--command-arg={item}")
++    for gate in (
++        "artifact_equality=pass",
++        "native_portable_manifest=pass",
++        "source_default_metrics=pass",
++    ):
++        cmd.extend(["--hard-gate", gate])
++
++    proc = subprocess.run(
++        cmd,
++        cwd=str(base_cwd),
++        text=True,
++        stdout=subprocess.PIPE,
++        stderr=subprocess.STDOUT,
++    )
++    if proc.returncode != 0:
++        raise RuntimeError(f"PDNSim cache manifest build failed:\n{proc.stdout}")
++    if proc.stdout:
++        print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
++
++
+ def _tcl_float_literal(v: Any) -> str:
+     # OpenROAD's Tcl metric_float accepts numeric literals and special tokens
+     # like NaN/INF; keep strings untouched.
+     if isinstance(v, bool):
+-        return "1" if v else "0"
++        raise RuntimeError("PDNSim metric value must be numeric (got bool)")
+     if isinstance(v, int):
+         return str(v)
+     if isinstance(v, float):
+         return format(v, ".17g")
+     if isinstance(v, str):
++        if not v or v.strip() != v:
++            raise RuntimeError(f"PDNSim metric value must be a strict numeric literal (got {v!r})")
++        try:
++            float(v)
++        except ValueError as e:
++            raise RuntimeError(f"PDNSim metric value must be numeric (got {v!r})") from e
+         return v
+-    return json.dumps(v)
++    raise RuntimeError(f"PDNSim metric value must be numeric (got {type(v).__name__})")
+ 
+ 
+ def main(argv: list[str]) -> int:
+@@ -125,6 +230,7 @@ def main(argv: list[str]) -> int:
+         help="Net spec as NAME=VOLTAGE (repeatable).",
+     )
+     ap.add_argument("--emit-tcl", required=True, help="Output Tcl file to write metrics into.")
++    ap.add_argument("--emit-manifest", default="", help="Optional output JSON manifest for --emit-tcl.")
+     ap.add_argument(
+         "--max-procs",
+         type=int,
+@@ -181,8 +287,7 @@ def main(argv: list[str]) -> int:
+         num_cores = 1
+     num_cores = max(1, num_cores)
+ 
+-    max_procs = args.max_procs if args.max_procs > 0 else len(nets)
+-    max_procs = max(1, min(max_procs, len(nets)))
++    max_procs = _select_max_procs(args.max_procs, len(nets))
+ 
+     # If PDNSim is using the CUDA CG solver, avoid oversubscribing a single GPU
+     # with multiple concurrent OpenROAD processes by default. Users can opt
+@@ -215,7 +320,11 @@ def main(argv: list[str]) -> int:
+             )
+             threads_per_proc = auto_cap
+     else:
+-        threads_per_proc = max(1, args.threads_per_proc)
++        if args.threads_per_proc <= 0:
++            raise RuntimeError(
++                f"--threads-per-proc must be -1 (auto) or a positive integer (got {args.threads_per_proc})"
++            )
++        threads_per_proc = args.threads_per_proc
+ 
+     base_openroad_args = shlex.split(os.environ.get("OPENROAD_ARGS", ""))
+     openroad_args = _override_threads(base_openroad_args, threads_per_proc)
+@@ -247,12 +356,16 @@ def main(argv: list[str]) -> int:
+         metrics_path = log_dir / f"pdnsim_{safe_net}.json"
+         log_path = log_dir / f"pdnsim_{safe_net}.log"
+         error_file = reports_dir / f"{safe_net}.rpt"
++        _remove_previous_output(metrics_path, "PDNSim metrics output")
++        _remove_previous_output(log_path, "PDNSim log output")
++        _remove_previous_output(error_file, "PDNSim report output")
+ 
+         env = dict(os.environ)
+         env["PDNSIM_ODB"] = args.odb
+         env["PDNSIM_SDC"] = args.sdc
+         env["PDNSIM_NET"] = spec.name
+         env["PDNSIM_VOLTAGE"] = spec.voltage
++        env["PDNSIM_ALL_NET_VOLTAGES"] = " ".join(f"{n.name}={n.voltage}" for n in nets)
+         env["PDNSIM_SPEF"] = spef_path
+         env["PDNSIM_ERROR_FILE"] = str(error_file)
+ 
+@@ -326,26 +439,36 @@ def main(argv: list[str]) -> int:
+         if not progressed:
+             time.sleep(0.2)
+ 
+-    # Merge PDNSim metrics from all subprocesses.
+-    merged: dict[str, Any] = {}
++    # Merge PDNSim metrics from all subprocesses. Preserve net order and each
++    # subprocess metric order so parent metrics JSON remains byte-stable against
++    # the in-process analyze_power_grid path.
++    metrics_by_net: dict[str, dict[str, Any]] = {}
+     for r in finished:
+         data = _read_metrics(r.metrics_path)
++        net_metrics: dict[str, Any] = {}
+         for k, v in data.items():
+             if k.startswith("design_powergrid__"):
+-                merged[k] = v
++                net_metrics[k] = v
++        metrics_by_net[r.spec.name] = net_metrics
+ 
+-    if not merged:
++    if not any(metrics_by_net.values()):
+         raise RuntimeError("No design_powergrid__* metrics found in PDNSim subprocess outputs")
+ 
+-    out_path = Path(args.emit_tcl)
+-    out_path.parent.mkdir(parents=True, exist_ok=True)
++    out_path = _resolve_output_path(Path(args.emit_tcl))
++    _remove_previous_output(out_path, "PDNSim metrics Tcl output")
+     lines: list[str] = [
+         "# Autogenerated by flow/util/pdnsim_parallel.py; do not edit.",
+     ]
+-    for k in sorted(merged.keys()):
+-        lines.append(f'utl::metric_float "{k}" {_tcl_float_literal(merged[k])}')
++    for spec in nets:
++        for k, v in metrics_by_net.get(spec.name, {}).items():
++            lines.append(f'utl::metric_float "{k}" {_tcl_float_literal(v)}')
+     out_path.write_text("\n".join(lines) + "\n")
+ 
++    if args.emit_manifest:
++        manifest_path = _resolve_output_path(Path(args.emit_manifest))
++        _remove_previous_output(manifest_path, "PDNSim manifest output")
++        _emit_manifest(manifest_path, out_path.resolve(), results_dir, base_cwd, argv)
++
+     return 0
+ 
+ 
+diff --git a/flow/util/report_checks_parallel.py b/flow/util/report_checks_parallel.py
+new file mode 100755
+index 000000000..83f91bc8f
+--- /dev/null
++++ b/flow/util/report_checks_parallel.py
+@@ -0,0 +1,155 @@
++#!/usr/bin/env python3
++"""
++Precompute verbose report_checks fragments in a separate OpenROAD process.
++
++The parent report_metrics.tcl concatenates these fragments in the same order as
++the in-process path. This is intended to overlap serial report generation with
++other final_report work without changing the report text by default.
++"""
++
++from __future__ import annotations
++
++import argparse
++import os
++import shlex
++import subprocess
++import sys
++from pathlib import Path
++
++
++def _env_required(name: str) -> str:
++    value = os.environ.get(name, "").strip()
++    if not value:
++        raise RuntimeError(f"Required environment variable '{name}' is not set")
++    return value
++
++
++def _env_enabled(name: str) -> bool:
++    value = os.environ.get(name, "").strip()
++    return value not in ("", "0")
++
++
++def _override_threads(openroad_args: list[str], threads: int) -> list[str]:
++    args = list(openroad_args)
++    if "-threads" in args:
++        idx = args.index("-threads")
++        if idx + 1 < len(args):
++            args[idx + 1] = str(threads)
++        else:
++            args.append(str(threads))
++        return args
++    return args + ["-threads", str(threads)]
++
++
++def _select_threads(requested_threads: int, num_cores: int) -> int:
++    if requested_threads == -1:
++        return min(num_cores, 16)
++    if requested_threads <= 0:
++        raise RuntimeError(
++            f"--threads must be -1 (auto) or a positive integer (got {requested_threads})"
++        )
++    return requested_threads
++
++
++def _prepare_output_dir(path: Path) -> None:
++    if path.is_symlink():
++        raise RuntimeError(f"Output directory '{path}' must not be a symlink")
++    if path.exists() and not path.is_dir():
++        raise RuntimeError(f"Output directory '{path}' exists but is not a directory")
++    path.mkdir(parents=True, exist_ok=True)
++
++
++def _remove_previous_fragment(path: Path) -> None:
++    if path.is_symlink():
++        raise RuntimeError(f"Output fragment '{path}' must not be a symlink")
++    if path.exists():
++        path.unlink()
++
++
++def main(argv: list[str]) -> int:
++    ap = argparse.ArgumentParser(description="Run report_checks in a separate OpenROAD process.")
++    ap.add_argument("--odb", required=True, help="ODB filename relative to RESULTS_DIR.")
++    ap.add_argument("--sdc", required=True, help="SDC filename relative to RESULTS_DIR.")
++    ap.add_argument("--spef", required=True, help="SPEF path, absolute or relative to cwd/RESULTS_DIR.")
++    ap.add_argument("--out-dir", required=True, help="Directory for report fragment outputs.")
++    ap.add_argument(
++        "--threads",
++        type=int,
++        default=-1,
++        help="OpenROAD -threads value for the subprocess (-1 = auto).",
++    )
++    args = ap.parse_args(argv)
++
++    openroad_exe = Path(_env_required("OPENROAD_EXE"))
++    if not openroad_exe.is_file():
++        raise RuntimeError(f"OPENROAD_EXE '{openroad_exe}' does not exist")
++
++    scripts_dir = Path(_env_required("SCRIPTS_DIR"))
++    checks_tcl = scripts_dir / "report_checks_parallel.tcl"
++    if not checks_tcl.is_file():
++        raise RuntimeError(f"Report-checks Tcl script '{checks_tcl}' not found")
++
++    base_cwd = Path.cwd()
++    results_dir = Path(_env_required("RESULTS_DIR"))
++    if not results_dir.is_absolute():
++        results_dir = (base_cwd / results_dir).resolve()
++
++    spef_path = Path(args.spef)
++    if not spef_path.is_absolute():
++        base_candidate = (base_cwd / spef_path).resolve()
++        results_candidate = (results_dir / args.spef).resolve()
++        if base_candidate.exists():
++            spef_path = base_candidate
++        elif results_candidate.exists():
++            spef_path = results_candidate
++        elif _env_enabled("REPORT_CHECKS_WAIT_FOR_SPEF"):
++            if spef_path.parent == Path(".") and not args.spef.startswith("."):
++                spef_path = results_candidate
++            else:
++                spef_path = base_candidate
++        else:
++            spef_path = results_candidate
++    if not spef_path.exists() and not _env_enabled("REPORT_CHECKS_WAIT_FOR_SPEF"):
++        raise RuntimeError(f"SPEF path '{spef_path}' does not exist")
++
++    try:
++        num_cores = int(os.environ.get("NUM_CORES", "1"))
++    except ValueError:
++        num_cores = 1
++    num_cores = max(1, num_cores)
++
++    threads = _select_threads(args.threads, num_cores)
++
++    out_dir = Path(args.out_dir)
++    if not out_dir.is_absolute():
++        out_dir = Path(os.path.abspath(base_cwd / out_dir))
++    _prepare_output_dir(out_dir)
++
++    for key in (
++        "path_delay_min",
++        "path_delay_max",
++        "unconstrained",
++        "reg_to_reg_max",
++        "reg_to_reg_min",
++    ):
++        for path in (out_dir / f"{key}.rpt", out_dir / f"{key}.rpt.tmp"):
++            _remove_previous_fragment(path)
++
++    env = dict(os.environ)
++    env["REPORT_CHECKS_ODB"] = args.odb
++    env["REPORT_CHECKS_SDC"] = args.sdc
++    env["REPORT_CHECKS_SPEF"] = str(spef_path)
++    env["REPORT_CHECKS_OUT_DIR"] = str(out_dir)
++
++    base_openroad_args = shlex.split(os.environ.get("OPENROAD_ARGS", ""))
++    openroad_args = _override_threads(base_openroad_args, threads)
++    cmd = [str(openroad_exe), "-exit"] + openroad_args + [str(checks_tcl)]
++    return subprocess.run(cmd, env=env, cwd=str(base_cwd), check=False).returncode
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main(sys.argv[1:]))
++    except Exception as e:
++        print(f"[report_checks_parallel] Error: {e}", file=sys.stderr)
++        raise
+diff --git a/flow/util/report_power_parallel.py b/flow/util/report_power_parallel.py
+index f0be16906..861faef93 100644
+--- a/flow/util/report_power_parallel.py
++++ b/flow/util/report_power_parallel.py
+@@ -11,6 +11,7 @@ from __future__ import annotations
+ 
+ import argparse
+ import json
++import math
+ import os
+ import shlex
+ import subprocess
+@@ -43,6 +44,36 @@ def _override_threads(openroad_args: list[str], threads: int) -> list[str]:
+     return args + ["-threads", str(threads)]
+ 
+ 
++def _select_threads(requested_threads: int, num_cores: int) -> int:
++    if requested_threads == -1:
++        return min(num_cores, 32)
++    if requested_threads <= 0:
++        raise RuntimeError(
++            f"--threads must be -1 (auto) or a positive integer (got {requested_threads})"
++        )
++    return requested_threads
++
++
++def _resolve_output_path(path: Path) -> Path:
++    if path.is_absolute():
++        return path
++    return Path(os.path.abspath(path))
++
++
++def _ensure_output_target(path: Path, label: str) -> None:
++    if path.is_symlink():
++        raise RuntimeError(f"{label} '{path}' must not be a symlink")
++    if path.exists() and path.is_dir():
++        raise RuntimeError(f"{label} '{path}' exists but is a directory")
++    path.parent.mkdir(parents=True, exist_ok=True)
++
++
++def _remove_previous_output(path: Path, label: str) -> None:
++    _ensure_output_target(path, label)
++    if path.exists():
++        path.unlink()
++
++
+ def _read_metrics(path: Path) -> dict[str, Any]:
+     try:
+         return json.loads(path.read_text())
+@@ -52,19 +83,19 @@ def _read_metrics(path: Path) -> dict[str, Any]:
+ 
+ def _tcl_float_literal(value: Any) -> str:
+     if isinstance(value, bool):
+-        return "1" if value else "0"
++        raise RuntimeError("Power metric value must be numeric (got bool)")
+     if isinstance(value, int):
+         return str(value)
+     if isinstance(value, float):
++        if not math.isfinite(value):
++            raise RuntimeError(f"Power metric value must be finite (got {value})")
+         return format(value, ".17g")
+-    if isinstance(value, str):
+-        return value
+-    return json.dumps(value)
++    raise RuntimeError(f"Power metric value must be numeric (got {type(value).__name__})")
+ 
+ 
+ def _write_failure_outputs(report_path: Path, tcl_path: Path, message: str) -> None:
+-    report_path.parent.mkdir(parents=True, exist_ok=True)
+-    tcl_path.parent.mkdir(parents=True, exist_ok=True)
++    _ensure_output_target(report_path, "Failure report output")
++    _ensure_output_target(tcl_path, "Failure Tcl output")
+     report_path.write_text(f"[report_power_parallel] Error: {message}\n")
+     escaped = message.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}")
+     tcl_path.write_text(f"error {{{escaped}}}\n")
+@@ -85,10 +116,13 @@ def main(argv: list[str]) -> int:
+     )
+     args = ap.parse_args(argv)
+ 
+-    report_out = Path(args.emit_report)
+-    tcl_out = Path(args.emit_tcl)
++    report_out = _resolve_output_path(Path(args.emit_report))
++    tcl_out = _resolve_output_path(Path(args.emit_tcl))
+ 
+     try:
++        if report_out == tcl_out:
++            raise RuntimeError("--emit-report and --emit-tcl must be different paths")
++
+         openroad_exe = Path(_env_required("OPENROAD_EXE"))
+         if not openroad_exe.is_file():
+             raise RuntimeError(f"OPENROAD_EXE '{openroad_exe}' does not exist")
+@@ -127,23 +161,24 @@ def main(argv: list[str]) -> int:
+             num_cores = 1
+         num_cores = max(1, num_cores)
+ 
+-        if args.threads == -1:
+-            threads = min(num_cores, 32)
+-        else:
+-            threads = max(1, args.threads)
++        threads = _select_threads(args.threads, num_cores)
+ 
+         base_openroad_args = shlex.split(os.environ.get("OPENROAD_ARGS", ""))
+         openroad_args = _override_threads(base_openroad_args, threads)
+ 
+         tmp_dir = report_out.parent
+-        tmp_dir.mkdir(parents=True, exist_ok=True)
+         metrics_json_tmp = tmp_dir / f".{report_out.stem}.metrics.json.tmp"
+         report_tmp = tmp_dir / f".{report_out.name}.tmp"
+         tcl_tmp = tcl_out.parent / f".{tcl_out.name}.tmp"
+ 
+-        for path in (metrics_json_tmp, report_tmp, tcl_tmp, report_out, tcl_out):
+-            if path.exists():
+-                path.unlink()
++        for label, path in (
++            ("Metrics JSON temporary output", metrics_json_tmp),
++            ("Report temporary output", report_tmp),
++            ("Tcl temporary output", tcl_tmp),
++            ("Report output", report_out),
++            ("Tcl output", tcl_out),
++        ):
++            _remove_previous_output(path, label)
+ 
+         env = dict(os.environ)
+         env["REPORT_POWER_ODB"] = args.odb
+@@ -169,10 +204,19 @@ def main(argv: list[str]) -> int:
+         }
+         if not power_metrics:
+             raise RuntimeError("No power__* metrics found in report_power subprocess output")
++        for key, value in power_metrics.items():
++            if isinstance(value, bool) or not isinstance(value, (int, float)):
++                raise RuntimeError(
++                    f"Power metric '{key}' must be numeric, got {type(value).__name__}"
++                )
++            if isinstance(value, float) and not math.isfinite(value):
++                raise RuntimeError(f"Power metric '{key}' must be finite, got {value}")
+ 
+         tcl_tmp.parent.mkdir(parents=True, exist_ok=True)
+         lines = ["# Autogenerated by flow/util/report_power_parallel.py; do not edit."]
+-        for key in sorted(power_metrics):
++        # Preserve report_power_metric emission order so the parent metrics JSON
++        # stays byte-stable against the in-process report_metrics path.
++        for key in power_metrics:
+             lines.append(f'utl::metric_float "{key}" {_tcl_float_literal(power_metrics[key])}')
+         tcl_tmp.write_text("\n".join(lines) + "\n")
+ 

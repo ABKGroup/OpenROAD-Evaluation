@@ -1,0 +1,2 @@
+id,case,variant,clock,role,n_A,n_B,A_s,B_s,speedup,saved_pct,floor_pct,min_A,max_A,min_B,max_B,same,tested,instances,extra_s,same_spef,tail_s,stop_s,reason,route_A_s,route_B_s
+G-SKEW,ibex45,cts-skew,cts to final report,prepared,2,2,277.1820282,273.3245117,1.014113321,1.391690693,1.110843139,276.86826,277.4957964,272.8563355,273.7926879,0,"final numeric QoR incl. wire, vias, DRC and timing",,,,,,,,

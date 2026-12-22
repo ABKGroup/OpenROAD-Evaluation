@@ -1,0 +1,7 @@
+{
+  "base_openroad": "88b868cd4ef34011a86290a6afe7bbcf26c070b1",
+  "base_orfs": "e0e80885a2c807020b44958ae2457171a2a3d864",
+  "kind": "patch",
+  "kit": "june-2026-module-evaluation.zip",
+  "kit_sha256": "853310c7028870c94d0849c2e1aad6b3499aa916c6c29b6f74f534bc8209b4ad"
+}

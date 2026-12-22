@@ -1,0 +1,5 @@
+id,design,row,included,june_raw_pct,threads,comparison,wall_delta,wall_ci95,wall_verdict,wall_threshold,wall_sigma,cpu_delta,cpu_ci95,cpu_verdict,cpu_threshold,cpu_sigma,metadata_delta,metadata_ci95,metadata_verdict,metadata_threshold,metadata_sigma
+G-DPL,nangate45/gcd,2,1,16.43580181,16,0,,,,,,,,,,,,,,,
+G-DPL,nangate45/ibex,3,1,4.920655399,16,0,,,,,,,,,,,,,,,
+G-DPL,nangate45/jpeg,4,0,18.24227667,16,0,,,,,,,,,,,,,,,
+G-DPL,sky130hd/ibex,5,1,3.845934053,16,0,,,,,,,,,,,,,,,

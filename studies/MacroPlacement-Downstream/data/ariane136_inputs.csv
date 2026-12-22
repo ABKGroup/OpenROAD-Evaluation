@@ -1,0 +1,3 @@
+input,physical_run,logic,die,core,halo,pin_policy,sram_lef,width_um,height_um,hard_macros,nominal_sram_um2,reported_sram_um2,sram_to_stock,dashboard_instance_area_um2,measured_occupied_um2
+stock,ariane136-stock,RTL,0 0 1500 1500,10 12 1448 1448,10 10,$(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/io.tcl,flow/platforms/nangate45/lef/fakeram45_256x16.lef,77.71,40.6,136,429083.536,429084,1,748359,748359
+orfs,ariane136-archive,mapped netlist,0.0 0.0 1466.54 1466.34,10.07 9.94 1456.47 1456.34,5.0 5.0,-exclude left:0-600 -exclude left:1500-2119.88 -exclude right:* -exclude top:* -exclude bottom:*,flow/designs/nangate45/ariane136/fakeram45_256x16.lef,57.57,133,136,1041326.16,1041330,2.42686114156,748359,1283420

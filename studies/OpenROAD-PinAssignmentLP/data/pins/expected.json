@@ -1,0 +1,109 @@
+{
+  "june-gcd": {
+    "assignment_count": 8,
+    "change_range": [
+      0,
+      6
+    ],
+    "nontrivial_components": [
+      2,
+      2,
+      2
+    ],
+    "optimum_dbu": 1117835,
+    "recorded": 2,
+    "stock_dbu": 1117835
+  },
+  "june-jpeg": {
+    "assignment_count": 1,
+    "change_range": [
+      0,
+      0
+    ],
+    "nontrivial_components": [],
+    "optimum_dbu": 5623543,
+    "recorded": null,
+    "stock_dbu": 5623543
+  },
+  "rebuilt-gcd": {
+    "assignment_count": 8,
+    "change_range": [
+      0,
+      6
+    ],
+    "nontrivial_components": [
+      2,
+      2,
+      2
+    ],
+    "optimum_dbu": 1117835,
+    "recorded": 4,
+    "stock_dbu": 1117835
+  },
+  "transfer-gcd": {
+    "assignment_count": 4,
+    "change_range": [
+      0,
+      4
+    ],
+    "nontrivial_components": [
+      2,
+      2
+    ],
+    "optimum_dbu": 1121661,
+    "recorded": 4,
+    "stock_dbu": 1121661
+  },
+  "transfer-ibex": {
+    "assignment_count": 7240355317017611589955380220653145718139865447666875279963873702051840000000000000,
+    "change_range": [
+      43,
+      187
+    ],
+    "nontrivial_components": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      6,
+      7,
+      7,
+      7,
+      8,
+      8,
+      9,
+      30,
+      36
+    ],
+    "optimum_dbu": 32280899,
+    "recorded": 159,
+    "stock_dbu": 32402322
+  },
+  "transfer-jpeg": {
+    "assignment_count": 2,
+    "change_range": [
+      0,
+      2
+    ],
+    "nontrivial_components": [
+      2
+    ],
+    "optimum_dbu": 5229437,
+    "recorded": 2,
+    "stock_dbu": 5229437
+  }
+}

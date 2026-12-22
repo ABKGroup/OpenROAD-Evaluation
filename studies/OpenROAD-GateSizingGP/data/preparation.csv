@@ -1,0 +1,14 @@
+trial,line,op,wall_s,rc
+gpu-gp-gcd,1,build,7.662096893,0
+gpu-gp-gcd,2,clarabel,2.892924903,0
+gpu-gp-gcd45,1,build,7.310118108,0
+gpu-gp-gcd45,2,clarabel,3.483683146,0
+gpu-gp-gcd45,3,hook,0.171928036,1
+gpu-gp-ibex,1,build,11.58458659,0
+gpu-gp-ibex,2,clarabel,4.289309999,0
+gpu-gp-ibex45,1,build,10.62488797,0
+gpu-gp-ibex45,2,clarabel,4.036491942,0
+gpu-gp-ibex45,3,hook,0.1159785166,0
+gpu-gp-jpeg45,1,build,12.75794197,0
+gpu-gp-jpeg45,2,clarabel,4.7481136,0
+gpu-gp-jpeg45,3,hook,0.2224102393,1

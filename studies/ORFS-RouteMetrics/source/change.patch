@@ -1,0 +1,19 @@
+diff --git a/flow/scripts/global_route_export.tcl b/flow/scripts/global_route_export.tcl
+index 55d18539d..653c99a5f 100644
+--- a/flow/scripts/global_route_export.tcl
++++ b/flow/scripts/global_route_export.tcl
+@@ -121,6 +121,14 @@ proc global_route_helper { } {
+   # Use make target update_sdc_clock to install the updated sdc.
+   source [file join $::env(SCRIPTS_DIR) "write_ref_sdc.tcl"]
+ 
++  # Emit core timing metrics into the stage metrics JSON so metadata-check can
++  # validate global-route QoR without requiring the separate grt_report step.
++  set_propagated_clock [all_clocks]
++  report_worst_slack_metric
++  report_worst_slack_metric -hold
++  report_tns_metric
++  report_tns_metric -hold
++
+   orfs_write_db $::env(RESULTS_DIR)/5_1_grt.odb
+   orfs_write_sdc $::env(RESULTS_DIR)/5_1_grt.sdc
+ }

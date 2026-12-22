@@ -1,0 +1,5 @@
+series,id,design,threads,n_A,n_B,A_s,B_s,saved_pct,range_floor_pct,output_hashes_match,formal,lec
+O-GRT-asap7-jpeg12r,O-GRT,asap7/jpeg,12,2,2,274.8576985,253.4134546,7.801944053,7.606495089,1,,
+O-GRT-gcd,O-GRT,nangate45/gcd,3,1,1,78.40039819,90.71279044,-15.70450219,-15.70450219,1,,
+O-GRT-nangate45-aes12,O-GRT,nangate45/aes,12,2,2,16.02341955,10.27243177,35.89113898,35.49287681,1,,
+O-GRT-nangate45-aes12full,O-GRT,nangate45/aes,12,2,2,15.93535442,16.14520558,-1.316890468,-1.702783072,1,,

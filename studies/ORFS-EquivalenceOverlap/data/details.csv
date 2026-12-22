@@ -1,0 +1,7 @@
+series,id,arm,trial,threads,time_s,4_1_cts_report.json,5_1_grt.json,report_setup__ws_ps,report_setup__tns_ps,report_hold__ws_ps,report_hold__tns_ps,timed_setup__ws_ps,timed_setup__tns_ps,timed_hold__ws_ps,timed_hold__tns_ps,drc,wire_um,vias,antenna,last_iteration,6_finish.rpt,6_report.json,guard
+O-EQY-gcd,O-EQY,A,0,3,83.80686938,44dab26aa12eff9ecc2b2c04ab5a5a84b6c27b83f1839df1d2e5fd7316ddcf35,8c2a002bd0cf7aca3fcb617267de7a35218df91b825b76ba13c87c905ce152b8,,,,,,,,,,,,,,,,
+O-EQY-gcd,O-EQY,B,1,3,61.03887,44dab26aa12eff9ecc2b2c04ab5a5a84b6c27b83f1839df1d2e5fd7316ddcf35,8c2a002bd0cf7aca3fcb617267de7a35218df91b825b76ba13c87c905ce152b8,,,,,,,,,,,,,,,,
+O-EQY-nangate45-aes12b,O-EQY,A,0,12,42.43966371,153d3d9636558a1708123bb8a0ac9b694e05bf50a92a410a676fff41db42f971,15c22bb4fbeb5731a0826db15279bb82d945d38a0999c3592ca807f8c6a20192,,,,,,,,,,,,,,,,
+O-EQY-nangate45-aes12b,O-EQY,B,1,12,26.30582874,153d3d9636558a1708123bb8a0ac9b694e05bf50a92a410a676fff41db42f971,15c22bb4fbeb5731a0826db15279bb82d945d38a0999c3592ca807f8c6a20192,,,,,,,,,,,,,,,,
+O-EQY-nangate45-aes12b,O-EQY,B,2,12,26.83332351,153d3d9636558a1708123bb8a0ac9b694e05bf50a92a410a676fff41db42f971,15c22bb4fbeb5731a0826db15279bb82d945d38a0999c3592ca807f8c6a20192,,,,,,,,,,,,,,,,
+O-EQY-nangate45-aes12b,O-EQY,A,3,12,42.30263678,153d3d9636558a1708123bb8a0ac9b694e05bf50a92a410a676fff41db42f971,15c22bb4fbeb5731a0826db15279bb82d945d38a0999c3592ca807f8c6a20192,,,,,,,,,,,,,,,,

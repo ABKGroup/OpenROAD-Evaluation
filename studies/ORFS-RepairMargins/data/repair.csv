@@ -1,0 +1,11 @@
+id,case,repair,would_skip,same_def,instance_delta,decision_s,repair_s,pre_def,post_def
+O-RSZ,chacha45,repair_design -verbose -cap_margin 20 -slew_margin 15,0,0,93,0.812385,1.344034,4951e45fff32255edb2cf63dbe1f32fb3482f645454c14791cc9f920411bc3fa,86276fb98f6015b7733572de06c82358697bcd84179ed34cd707c565b5bca62d
+O-RSZ,crossbar45,repair_design -verbose -cap_margin 20 -slew_margin 15,0,0,235,1.541819,2.689426,416e641f857eaad00981d862bae0c8bf75a4facd0b69934a32ea39018afa7954,8e8e85b9a44828977e178637c4c081c5c471884f3ff702e6bce817df31b64b01
+O-RSZ,ibex45,repair_design -verbose -cap_margin 20 -slew_margin 15,0,0,142,0.77917,1.332845,bbfae2fbda254d84efbfdfbf6b09080cac8906e3856ad6458b4eb4c10f210cb6,d3e1214b5bc16e6b723019421312801c3c4d3a6bffe64f65506b57458ab3ac46
+O-RSZ,jpeg45,repair_design -verbose -cap_margin 20 -slew_margin 15,0,0,22,2.511044,4.067264,d98a094710f6078c5372dcf83685c068058eebe0c6ff0444f61bf70fbcdf7790,51fc48abfd2deb38aceccec301891527655b28bf946fecf33cf933bfa1965fd2
+O-RSZ,mesh45,repair_design -verbose -cap_margin 20 -slew_margin 15,0,0,214,5.476343,8.576407,87109261c1c31f7677e8ff7967f31488c47a281634b740f83952e38162d703d7,cacd5af327286415492b83e3ae4d22b31e04c438a48c18110d75028c0f457bfa
+O-RSZ,mesh7,repair_design -verbose,0,0,1,8.762119,12.951742,e48fa0e614efaf4f2a51b166ba97374ac09e915ee626e4ad86bfcc062dc47d51,560368f067b160e82743a6ca91effcd6ec09354aa463ca885e55cba160531600
+O-RSZ,pico130,repair_design -verbose -cap_margin 20 -slew_margin 15 -match_cell_footprint,1,0,9,0.251994,0.453535,904a55feab22389c03b099745e39aab8c239c677ae081d42fe893f6aabe9d866,38112b3a688b75abfc01430d3e9f6230d6d12c25c2c05cdfda8b97796de03e9b
+O-RSZ,rv32sky,repair_design -verbose -cap_margin 20 -slew_margin 15 -match_cell_footprint,1,1,0,0.194073,0.359562,ce6ae5b7a0993aa0b2761b6207ff13813807e0c7c15cad477ceb5cecfcdf2182,ce6ae5b7a0993aa0b2761b6207ff13813807e0c7c15cad477ceb5cecfcdf2182
+O-RSZ,sha45,repair_design -verbose -cap_margin 20 -slew_margin 15,0,0,41,0.511257,0.863618,1caa512fd66f1f820fe973609b2e40cd5ab4412db7319a0c3c61984d9af98f44,c515e7a12b9130c81969c767c052b1871525e8c3c2434e3938c2e5ebb392eaf3
+O-RSZ,tile45,repair_design -verbose -cap_margin 20 -slew_margin 15,0,0,1074,7.26896,13.28005,4b3e082b9b3ce00f34bd347e52aeecf56b96c388be86282817dc06f8781e1493,fc5a94d2877cc0e6ad307a41ca521ffc91affa594d0e16f614238ab16319656d

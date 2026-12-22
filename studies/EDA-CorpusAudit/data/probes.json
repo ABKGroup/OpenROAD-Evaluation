@@ -1,0 +1,38 @@
+{
+  "bench_code": {
+    "logpairs": 149577,
+    "unique": 352
+  },
+  "bench_phrase": {
+    "logpairs": 100623,
+    "unique": 302
+  },
+  "bench_warn": {
+    "logpairs": 3560,
+    "unique": 27
+  },
+  "bench_warnphrase": {
+    "logpairs": 3963,
+    "unique": 36
+  },
+  "pc_code": {
+    "logpairs": 22022,
+    "unique": 104
+  },
+  "pc_phrase": {
+    "logpairs": 18183,
+    "unique": 79
+  },
+  "pc_warn": {
+    "logpairs": 424,
+    "unique": 8
+  },
+  "pc_warnphrase": {
+    "logpairs": 428,
+    "unique": 13
+  },
+  "tcl": {
+    "logpairs": 452,
+    "unique": 18
+  }
+}

@@ -1,0 +1,7 @@
+id,line,design,threads,variant,original,status,included,removed_pct,base_s,changed_s,rules,drc
+O-REPORT,2,swerv_wrapper,96,exact_cpu,1.399175297x,accepted,1,28.52932709,,,,
+O-REPORT,3,swerv_wrapper,192,exact_cpu,1.394153166x,accepted,1,28.27186966,,,,
+O-REPORT,4,cva6,192,exact_cpu,1.069603569x,scoped,1,6.507417422,,,,
+O-REPORT,5,black_parrot,192,exact_cpu,1.106321295x,scoped,1,9.610345157,,,,
+O-REPORT,6,mempool_group,192,exact_cpu,1.092759490x,scoped,1,8.48855497,,,,
+O-REPORT,7,swerv_wrapper(pdnsim_incremental),192,exact_cpu,1.356652390x,scoped,0,26.28915061,,,,

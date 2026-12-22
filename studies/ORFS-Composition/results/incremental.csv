@@ -1,0 +1,5 @@
+experiment,pair,triple,pair_minus_base_s,triple_minus_base_s,slower_in_all_cross_repeats,delta_wall_s,delta_cpu_s,delta_prefix_s,delta_drt_s,delta_setup,delta_hold,delta_power,delta_area
+nangate45-ibex-m1dpl-m3rsz-m2grt-fbonly-audit-l2,mstack_ibex_m1dpl_m3rsz_incremental,mstack_ibex_m1dpl_m3rsz_m2grt_fbonly,-13.075,-12.04,False,1.035,4.83,0.735,0.275,0.0,0.0,0.0,0.0
+nangate45-ibex-m1dpl-m3rsz-m2grt-srcpreserve-top1-box40-l2,mstack_ibex_m1dpl_m3rsz_incremental,mstack_ibex_m1dpl_m3rsz_m2grt_srcpreserve_top1_box40,-11.48,-11.05,False,0.43,-8.8,0.15,0.385,0.00061107,-0.0003425,-3.7e-06,0.0
+nangate45-ibex-m1dpl-m3rsz-m2grt-srcpreserve-top1-l2,mstack_ibex_m1dpl_m3rsz_incremental,mstack_ibex_m1dpl_m3rsz_m2grt_srcpreserve_top1,-11.88,-6.525,True,5.355,6.915,-0.07,5.44,-0.0009841,-0.0002462,-6.4e-06,0.0
+nangate45-ibex-m1dpl-m3rsz-m2grt-srcpreserve-top5-box40-l2,mstack_ibex_m1dpl_m3rsz_incremental,mstack_ibex_m1dpl_m3rsz_m2grt_srcpreserve_top5_box40,-12.45,-4.94,True,7.51,11.525,-0.005,7.365,7.594e-05,-0.0007366,-6.6e-06,0.0

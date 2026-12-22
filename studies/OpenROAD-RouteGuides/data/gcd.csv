@@ -1,0 +1,5 @@
+batch,trial,threads,arm,wall_s,dpl_s,cts_s,grt_s,drt_s,report_s,area_um2,wire_um,vias,drc,setup_ps,hold_ps,setup_tns_ps,hold_tns_ps,power_mw,reference_records,same_fields,different_fields
+b,flow-gcd45-b0base,4,base,47.56690731,1.08,2.64,10.94,18.99,0.93,883.918,4360,3668,0,-36.1655,60.9155,-327.711,0,3.48055,8,9,
+b,flow-gcd45-b0grt,4,grt,47.51136525,1.08,2.62,11.2,18.68,0.83,883.918,4262,3848,0,-36.9221,60.7097,-340.91,0,3.49763,2,3,wire_um vias setup_ps hold_ps setup_tns_ps power_mw
+b,flow-gcd45-b1base,4,base,47.62768193,1.08,2.62,11.24,18.85,0.93,883.918,4360,3668,0,-36.1655,60.9155,-327.711,0,3.48055,8,9,
+b,flow-gcd45-b1grt,4,grt,47.3091924,1.08,2.63,11.12,18.57,0.84,883.918,4262,3848,0,-36.9221,60.7097,-340.91,0,3.49763,2,3,wire_um vias setup_ps hold_ps setup_tns_ps power_mw

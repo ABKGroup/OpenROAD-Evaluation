@@ -1,0 +1,7 @@
+id,case,variant,clock,role,n_A,n_B,A_s,B_s,speedup,saved_pct,floor_pct,min_A,max_A,min_B,max_B,same,tested,instances,extra_s,same_spef,tail_s,stop_s,reason,route_A_s,route_B_s
+O-EQY,aes45,1c,EQY + reporting + join,test,3,3,70.06427048,71.21610828,0.9838261619,-1.643973163,-3.104304455,69.36308285,70.11449473,70.31460026,71.51632412,1,"report and proof inputs, both proofs pass",,,,61.159596,,,,
+O-EQY,aes45,4c,EQY + reporting + join,test,3,3,30.51336912,28.71009116,1.0628099,5.909796291,5.592767153,30.45910657,30.63847244,28.70985649,28.75559966,1,"report and proof inputs, both proofs pass",,,,26.044325,,,,
+O-EQY,ibex45,4c serial,elapsed until stop,censored,,,,,,,,,,,,,,,,,,181.3555493,incomplete proof,,
+O-EQY,ibex45,12c async,elapsed until stop,censored,,,,,,,,,,,,,,,,,,1032.620658,incomplete proof,,
+O-EQY,sha45,1c,EQY + reporting + join,test,3,3,143.1681609,140.9102577,1.016023697,1.577098734,-3.856986327,139.0090276,143.3715094,139.9091265,144.3705868,1,"report and proof inputs, both proofs pass",,,,133.257242,,,,
+O-EQY,sha45,4c,EQY + reporting + join,test,3,3,55.15073453,53.38915991,1.032994987,3.194109079,0.334551904,54.64057407,55.22372084,53.29585228,54.45777299,1,"report and proof inputs, both proofs pass",,,,51.126206,,,,

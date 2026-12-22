@@ -1,0 +1,82 @@
+{
+  "overlay": {
+    "api_or_context_attribute_error": {
+      "assistant_o200k_base_tokens": 18622,
+      "records": 188
+    },
+    "missing_context_name_error": {
+      "assistant_o200k_base_tokens": 34414,
+      "records": 249
+    },
+    "missing_fixture_or_input_runtime_error": {
+      "assistant_o200k_base_tokens": 8680,
+      "records": 22
+    },
+    "process_exit_zero_unverified": {
+      "assistant_o200k_base_tokens": 716,
+      "records": 8
+    },
+    "process_signal": {
+      "assistant_o200k_base_tokens": 351,
+      "records": 2
+    },
+    "runtime_error": {
+      "assistant_o200k_base_tokens": 1158371,
+      "records": 345
+    },
+    "syntax_error": {
+      "assistant_o200k_base_tokens": 48520,
+      "records": 363
+    }
+  },
+  "raw": {
+    "api_or_context_attribute_error": {
+      "assistant_o200k_base_tokens": 18622,
+      "records": 188
+    },
+    "missing_context_name_error": {
+      "assistant_o200k_base_tokens": 34414,
+      "records": 249
+    },
+    "missing_fixture_or_input_runtime_error": {
+      "assistant_o200k_base_tokens": 3819,
+      "records": 19
+    },
+    "process_exit_zero_unverified": {
+      "assistant_o200k_base_tokens": 716,
+      "records": 8
+    },
+    "process_signal": {
+      "assistant_o200k_base_tokens": 351,
+      "records": 2
+    },
+    "runtime_error": {
+      "assistant_o200k_base_tokens": 50393,
+      "records": 57
+    },
+    "syntax_error": {
+      "assistant_o200k_base_tokens": 1161359,
+      "records": 654
+    }
+  },
+  "transitions": [
+    {
+      "assistant_o200k_base_tokens": 4861,
+      "candidate_repair_outcome": "missing_fixture_or_input_runtime_error",
+      "raw_outcome": "syntax_error",
+      "records": 3
+    },
+    {
+      "assistant_o200k_base_tokens": 1107978,
+      "candidate_repair_outcome": "runtime_error",
+      "raw_outcome": "syntax_error",
+      "records": 288
+    },
+    {
+      "assistant_o200k_base_tokens": 2283,
+      "candidate_repair_outcome": "syntax_error",
+      "raw_outcome": "syntax_error",
+      "records": 1
+    }
+  ]
+}

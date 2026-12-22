@@ -1,0 +1,3 @@
+id,case,model,variables,tolerance,warmups,repeats,gpu,gpu_ok,gpu_solve_seconds,gpu_total_seconds,gpu_objective,cpu,cpu_ok,cpu_solve_seconds,cpu_total_seconds,cpu_objective,solver_x,solver_s_saved,relative_objective_gap
+G-SKEW,gcd45,gpu-skew-gcd45,71,0.0001,1,5,cupdlpx,5,0.08439132292,0.08608001284,-114.5,scipy-highs,5,0.01360167097,0.01360599138,-114.5,0.1611738091,-0.07078965195,0
+G-SKEW,ibex45,gpu-skew-ibex45,37,0.0001,1,5,cupdlpx,5,0.2389933206,0.2407424133,-488.9399889,scipy-highs,5,0.01235275436,0.01235764939,-488.94,0.05168660919,-0.2266405663,2.278517931e-08

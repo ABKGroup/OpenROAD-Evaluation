@@ -1,0 +1,11 @@
+field,stock,dashboard,difference,agrees_at_recorded_precision
+setup_wns_ns,0.0200933,0.0200933,0,True
+setup_tns_ns,0,0,0,True
+hold_wns_ns,-0.00868711,-0.00868711,0,True
+hold_tns_ns,-0.00868711,-0.00868711,0,True
+wire,7562826,7562826,0,True
+power_W,0.162936,0.162936,0,True
+core_area_um2,2063420,2063420,0,True
+occupied_um2,748359,748359,0,True
+drc,0,0,0,True
+ecp_ns,5.97989559102,5.98,-0.00010440897702,True

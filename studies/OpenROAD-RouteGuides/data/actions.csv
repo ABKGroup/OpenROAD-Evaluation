@@ -1,0 +1,7 @@
+id,case,legal,backend,pins_changed,swaps,setup_tns_delta_ps,setup_wns_delta_ps,post_timing_pass,status,objective,registers,buffers
+G-GRT,gcd45,,scipy-highs,,,,,,0,3722.1,,
+G-GRT,gcd45,,cupdlpx,,,,,,OPTIMAL,3722.398426,,
+G-GRT,ibex45,,scipy-highs,,,,,,0,243566.7,,
+G-GRT,ibex45,,cupdlpx,,,,,,OPTIMAL,243561.8157,,
+G-GRT,jpeg45,,scipy-highs,,,,,,0,529418.3503,,
+G-GRT,jpeg45,,cupdlpx,,,,,,OPTIMAL,529507.4533,,

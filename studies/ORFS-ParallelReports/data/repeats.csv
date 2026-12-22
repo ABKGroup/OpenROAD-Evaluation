@@ -1,0 +1,3 @@
+series,id,design,threads,n_A,n_B,A_s,B_s,saved_pct,range_floor_pct,output_hashes_match,formal,lec
+O-REPORT-gcd,O-REPORT,nangate45/gcd,3,1,1,3.528900317,5.050097867,-43.10684387,-43.10684387,1,,
+O-REPORT-nangate45-aes12,O-REPORT,nangate45/aes,12,2,2,11.01311293,10.12672326,8.04849344,7.1838025,1,,
