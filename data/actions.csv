@@ -1,0 +1,12 @@
+id,case,policy,applied
+G-GP,gcd45,sky,7
+G-GP,gcd45,jpeg,7
+G-GP,ibex45,sky,5
+G-GP,ibex45,jpeg,5
+G-GP,jpeg45,sky,0
+G-GP,jpeg45,jpeg,0
+G-SKEW,gcd,buffer,1
+G-SKEW,stack,buffer,0
+G-SKEW,gcd45,buffer,0
+G-SKEW,ibex45,buffer,5
+G-SKEW,jpeg45,buffer,0

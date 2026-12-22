@@ -1,0 +1,11 @@
+id,case,would_skip,same_def
+O-RSZ,chacha45,0,0
+O-RSZ,crossbar45,0,0
+O-RSZ,ibex45,0,0
+O-RSZ,jpeg45,0,0
+O-RSZ,mesh45,0,0
+O-RSZ,mesh7,0,0
+O-RSZ,pico130,1,0
+O-RSZ,rv32sky,1,1
+O-RSZ,sha45,0,0
+O-RSZ,tile45,0,0

@@ -1,0 +1,20 @@
+OpenROAD-Evaluation
+Trustworthy and Secure Cloud-Native Agentic OpenROAD
+UC San Diego | NAIRR Pilot Deep Discovery | Microsoft Azure
+
+Source data (data/inputs.csv), BSD 3-Clause; terms in LICENSE.
+Copyright (c) 2026, OpenROAD-DisplacementFilter contributors
+Copyright (c) 2026, ORFS-RepairMargins contributors
+Copyright (c) 2026, ORFS-RouteMetrics contributors
+Copyright (c) 2026, ORFS-ParallelReports contributors
+Copyright (c) 2026, ORFS-EquivalenceOverlap contributors
+Copyright (c) 2026, OpenROAD-RerouteOrder contributors
+Copyright (c) 2026, OpenROAD-LPPlacement contributors
+Copyright (c) 2026, OpenROAD-RouteGuides contributors
+Copyright (c) 2026, OpenROAD-GateSizingGP contributors
+Copyright (c) 2026, OpenROAD-UsefulSkew contributors
+Copyright (c) 2026, OpenROAD-PinAssignmentLP contributors
+Copyright (c) 2026, ORFS-Composition contributors
+
+Literature indicators: independent annotations, not author or venue judgments.
+Publication identifiers: Crossref. No article text included.
