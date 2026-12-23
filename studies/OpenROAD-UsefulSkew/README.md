@@ -46,7 +46,7 @@ PYTHONPATH=bridge .venv/bin/python -B -m pytest -q -p no:cacheprovider bridge/te
 | --- | --- |
 | Clock | June metadata, rebuilt RTL-to-report and transfer intervals are distinct. Prepared plans exclude generation time. |
 | Actions | June Tcl paths adapted; instance and master names depend on the input checkpoint. Not portable scripts for arbitrary designs. |
-| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometres, square micrometres. |
+| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometers, square micrometers. |
 | Solver scope | CPU tests only. Original GPU runs require compatible GPU hardware and a separate solver installation. |
 | Path projection | 500 setup and 500 hold entries per snapshot, original order. Only fields read by the LP builder retained. Digests of the projections and upstream uncompressed records are separate. |
 | Sensitivity | GCD setup prefixes 463 and 464 selected after inspecting the report. One additional eligible check changes the plan from zero buffers to one. No statement of frequency or post-route timing. |

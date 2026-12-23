@@ -1,0 +1,6 @@
+design,cores,setting,complete,stage_ratio,quantity,control,candidate,observation_sha256
+nangate45/gcd,8,fast_slacks,10,1.40,median_wall_s,55.10,56.23,ff19d41f566676570cdec1a521aa60c4475993c4de9b28bcdbe82fa4fdc97050
+nangate45/gcd,8,fast_slacks,10,1.40,setup_tns,-0.390808,-1.142940,ff19d41f566676570cdec1a521aa60c4475993c4de9b28bcdbe82fa4fdc97050
+nangate45/gcd,8,fast_slacks,10,1.40,setup_violations,12,45,ff19d41f566676570cdec1a521aa60c4475993c4de9b28bcdbe82fa4fdc97050
+nangate45/gcd,8,fast_slacks,10,1.40,power,0.00352090,0.00360374,ff19d41f566676570cdec1a521aa60c4475993c4de9b28bcdbe82fa4fdc97050
+nangate45/gcd,8,fast_slacks,10,1.40,instance_area,900.676,920.360,ff19d41f566676570cdec1a521aa60c4475993c4de9b28bcdbe82fa4fdc97050

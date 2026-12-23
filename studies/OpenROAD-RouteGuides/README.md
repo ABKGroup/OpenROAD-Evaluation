@@ -4,7 +4,7 @@ The method computes global routing guides for OpenROAD. A linear program assigns
 
 In June, the GCD flow took 29 s without a prepared guide and 27 s with one. That difference was within observed timing variation, and the historical guide is unavailable. A later check with a regenerated guide measured a saving of 0.39% on rebuilt GCD.
 
-On JPEG, a different design, only one of 63,207 nets received a different guide. The CPU and GPU implementations generated identical guide files. Both treatments required an extra routing iteration. Median time from routing through extraction rose from 622.824 s for the control to 644.330 s and 644.342 s, even as wirelength fell by 84 micrometres.
+On JPEG, a different design, only one of 63,207 nets received a different guide. The CPU and GPU implementations generated identical guide files. Both treatments required an extra routing iteration. Median time from routing through extraction rose from 622.824 s for the control to 644.330 s and 644.342 s, even as wirelength fell by 84 micrometers.
 
 ## Verification
 
@@ -47,7 +47,7 @@ PYTHONPATH=bridge .venv/bin/python -B -m pytest -q -p no:cacheprovider bridge/te
 | --- | --- |
 | Clock | June metadata, rebuilt RTL-to-report and transfer intervals are distinct. Prepared plans exclude generation time. |
 | Actions | June Tcl paths adapted; instance and master names depend on the input checkpoint. Not portable scripts for arbitrary designs. |
-| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometres, square micrometres. |
+| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometers, square micrometers. |
 | Solver scope | CPU tests only. Original GPU runs require compatible GPU hardware and a separate solver installation. |
 | GCD | Original guide unavailable. Regenerated guides under actions/rebuilt/. Optional capacity-export patches under optional/. |
 | Later checks | GCD: four byte-exact guide replays from stored solution vectors. Ibex and JPEG: filters and costs only. These are not the single-net transfer policy. |

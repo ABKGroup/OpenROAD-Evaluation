@@ -47,7 +47,7 @@ PYTHONPATH=bridge .venv/bin/python -B -m pytest -q -p no:cacheprovider bridge/te
 | --- | --- |
 | Clock | June metadata, rebuilt RTL-to-report and transfer intervals are distinct. Prepared plans exclude generation time. |
 | Actions | June Tcl paths adapted; instance and master names depend on the input checkpoint. Not portable scripts for arbitrary designs. |
-| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometres, square micrometres. |
+| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometers, square micrometers. |
 | Solver scope | CPU tests only. Original GPU runs require compatible GPU hardware and a separate solver installation. |
 | Sky130 HD Ibex | June application record. Ten candidates remaining after selection; three fit the span budget, one replacement failed, two applied. Replay uses recorded screening outcomes, not the full June solution or new static timing. |
 | Timing | The local gate limits degradation. No absolute setup floor: both before and after have negative setup slack. The recorded final routing results are separate. |

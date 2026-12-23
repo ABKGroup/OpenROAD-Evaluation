@@ -5,20 +5,12 @@ import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from flows import analyze, archive, census
-from modules import coverage, number, transfer
+from modules import number, transfer
 from project import read_csv
 
 
 def full(tolerance):
-    studies = transfer()
-    results = archive(tolerance)
-    indices = {key: sum(x[key] for x in studies.values()) for key in ("best", "typical", "by_name", "credit")}
-    indices["multiple_names"] = sum(x["by_name"] for x in studies.values() if x["names"] > 1)
-    return dict(modules=studies, effect_sums_pct_points=indices, flows=census(results),
-                power_area_allowance_pct=tolerance,
-                publications={str(y): coverage(y) for y in (2023, 2024, 2025)},
-                local_2024=coverage(local=True), numerical_abstracts_2024=coverage(numeric=True),
-                local_numerical_2024=coverage(numeric=True, local=True))
+    return dict(modules=transfer(), flows=census(archive(tolerance)), power_area_allowance_pct=tolerance)
 
 
 def main():

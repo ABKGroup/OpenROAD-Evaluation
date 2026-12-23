@@ -12,7 +12,7 @@ Python 3.11 and Git · POSIX shell · repository root
 
 ```sh
 python3 -B verify.py
-python3 -B dec18.py
+python3 -B port.py
 python3 -B exercise.py
 ```
 
@@ -20,7 +20,7 @@ python3 -B exercise.py
 
 | Item | Path |
 | --- | --- |
-| Earlier port study | [data/dec18/](data/dec18/) |
+| Earlier port study | [data/port/](data/port/) |
 | Original move and swap checks | [source/manager/src/dpl/src/optimization/detailed_manager.cxx](source/manager/src/dpl/src/optimization/detailed_manager.cxx) |
 | Implementation | [source/after/src/dpl/src/optimization/detailed_random.cxx](source/after/src/dpl/src/optimization/detailed_random.cxx) |
 | Diagnostic | [data/projection.csv](data/projection.csv) |

@@ -49,9 +49,9 @@ PYTHONPATH=bridge .venv/bin/python -B -m pytest -q -p no:cacheprovider bridge/te
 | --- | --- |
 | Clock | June metadata, rebuilt RTL-to-report and transfer intervals are distinct. Prepared plans exclude generation time. |
 | Actions | June Tcl paths adapted; instance and master names depend on the input checkpoint. Not portable scripts for arbitrary designs. |
-| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometres, square micrometres. |
+| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometers, square micrometers. |
 | Solver scope | CPU tests only. Original GPU runs require compatible GPU hardware and a separate solver installation. |
-| Inputs | All slots used once, no mirrored pin constraints. Row i belongs to the original pin at slot i. Integer costs are per-pin half-perimeter estimates in database units (2,000 per micrometre). |
+| Inputs | All slots used once, no mirrored pin constraints. Row i belongs to the original pin at slot i. Integer costs are per-pin half-perimeter estimates in database units (2,000 per micrometer). |
 | Recorded plans | Saved assignments checked against the cost matrix. For June and rebuilt GCD, the bridge restores all 54 Tcl commands from each saved assignment. A new optimum need not restore those commands. |
 | Ties | GCD: 8 optimal integral assignments for the same cost matrix. Ibex transfer: 43 to 187 changed pins at identical minimum cost, 159 recorded. Counts do not predict routed timing or legality. |
 | Method | Exact integer reduced costs and zero-cost cycles. Count matchings in each component by enumeration or nested slot sets. Recount from the recorded or stock optimum using path closure and recursive matching. No chip implementation. |

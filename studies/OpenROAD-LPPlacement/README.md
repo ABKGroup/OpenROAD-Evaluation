@@ -2,7 +2,7 @@
 
 The method optimizes local standard-cell positions with a linear program, rounds the result to rows and sites, and applies it before incremental detailed placement. In June, the measured GCD interval fell from 18.770 to 15.685 s, a 16.44% reduction against a separately collected baseline; this was flow metadata, not detailed placement, and used prepared locations with plan generation uncharged.
 
-A later GCD check found all 570 regenerated commands identical, and the saved script reduced RTL-to-report time by 8.08%. For Nangate45 JPEG, detailed placement saved 7.570 s, but global routing added 3.990 s and detailed routing added 8.135 s. Placement through final report took 797.067 s for control and 801.652 s with the change, despite 1,388 micrometres less wire.
+A later GCD check found all 570 regenerated commands identical, and the saved script reduced RTL-to-report time by 8.08%. For Nangate45 JPEG, detailed placement saved 7.570 s, but global routing added 3.990 s and detailed routing added 8.135 s. Placement through final report took 797.067 s for control and 801.652 s with the change, despite 1,388 micrometers less wire.
 
 ## Verification
 
@@ -49,7 +49,7 @@ PYTHONPATH=bridge .venv/bin/python -B -m pytest -q -p no:cacheprovider bridge/te
 | --- | --- |
 | Clock | June metadata, rebuilt RTL-to-report and transfer intervals are distinct. Prepared plans exclude generation time. |
 | Actions | June Tcl paths adapted; instance and master names depend on the input checkpoint. Not portable scripts for arbitrary designs. |
-| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometres, square micrometres. |
+| Units | Transfer deltas = treatment minus control. Seconds, ps, mW, micrometers, square micrometers. |
 | Solver scope | CPU tests only. Original GPU runs require compatible GPU hardware and a separate solver installation. |
 | GCD rounding | Reconstruct the 34,200-variable LP from the projected placement maps. Replay the saved solution and compare every selected index, coordinate and command. Alternating row orientations and zero padding are specific to this fixture. |
 | Order sensitivity | Reorder solver columns only; undo the permutation before rounding. SciPy 1.13.1, HiGHS, 1e-9 tolerance. First five solves: original twice, reversed, segment order, target site order. Next 20: NumPy 1.26.4 default_rng(20261221). |

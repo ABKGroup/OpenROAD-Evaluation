@@ -12,7 +12,7 @@ Apache-2.0; license files retained at the roots listed below.
 See experiment.json for the original revision pins.
 challenge/ : partcleda/macro-place-challenge-2026 (modified export and offline adaptation)
 third_party/public_methods/kwisatz-placer/ : tobias-x/kwisatz-placer (modified export)
-june11/third_party/ : earlier Kwisatz modifications, same terms
+early/third_party/ : earlier Kwisatz modifications, same terms
 third_party/public_methods/mpc26-team-marcopolo/ : ronitamitra/mpc26-team-marcopolo
 third_party/public_methods/vmallela-macro-place/ : vmallela0/macro-place-challenge-2026
 Exception: challenge/external/MacroPlacement/ : partcleda/MacroPlacement, BSD-3-Clause.

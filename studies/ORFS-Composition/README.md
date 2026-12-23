@@ -53,5 +53,5 @@ PYTHONPATH=bridge .venv/bin/python -B -m pytest -q -p no:cacheprovider bridge/te
 | 28 Ibex records | For the five qualifying experiments only: manifest UTC, route errors by iteration from 0, final wire length and vias, per-hook report hashes, two archived Tcl script hashes, commands applied (not cells moved), cell changes, overlay nets and guide lines. Blank = not projected or absent. Each block: two controls first, two placement/size runs next, then two guide runs where present. |
 | Selection | Of 19 June 16 elapsed gains, one clears the later joint test. Eight further joint results were inside the historical threshold on an 11-term timer without detailed routing. |
 | Timing units | Seconds for timers. Raw slack and slack deltas: ps on ASAP7, ns on Nangate45 and Sky130 HD (slack_unit from platform time metadata). Fields ending in _ps always use ps. |
-| Other units | W for power, square micrometres for instance area. Deltas = treatment minus control. |
+| Other units | W for power, square micrometers for instance area. Deltas = treatment minus control. |
 | Limits | Recorded runs and counters, not original make logs or a randomized test of model assistance. |

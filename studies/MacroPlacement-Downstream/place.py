@@ -25,7 +25,7 @@ def load_code(early):
     if early:
         for group in ["track_b","track_c","track_downstream"]:
             mod=__import__(group)
-            mod.__path__=[str(root/"june11"/group),str(root/group)]
+            mod.__path__=[str(root/"early"/group),str(root/group)]
 
 
 def search(benchmark, seeds):

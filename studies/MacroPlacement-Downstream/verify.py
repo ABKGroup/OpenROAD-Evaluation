@@ -163,7 +163,7 @@ def readback(complete):
         assert len(matching)==11
         assert sum(int(x["def_dbu"]) for x in matching if x["layer"]!="total")==int(total["def_dbu"])
         check(int(total["def_dbu"])/int(total["units_per_um"]),total["def_um"])
-        # The detailed router reports integer micrometres by truncation.
+        # The detailed router reports integer micrometers by truncation.
         assert all(int(x["def_dbu"])//int(x["units_per_um"])==int(x["drt_um"]) for x in matching)
         assert int(total["drt_um"])==int(r["wire"])
         assert int(total["def_vias"])==int(r["vias_from_text"])

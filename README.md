@@ -104,7 +104,7 @@ For a module change, initial results use the best eligible reduction in runtime 
 | `data/transfer.csv` | Control A and treatment B time ranges; role test, prepared plan or model; full-report variant only for O-GRT |
 | `data/skip.csv`, `data/actions.csv`, `data/quality.csv` | Required output, implemented action and quality checks; 2% power and area allowances on solver tests |
 | `modules.py` | Checks and counts per intervention. `credit` = 0 when the evidence does not support a positive all-case lower envelope, including incomplete evidence |
-| `effect_sums_pct_points` | Sum of percentage-point effects over unlike clocks; sensitivity to choice of statistic, **not** a flow speedup or a count of publications |
+| [GCD global placement](evidence/gcd-global-placement.csv) | Table 22: rejected setting, separate from the module screen |
 
 ## Paired implementations
 
@@ -142,13 +142,6 @@ Upstream matching requirements: completed executions; same target, input design,
 | `power,area` | Positive values in common units per comparison |
 | `cap,slew,fanout` | Nonnegative counts of maximum capacitance, transition and fanout violations |
 
-## Published comparisons
-
-Our review concerns the principal comparisons that appear in the title-selected set of DAC and ICCAD 2024 papers on conventional single-die physical design. We ask how often a reader can apply the same checks to the published tables.
-
-Because the evidence is the text we located, we restrict our conclusions to it. In particular, timing spread on the same inputs is not the same as dispersion over designs, and an explicit mention of some preparation work need not account for its full cost. We could not establish from these comparisons how the methods would fare on our joint tests.
-
-[Annotations](data/papers.csv): one row per title match; DOI, disposition, table locators and full-text fingerprint where scored. Search: whole-word placement, placer, floorplan, floorplanning, detailed/global routing or router, gate sizing, clock tree (spaces or hyphens). Experimental physical implementation methods only. 2023 and 2025: sensitivity samples. `stage`: local clock. `flow`: implementation clock. `secondary`: no primary comparative time. `route`: final routing evidence. `repeat` and `spread`: repeat protocol and dispersion on fixed inputs found in the principal comparison. `prep`: preparation discussed. `link`: code link found. `abstract=number`: numerical speed claim. `alternate_2024`: alternate text or version. A zero records evidence not found under these definitions, not a failed test.
 
 ## Rebuilding the analysis tables
 
@@ -156,7 +149,7 @@ Because the evidence is the text we located, we restrict our conclusions to it. 
 python3 -B project.py rebuilt
 ```
 
-[Study directory, original revision and Git tree](studies.json) | [Input checksums](data/inputs.csv)
+[Study directory, original revision and current Git tree](studies.json) | [Input checksums](data/inputs.csv)
 
 ## Attribution
 

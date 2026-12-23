@@ -15,7 +15,7 @@ def read(name):
 def repair(cases):
     outcomes={}
     for label,label_skip,n,proposed,changed in [("repair-check","guard_would_skip",11,11,7),("extra","skip",5,3,3)]:
-        rows=read("dec18/"+label)
+        rows=read("port/"+label)
         assert len(rows)==n and all(r["exit"]=="0" for r in rows)
         accepted={r["case"]:r["before_def"]!=r["after_def"] for r in rows if r[label_skip]=="1"}
         assert len(accepted)==proposed and sum(accepted.values())==changed
@@ -32,7 +32,7 @@ def repair(cases):
 
 def placement(cases):
     by_case=defaultdict(list)
-    for r in read("dec18/placement-trials"):
+    for r in read("port/placement-trials"):
         assert r["exit"]=="0" and not r["issues"]
         r["compute"]=sum(float(r[key]) for key in ("legal_s","improve_s","mirror_check_s"))
         by_case[r["case"]].append(r)
@@ -60,10 +60,10 @@ def placement(cases):
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
-    records={r["case"]:r for r in read("dec18/placement-cases")}
+    records={r["case"]:r for r in read("port/placement-cases")}
     assert len(records)==40 and Counter(r["group"] for r in records.values())=={
         "confirmation":15,"development":7,"stress":18}
-    if (ROOT/"dec18/repair-check.csv").exists():
+    if (ROOT/"port/repair-check.csv").exists():
         repair(records)
     else:
         placement(records)

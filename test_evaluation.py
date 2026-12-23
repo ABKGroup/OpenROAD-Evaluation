@@ -4,13 +4,14 @@ from collections import Counter
 from decimal import Decimal
 import hashlib
 import json
+from statistics import mean
 import subprocess
 import sys
 import unittest
 
 from evaluate import full
 from flows import analyze, archive, census, waterfall
-from modules import compare, coverage, number, table, transfer
+from modules import compare, number, table, transfer
 from project import ROOT
 
 
@@ -87,8 +88,7 @@ class Studies(unittest.TestCase):
         self.assertEqual(records["O-EQY"]["gaps"], ["unfinished"])
         self.assertEqual(records["O-GRT"]["gaps"], ["cost model"])
         self.assertEqual([k for k, r in records.items() if r["credit"]], ["O-DPL"])
-        self.assertEqual([round(float(x), 3) for x in full(Decimal(0))["effect_sums_pct_points"].values()],
-                         [212.286, 139.911, 139.112, 29.828, 83.543])
+        self.assertEqual(set(full(Decimal(0))), {"modules", "flows", "power_area_allowance_pct"})
 
     def test_flows(self):
         rows = archive()
@@ -108,13 +108,17 @@ class Studies(unittest.TestCase):
                             and r["d_hold_ps"] < 0 and r["timing"] == "faster" for r in hits))
         self.assertEqual(census(archive(number("0.5")))["joint_designs"], {"ibex": 11})
 
-    def test_literature(self):
-        self.assertEqual(coverage(), dict(candidates=31, unscored=4, n=14, local=11, flow=2, later=9,
-                                          route=4, repeat=0, spread=0, prep=8, link=5))
-        self.assertEqual(coverage(local=True, numeric=True)["n"], 5)
-        self.assertEqual(coverage(local=True, numeric=True)["route"], 1)
-        self.assertEqual(coverage(2023)["n"], 6)
-        self.assertEqual(coverage(2025)["n"], 3)
+    def test_gcd_four_actions(self):
+        # Tables 43 and 70 use fractional 19-stage times, before plan preparation.
+        block = "nangate45-gcd-m5ppl-m1dplregen-m3rszregen-m2grt-top10fb-nom4-l2"
+        pair, = [r for r in table("contrasts") if r["experiment"] == block]
+        runs = [r for r in table("runs") if r["experiment"] == block]
+        self.assertEqual(len(runs), 4)
+        self.assertTrue(all(number(r["setup_ps"]) < 0 for r in runs))
+        times = [mean(number(r["wall_s"]) for r in runs if r["variant"] == pair[k])
+                 for k in ("control", "treatment")]
+        self.assertEqual(times, [Decimal("37.470"), Decimal("34.785")])
+        self.assertEqual(round(times[0] / times[1], 3), Decimal("1.077"))
 
 
 if __name__ == "__main__":

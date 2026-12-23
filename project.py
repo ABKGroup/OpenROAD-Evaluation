@@ -98,7 +98,7 @@ def main():
         cli.error("use a new output directory")
     project(args.studies, args.destination)
     for f in (ROOT / "data").glob("*.csv"):
-        if f.name != "papers.csv" and f.read_bytes() != (args.destination / f.name).read_bytes():
+        if f.read_bytes() != (args.destination / f.name).read_bytes():
             raise SystemExit("Table differs: " + f.name)
     print("All software experiment tables reproduced from the study directories.")
 

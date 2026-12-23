@@ -28,7 +28,7 @@ from macro_place.utils import validate_placement
 torch.set_num_threads(1)
 assert not policy._llm_enabled()
 assert public_score._try_load_exact_context(None)[:2]==(None,None)
-assert ("june11" in Path(pdn.__file__).parts)==bool(sys.argv[1:])
+assert ("early" in Path(pdn.__file__).parts)==bool(sys.argv[1:])
 valid=sorted(policy._sequence_allowed_policies())
 raw={"policies":["unsupported",valid[0],valid[0],valid[1]],"seed":policy.ALLOWED_SEEDS[0]}
 decision=policy._sanitize_sequence(raw,{},"invalid",2)

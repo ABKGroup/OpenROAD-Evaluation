@@ -92,14 +92,3 @@ def transfer():
         summaries[tag] = dict(**values, counts=timing, gaps=sorted(gaps), issues=sorted(issues[tag]),
                               envelope=min(floors, default=None), credit=credit)
     return summaries
-
-
-def coverage(year=2024, local=False, numeric=False, omit=()):
-    rows = [r for r in table("papers") if int(r["year"]) == year and r["id"] not in omit]
-    available = [r for r in rows if r["status"] == "scored" and
-                 (not local or r["clock"] == "stage") and (not numeric or r["abstract"] == "number")]
-    return dict(candidates=len(rows), unscored=sum(r["status"] == "full text not scored" for r in rows),
-                n=len(available), local=sum(r["clock"] == "stage" for r in available),
-                flow=sum(r["clock"] == "flow" for r in available),
-                later=sum(r["downstream"] != "none" for r in available),
-                **{k: sum(int(r[k]) for r in available) for k in ("route", "repeat", "spread", "prep", "link")})
